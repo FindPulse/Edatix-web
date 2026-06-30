@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ServicePageTemplate, { type ServicePageData } from "@/components/ServicePageTemplate";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Add-ons & Flexible Plans — Edatix",
+  title: "Add-ons & Flexible Plans for Tire Data Services — Edatix",
   description:
-    "Start free with our tire fitment chatbot, scale up with pay-as-you-go data work, or add optional storefront design help. Flexible engagements for tire and wheel sellers.",
+    "Start free with our tire fitment chatbot, scale with pay-as-you-go catalog data work, or add storefront design help. Flexible engagements for tire and wheel sellers.",
+  alternates: { canonical: "/services/add-ons" },
 };
 
 const data: ServicePageData = {
@@ -161,10 +163,18 @@ const data: ServicePageData = {
     "No commitment required. Get the fitment chatbot on your store today, and talk to us when you want to go further.",
 };
 
+const breadcrumb = breadcrumbLd([
+  { name: "Services", url: "/services" },
+  { name: "Add-ons & Flexible Plans", url: "/services/add-ons" },
+]);
+
 export default function AddOnsPage() {
-  // Override the hero CTA for this page — lead with the free tool
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <ServicePageTemplate data={data} />
       {/* Extra "get the chatbot" band above the footer */}
       <section className="bg-slate-50 py-10 border-t border-slate-200">

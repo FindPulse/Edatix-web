@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import CTABand from "@/components/CTABand";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — Edatix",
+  title: "About Edatix — Tire & Wheel E-Commerce Data Specialists",
   description:
-    "Edatix is a done-for-you e-commerce data and operations company built exclusively for the tire and wheel industry.",
+    "Edatix is a done-for-you e-commerce data and operations company built exclusively for the tire and wheel industry. We speak tire.",
+  alternates: { canonical: "/about" },
 };
 
 const values = [
@@ -36,9 +38,15 @@ const expertise = [
   { label: "Fitment data accuracy", detail: "Year / make / model / trim fitment — the most critical data for tire and wheel listings. We validate against industry fitment databases, not guesses." },
 ];
 
+const breadcrumb = breadcrumbLd([{ name: "About", url: "/about" }]);
+
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <Hero
         eyebrow="About Edatix"
         heading="The data team tire & wheel businesses actually needed."

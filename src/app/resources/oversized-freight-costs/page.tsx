@@ -1,18 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Recovering Oversized-Freight Costs on Tire Shipments",
+  title: "Oversized Tire LTL Freight Billing — Finding & Recovering Hidden Costs",
   description:
-    "Tires and wheels ship as oversized freight — and the billing rules are complex. Learn where the money hides in tire shipping and how to recover it.",
+    "Tires and wheels ship as oversized LTL freight with complex billing rules. Learn where the money hides in tire shipping invoices and how to recover it.",
+  alternates: { canonical: "/resources/oversized-freight-costs" },
 };
 
 // TODO: This article is a structured stub. Replace each section body with full
 //       editorial content. Suggested length: 1,400–1,800 words.
 
+const breadcrumb = breadcrumbLd([
+  { name: "Resources", url: "/resources" },
+  { name: "Oversized Freight Costs", url: "/resources/oversized-freight-costs" },
+]);
+
 export default function OversizedFreightPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <header className="bg-slate-900 text-white py-14 md:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-6">

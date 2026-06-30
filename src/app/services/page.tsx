@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import CTABand from "@/components/CTABand";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services — Edatix Tire & Wheel Data",
+  title: "E-Commerce Catalog Management Services for Tire & Wheel — Edatix",
   description:
-    "Catalog data, pricing management, shipping operations, and flexible add-ons — built exclusively for tire and wheel e-commerce.",
+    "Catalog data, MAP compliance monitoring, LTL shipping operations, and flexible add-ons — built exclusively for tire and wheel e-commerce businesses.",
+  alternates: { canonical: "/services" },
 };
 
 const categories = [
@@ -66,9 +68,15 @@ const categories = [
   },
 ];
 
+const breadcrumb = breadcrumbLd([{ name: "Services", url: "/services" }]);
+
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <Hero
         eyebrow="What we do"
         heading="Four service areas. One niche."

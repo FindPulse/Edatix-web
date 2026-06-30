@@ -4,9 +4,10 @@ import Hero from "@/components/Hero";
 import CTABand from "@/components/CTABand";
 
 export const metadata: Metadata = {
-  title: "Free Fitment Chatbot — Edatix",
+  title: "Free Tire Fitment Tool for Your Store — Edatix",
   description:
-    "A free tire and wheel fitment chatbot for your store. Answers 'what fits my vehicle?' for your customers — reducing returns and improving conversions.",
+    "A free tire and wheel fitment chatbot for Shopify, WooCommerce, and BigCommerce. Answers 'what tire fits my vehicle?' — reducing wrong-fit returns.",
+  alternates: { canonical: "/fitment-chatbot" },
 };
 
 const features = [

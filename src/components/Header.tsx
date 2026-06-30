@@ -56,6 +56,8 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <Link
               href="/contact"
+              data-track-event="book_audit_click"
+              data-track-label="header_desktop"
               className="hidden md:inline-flex bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-4 py-2 rounded-md transition-colors"
             >
               Book a Free Audit
@@ -106,6 +108,8 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
+              data-track-event="book_audit_click"
+              data-track-label="header_mobile"
               className="mt-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-4 py-2.5 rounded-md text-center transition-colors"
             >
               Book a Free Audit

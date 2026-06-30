@@ -12,7 +12,9 @@ import PlatformStrip from "@/components/PlatformStrip";
 import CatalogHealthForm from "@/components/CatalogHealthForm";
 
 export const metadata: Metadata = {
-  title: "Edatix — Tire & Wheel E-Commerce Data Services",
+  title: {
+    absolute: "Tire & Wheel E-Commerce Catalog Management & Data Services | Edatix",
+  },
   description:
     "Done-for-you catalog management, MAP compliance, fitment data, and freight ops — built exclusively for tire & wheel businesses.",
   alternates: { canonical: "/" },
@@ -124,9 +126,8 @@ const steps = [
   },
 ];
 
-// TODO: Replace placeholder cards (2 & 3) with real client data before launch.
-//       Card 1 is real (anonymized). Cards 2 & 3 use confirmed metrics but need
-//       real challenge/outcome copy from the client.
+// Card 1: real, anonymized. Cards 2 & 3: un-comment and fill in real data before publishing.
+// TODO (owner): provide challenge, outcome, and a second metric for cards 2 & 3.
 const caseStudies = [
   {
     clientType: "Regional Tire Retailer",
@@ -142,38 +143,31 @@ const caseStudies = [
       "We went from spending three days a month fixing listing errors to zero. The catalog is always current with manufacturer updates now.",
     quoteAuthor: "Operations Manager, Regional Tire Retailer",
   },
-  {
-    // TODO: Update clientType, challenge, and outcome with real data
-    clientType: "Wheel Distributor",
-    challenge:
-      "TODO: Fill in the real challenge this client faced — e.g., MAP violations going undetected, margin erosion from unmonitored channel pricing.",
-    outcome:
-      "TODO: Fill in the real outcome — e.g., fully managed MAP monitoring, violations caught within 24 hrs, no manufacturer complaints.",
-    metrics: [
-      { value: "100%", label: "MAP compliance maintained" },
-      { value: "TODO", label: "TODO: add a second confirmed metric" },
-    ],
-    quote:
-      "MAP pricing compliance was a constant headache. Now it's fully handled and we haven't had a single manufacturer complaint in six months.",
-    quoteAuthor: "E-commerce Director, Wheel Distributor",
-  },
-  {
-    // TODO: Update clientType, challenge, and outcome with real data
-    clientType: "Online Tire Retailer",
-    challenge:
-      "TODO: Fill in the real challenge — e.g., freight costs unknown/uncontrolled, oversized LTL eating margins on every order.",
-    outcome:
-      "TODO: Fill in the real outcome — e.g., full freight audit completed, $40K+ in savings identified, carrier program optimized.",
-    metrics: [
-      { value: "$40K+", label: "annual freight savings identified" },
-      { value: "TODO", label: "TODO: add a second confirmed metric" },
-    ],
-    quote:
-      "The fitment accuracy improvement alone reduced our return rate significantly in the first quarter. We should have done this years ago.",
-    quoteAuthor: "Owner, Online Tire Retailer",
-  },
+  // {
+  //   clientType: "Wheel Distributor",
+  //   challenge: "TODO: owner to provide real challenge copy",
+  //   outcome: "TODO: owner to provide real outcome copy",
+  //   metrics: [
+  //     { value: "100%", label: "MAP compliance maintained" },
+  //     { value: "TODO", label: "TODO: second confirmed metric" },
+  //   ],
+  //   quote: "MAP pricing compliance was a constant headache. Now it's fully handled and we haven't had a single manufacturer complaint in six months.",
+  //   quoteAuthor: "E-commerce Director, Wheel Distributor",
+  // },
+  // {
+  //   clientType: "Online Tire Retailer",
+  //   challenge: "TODO: owner to provide real challenge copy",
+  //   outcome: "TODO: owner to provide real outcome copy",
+  //   metrics: [
+  //     { value: "$40K+", label: "annual freight savings identified" },
+  //     { value: "TODO", label: "TODO: second confirmed metric" },
+  //   ],
+  //   quote: "The fitment accuracy improvement alone reduced our return rate significantly in the first quarter. We should have done this years ago.",
+  //   quoteAuthor: "Owner, Online Tire Retailer",
+  // },
 ];
 
+// TODO (owner): Add 2 more unique client testimonials. Do not reuse quotes from case study cards above.
 const testimonials = [
   {
     quote:
@@ -182,20 +176,8 @@ const testimonials = [
     role: "Operations Manager",
     company: "Regional Tire Retailer",
   },
-  {
-    quote:
-      "MAP pricing compliance was a constant headache. Now it's fully handled and we haven't had a single manufacturer complaint in six months.",
-    author: "Anonymized",
-    role: "E-commerce Director",
-    company: "Wheel Distributor",
-  },
-  {
-    quote:
-      "The fitment accuracy improvement alone reduced our return rate significantly in the first quarter. We should have done this years ago.",
-    author: "Anonymized",
-    role: "Owner",
-    company: "Online Tire Retailer",
-  },
+  // { quote: "TODO: real client quote 2", author: "Anonymized", role: "...", company: "..." },
+  // { quote: "TODO: real client quote 3", author: "Anonymized", role: "...", company: "..." },
 ];
 
 const audiences = [
@@ -244,8 +226,8 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.06] tracking-tight">
-                E-commerce data ops,{" "}
-                <span className="text-orange-400">built for tire &amp; wheel</span>
+                Tire &amp; Wheel E-Commerce{" "}
+                <span className="text-orange-400">Catalog Management &amp; Data Services</span>
               </h1>
               <p className="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl">
                 We handle your catalog, pricing, and operations end-to-end — so you can focus on
@@ -255,6 +237,8 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
+                  data-track-event="book_audit_click"
+                  data-track-label="hero"
                   className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-7 py-3.5 rounded-md transition-colors text-base shadow-lg shadow-orange-500/25"
                 >
                   Book a Free Audit

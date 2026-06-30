@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Resources — Tire & Wheel E-Commerce Data",
+  title: "Resources — Tire & Wheel E-Commerce Data Guides",
   description:
-    "Practical guides on catalog management, MAP compliance, fitment data, and freight ops for tire & wheel e-commerce businesses.",
+    "Practical guides on ACES/PIES catalog management, MAP compliance monitoring, fitment data errors, and LTL freight ops for tire & wheel e-commerce.",
+  alternates: { canonical: "/resources" },
 };
 
 const articles = [
@@ -43,9 +45,15 @@ const categoryColors: Record<string, string> = {
   Operations: "bg-green-100 text-green-700",
 };
 
+const breadcrumb = breadcrumbLd([{ name: "Resources", url: "/resources" }]);
+
 export default function ResourcesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       {/* Header */}
       <section className="bg-slate-900 text-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -2,9 +2,10 @@
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact & Book a Free Audit â€” Edatix",
+  title: “Book a Free Tire & Wheel Catalog Audit — Edatix”,
   description:
-    "Book a free 30-minute audit with Edatix. We'll review your tire and wheel e-commerce catalog, pricing, and operations â€” no obligation.",
+    “Book a free 30-minute audit with Edatix. We'll review your tire and wheel e-commerce catalog, pricing, and operations — no obligation.”,
+  alternates: { canonical: “/contact” },
 };
 
 export default function ContactPage() {

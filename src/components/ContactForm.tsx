@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "error";
 
@@ -36,6 +37,7 @@ export default function ContactForm() {
       });
 
       if (res.ok) {
+        trackEvent("contact_form_submit", { event_label: "contact_page" });
         router.push("/thank-you");
       } else {
         setStatus("error");

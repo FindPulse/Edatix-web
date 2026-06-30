@@ -30,46 +30,51 @@ function fmt(stat: StatDef, n: number) {
 
 export default function StatsBand() {
   const ref = useRef<HTMLElement>(null);
-  const [started, setStarted] = useState(false);
-  const [counts, setCounts] = useState<number[]>(() => STATS.map(() => 0));
-  const prefersReduced = useRef(false);
+  // SSR fallback: initialize to final values so search engines and no-JS users see real numbers
+  const [counts, setCounts] = useState<number[]>(() => STATS.map((s) => s.target));
+  const animated = useRef(false);
 
   useEffect(() => {
-    prefersReduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return; // Already showing final values — no animation needed
+
     const el = ref.current;
     if (!el) return;
+
+    let rafId = 0;
+
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setStarted(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+        if (!entry.isIntersecting || animated.current) return;
+        animated.current = true;
+        obs.disconnect();
 
-  useEffect(() => {
-    if (!started) return;
-    if (prefersReduced.current) {
-      setCounts(STATS.map((s) => s.target));
-      return;
-    }
-    let raf: number;
-    let t0: number | null = null;
-    const animate = (ts: number) => {
-      if (!t0) t0 = ts;
-      const progress = Math.min((ts - t0) / DURATION_MS, 1);
-      const eased = easeOut(progress);
-      setCounts(STATS.map((s) => Math.round(s.target * eased)));
-      if (progress < 1) raf = requestAnimationFrame(animate);
-      else setCounts(STATS.map((s) => s.target));
+        // Reset to 0, then let one paint flush before starting the animation
+        setCounts(STATS.map(() => 0));
+        requestAnimationFrame(() => {
+          requestAnimationFrame((startTs) => {
+            const tick = (ts: number) => {
+              const progress = Math.min((ts - startTs) / DURATION_MS, 1);
+              setCounts(STATS.map((s) => Math.round(s.target * easeOut(progress))));
+              if (progress < 1) {
+                rafId = requestAnimationFrame(tick);
+              } else {
+                setCounts(STATS.map((s) => s.target));
+              }
+            };
+            rafId = requestAnimationFrame(tick);
+          });
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    obs.observe(el);
+    return () => {
+      obs.disconnect();
+      cancelAnimationFrame(rafId);
     };
-    raf = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(raf);
-  }, [started]);
+  }, []);
 
   return (
     <section
@@ -83,7 +88,7 @@ export default function StatsBand() {
             <div key={i} className="text-center">
               <div
                 className="text-3xl sm:text-4xl font-bold text-orange-500 tabular-nums"
-                aria-label={`${fmt(stat, STATS[i].target)} ${stat.label}`}
+                aria-label={`${fmt(stat, stat.target)} ${stat.label}`}
               >
                 {fmt(stat, counts[i])}
               </div>

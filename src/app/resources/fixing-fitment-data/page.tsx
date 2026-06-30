@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Fixing Fitment Data to Cut Returns",
+  title: "Tire Fitment Data Errors Causing Returns — How to Fix Them",
   description:
     "Wrong fitment data causes wrong-fit orders, returns, and marketplace penalties. Learn what causes fitment errors in tire catalogs and how to fix them systematically.",
+  alternates: { canonical: "/resources/fixing-fitment-data" },
 };
 
 // TODO: This article is a structured stub. Replace each section body with full
 //       editorial content. Suggested length: 1,200–1,800 words for SEO value.
 //       Internal links are already wired to the correct service pages.
 
+const breadcrumb = breadcrumbLd([
+  { name: "Resources", url: "/resources" },
+  { name: "Fixing Fitment Data", url: "/resources/fixing-fitment-data" },
+]);
+
 export default function FixingFitmentDataPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       {/* Article header */}
       <header className="bg-slate-900 text-white py-14 md:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import ServicePageTemplate, { type ServicePageData } from "@/components/ServicePageTemplate";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Product Listings & Catalog Data — Edatix",
+  title: "Tire Catalog Management Service — Product Listings & Data",
   description:
-    "We build and maintain tire and wheel product catalogs — new listings, manufacturer launches, discontinued products, data mismatches, and size-specific images.",
+    "We build and maintain tire and wheel product catalogs — new listings, manufacturer launches, discontinued products, ACES/PIES data mismatches, and size-specific images.",
+  alternates: { canonical: "/services/product-listings" },
 };
+
+const breadcrumb = breadcrumbLd([
+  { name: "Services", url: "/services" },
+  { name: "Product Listings & Catalog Data", url: "/services/product-listings" },
+]);
 
 const data: ServicePageData = {
   eyebrow: "Category A · Product Listings & Catalog Data",
@@ -181,5 +188,13 @@ const data: ServicePageData = {
 };
 
 export default function ProductListingsPage() {
-  return <ServicePageTemplate data={data} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <ServicePageTemplate data={data} />
+    </>
+  );
 }

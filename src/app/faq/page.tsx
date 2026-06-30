@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTABand from "@/components/CTABand";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FAQ — Tire & Wheel E-Commerce Data",
+  title: "FAQ — ACES/PIES Fitment Data, MAP Compliance & Tire E-Commerce",
   description:
-    "Answers to common questions about Edatix — ACES/PIES fitment data, MAP compliance, oversized freight, how we work, and how to get started.",
+    "Answers to common questions about Edatix — ACES/PIES fitment data, MAP compliance monitoring, oversized freight, how we work, and how to get started.",
+  alternates: { canonical: "/faq" },
 };
 
 const sections = [
@@ -153,9 +155,15 @@ const faqJsonLd = {
   ),
 };
 
+const breadcrumb = breadcrumbLd([{ name: "FAQ", url: "/faq" }]);
+
 export default function FAQPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

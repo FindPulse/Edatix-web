@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ServicePageTemplate, { type ServicePageData } from "@/components/ServicePageTemplate";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Orders & Shipping Operations — Edatix",
+  title: "Oversized Tire & Wheel Freight Operations — Edatix",
   description:
-    "Shipping cost analysis and order planning augmentation for tire and wheel e-commerce — protect your margins on every heavy, oversized shipment.",
+    "Shipping cost analysis and order planning for tire and wheel e-commerce — audit LTL freight billing, recover overcharges, and protect your margins.",
+  alternates: { canonical: "/services/orders-shipping" },
 };
 
 const data: ServicePageData = {
@@ -148,6 +150,19 @@ const data: ServicePageData = {
     "Book a free audit and we'll show you where your freight margins are leaking — and what it would take to close the gaps.",
 };
 
+const breadcrumb = breadcrumbLd([
+  { name: "Services", url: "/services" },
+  { name: "Orders & Shipping Operations", url: "/services/orders-shipping" },
+]);
+
 export default function OrdersShippingPage() {
-  return <ServicePageTemplate data={data} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <ServicePageTemplate data={data} />
+    </>
+  );
 }

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import CaseStudyCard from "@/components/CaseStudyCard";
 import CTABand from "@/components/CTABand";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Results — Edatix",
+  title: "Client Results — Tire & Wheel E-Commerce Data Services",
   description:
-    "Real outcomes from tire and wheel e-commerce businesses — catalog cleanup, pricing compliance, and freight savings. Names anonymized, numbers real.",
+    "Real outcomes from tire and wheel e-commerce businesses — catalog cleanup, MAP compliance, and freight savings. Names anonymized, numbers real.",
+  alternates: { canonical: "/results" },
 };
 
 const caseStudies = [
@@ -64,9 +66,15 @@ const aggregateStats = [
   { value: "3×", label: "Faster catalog update cycles" },
 ];
 
+const breadcrumb = breadcrumbLd([{ name: "Results", url: "/results" }]);
+
 export default function ResultsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <Hero
         eyebrow="Results"
         heading="Real outcomes for tire & wheel businesses."

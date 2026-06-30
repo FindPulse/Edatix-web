@@ -4,9 +4,10 @@ import Hero from "@/components/Hero";
 import CTABand from "@/components/CTABand";
 
 export const metadata: Metadata = {
-  title: "Who We Serve — Edatix",
+  title: "Tire & Wheel E-Commerce Data Services for Retailers, Wholesalers & Distributors",
   description:
-    "Edatix serves tire and wheel retailers, wholesalers, and distributors — each with services tailored to their specific e-commerce data and operations challenges.",
+    "Edatix serves tire and wheel retailers, wholesalers, and distributors — fitment data for eBay Motors, MAP compliance, and catalog ops tailored for each business type.",
+  alternates: { canonical: "/who-we-serve" },
 };
 
 /* ── Data ─────────────────────────────────────────────────────────── */

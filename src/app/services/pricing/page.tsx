@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ServicePageTemplate, { type ServicePageData } from "@/components/ServicePageTemplate";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pricing Management — Edatix",
+  title: "MAP Compliance Monitoring & Pricing Management — Edatix",
   description:
-    "Day-to-day price maintenance, rebate pricing, and MAP compliance for tire and wheel e-commerce — automated and managed so you never risk a manufacturer relationship.",
+    "Day-to-day price maintenance, rebate pricing, and MAP compliance monitoring for tire and wheel e-commerce — automated so you never risk a manufacturer relationship.",
+  alternates: { canonical: "/services/pricing" },
 };
 
 const data: ServicePageData = {
@@ -156,6 +158,19 @@ const data: ServicePageData = {
     "Book a free audit and we'll review your current pricing setup, identify any MAP violations, and show you what a managed approach looks like.",
 };
 
+const breadcrumb = breadcrumbLd([
+  { name: "Services", url: "/services" },
+  { name: "Pricing Management & MAP Compliance", url: "/services/pricing" },
+]);
+
 export default function PricingPage() {
-  return <ServicePageTemplate data={data} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <ServicePageTemplate data={data} />
+    </>
+  );
 }

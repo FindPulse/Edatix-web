@@ -1,18 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Staying MAP-Compliant Across Hundreds of SKUs",
+  title: "MAP Violation Detection & Compliance for Tire & Wheel Sellers",
   description:
-    "Manual MAP monitoring breaks at scale. Learn how MAP violations happen in tire & wheel e-commerce, what they cost, and how to run a compliance process that actually works.",
+    "Manual MAP monitoring breaks at scale. Learn how MAP violations happen in tire & wheel e-commerce, what they cost, and how to run a compliance process that works.",
+  alternates: { canonical: "/resources/map-compliance" },
 };
 
 // TODO: This article is a structured stub. Replace each section body with full
 //       editorial content. Suggested length: 1,200–1,600 words.
 
+const breadcrumb = breadcrumbLd([
+  { name: "Resources", url: "/resources" },
+  { name: "MAP Compliance", url: "/resources/map-compliance" },
+]);
+
 export default function MapCompliancePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <header className="bg-slate-900 text-white py-14 md:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-6">
