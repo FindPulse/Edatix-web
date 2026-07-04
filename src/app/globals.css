@@ -63,3 +63,52 @@ body {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* ── Hero visual (wheel + scrolling spec columns) ────────────── */
+@keyframes heroSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heroSpinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes heroCodeScroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+@keyframes heroBreathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.9;  transform: scale(1.06); }
+}
+
+.hero-wheel-spin {
+  animation: heroSpin 60s linear infinite;
+}
+
+.hero-wheel-spin-fast {
+  animation: heroSpin 7s linear infinite;
+}
+
+.hero-wheel-spin-reverse {
+  animation: heroSpinReverse 40s linear infinite;
+}
+
+.hero-code-scroll {
+  animation: heroCodeScroll 30s linear infinite;
+}
+
+.hero-breathe {
+  animation: heroBreathe 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wheel-spin,
+  .hero-wheel-spin-fast,
+  .hero-wheel-spin-reverse,
+  .hero-code-scroll,
+  .hero-breathe {
+    animation: none;
+  }
+}

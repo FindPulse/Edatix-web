@@ -39,7 +39,7 @@ Search the codebase for `// TODO:` to find all marked locations.
 
 | Component | Purpose |
 |---|---|
-| `ProcessCycle` | Animated "Audit → Clean → Manage → Optimize" in hero |
+| `HeroWheel` | Decorative spinning wheel graphic in hero (aria-hidden) |
 | `StatsBand` | Count-up stats (scroll-triggered) |
 | `DiagnosisModule` | Tabbed pain-point diagnosis with 3-stage panels |
 | `PlatformStrip` | CSS marquee of platforms we work with |
@@ -177,7 +177,7 @@ Or connect the GitHub repo to Vercel for automatic deploys on every push.
 ## Accessibility
 
 All new interactive components meet WCAG AA:
-- `ProcessCycle`: full ARIA tablist/tab/tabpanel pattern, keyboard navigable
+- `HeroWheel`: purely decorative, `aria-hidden="true"`, no interactive semantics needed
 - `DiagnosisModule`: ARIA tablist, keyboard arrow-key navigation, deep-linkable via URL hash
 - `StatsBand`: `aria-label` on section, `aria-label` on each stat showing final value
 - `PlatformStrip`: decorative marquee hidden from screen readers, real list accessible via `sr-only`

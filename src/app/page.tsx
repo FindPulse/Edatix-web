@@ -5,7 +5,7 @@ import ProcessSteps from "@/components/ProcessSteps";
 import TestimonialSlider from "@/components/TestimonialSlider";
 import CTABand from "@/components/CTABand";
 import CaseStudyCard from "@/components/CaseStudyCard";
-import ProcessCycle from "@/components/ProcessCycle";
+import HeroWheel from "@/components/HeroWheel";
 import StatsBand from "@/components/StatsBand";
 import DiagnosisModule from "@/components/DiagnosisModule";
 import PlatformStrip from "@/components/PlatformStrip";
@@ -86,6 +86,13 @@ const services = [
       "Start free with our fitment chatbot. Scale up with pay-as-you-go data augmentation or optional storefront design help.",
     href: "/services/add-ons",
   },
+];
+
+// Decorative background columns behind the hero (aria-hidden, purely atmospheric).
+const specColumns: string[][] = [
+  ["235/55R17", "ACES 4.2", "5×114.3", "18×8.5 +35", "UTQG 500AA", "P225/65R16", "MAP →"],
+  ["LT265/70R17", "6×139.7", "225/45ZR18", "Y/M/M/T fitment", "305/30R19", "PIES 7.2"],
+  ["SKU 48120", "255/35R20", "4×100", "295/25R22", "UTQG 620AB", "245/50R18"],
 ];
 
 const nichePoints = [
@@ -216,6 +223,40 @@ export default function HomePage() {
       >
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none" aria-hidden="true" />
 
+        {/* Ambient orange glow */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(60% 60% at 78% 35%, rgba(249,115,22,0.14) 0%, transparent 60%)",
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Decorative scrolling spec-code columns (desktop only) */}
+        <div
+          className="absolute inset-0 overflow-hidden pointer-events-none hidden lg:block"
+          style={{
+            opacity: 0.5,
+            maskImage: "linear-gradient(180deg, transparent, #000 20%, #000 75%, transparent)",
+            WebkitMaskImage: "linear-gradient(180deg, transparent, #000 20%, #000 75%, transparent)",
+          }}
+          aria-hidden="true"
+        >
+          <div className="absolute inset-0 flex justify-end gap-10 pr-8 lg:pr-16">
+            {specColumns.map((lines, i) => (
+              <div
+                key={i}
+                className="hero-code-scroll font-mono text-sm leading-[2.6] text-slate-600 whitespace-nowrap"
+                style={{ animationDuration: `${26 + i * 6}s`, animationDelay: `${-i * 6}s` }}
+              >
+                {[...lines, ...lines].map((line, j) => (
+                  <div key={j}>{line}</div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Left: text */}
@@ -269,12 +310,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: process cycle */}
-            <div>
-              <p className="text-slate-500 text-xs font-semibold uppercase tracking-widest mb-3 text-center lg:text-left">
-                How we work
-              </p>
-              <ProcessCycle />
+            {/* Right: wheel visual (hidden below lg — mobile hero is text-only) */}
+            <div className="hidden lg:flex justify-center">
+              <HeroWheel />
             </div>
           </div>
         </div>
