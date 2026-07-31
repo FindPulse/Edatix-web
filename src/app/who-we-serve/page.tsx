@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import CTABand from "@/components/CTABand";
+import Hero from "@/components/sections/Hero";
+import CTABand from "@/components/sections/CTABand";
 
 export const metadata: Metadata = {
   title: "Tire & Wheel E-Commerce Data Services for Retailers, Wholesalers & Distributors",
@@ -171,14 +171,14 @@ export default function WhoWeServePage() {
       />
 
       {/* Sticky in-page navigation */}
-      <nav className="bg-white border-b border-slate-200 sticky top-16 z-40">
+      <nav className="bg-white border-b border-rubber-700/20 sticky top-16 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex overflow-x-auto gap-0">
             {audiences.map((a) => (
               <a
                 key={a.id}
                 href={`#${a.id}`}
-                className="flex-shrink-0 px-6 py-4 text-sm font-semibold text-slate-500 hover:text-orange-500 border-b-2 border-transparent hover:border-orange-500 transition-all whitespace-nowrap"
+                className="flex-shrink-0 px-6 py-4 text-sm font-semibold text-graphite hover:text-rim border-b-2 border-transparent hover:border-rim transition-all whitespace-nowrap"
               >
                 {a.label}
               </a>
@@ -190,19 +190,19 @@ export default function WhoWeServePage() {
       {/* ── Audience sections ────────────────────────────────────── */}
       {audiences.map((audience, idx) => {
         const isDark = idx === 1; // Wholesalers get the dark treatment
-        const bg = isDark ? "bg-slate-900 text-white" : idx === 2 ? "bg-slate-50" : "bg-white";
-        const headingColor = isDark ? "text-white" : "text-slate-900";
-        const bodyColor = isDark ? "text-slate-300" : "text-slate-600";
-        const cardBg = isDark ? "bg-slate-800 border-slate-700" : "bg-white border-slate-200";
-        const cardTitle = isDark ? "text-white" : "text-slate-900";
-        const cardBody = isDark ? "text-slate-400" : "text-slate-600";
-        const tagColor = "text-orange-400";
+        const bg = isDark ? "bg-rubber-950 text-white" : idx === 2 ? "bg-surface" : "bg-white";
+        const headingColor = isDark ? "text-white" : "text-ink";
+        const bodyColor = isDark ? "text-graphite" : "text-graphite";
+        const cardBg = isDark ? "bg-rubber-800 border-rubber-700" : "bg-white border-rubber-700/20";
+        const cardTitle = isDark ? "text-white" : "text-ink";
+        const cardBody = isDark ? "text-graphite" : "text-graphite";
+        const tagColor = "text-rim";
         const serviceCardBg = isDark
-          ? "bg-slate-800/60 border-slate-700 hover:border-orange-500"
-          : "bg-white border-slate-200 hover:border-orange-300 hover:shadow-sm";
-        const serviceTitle = isDark ? "text-white" : "text-slate-900";
-        const serviceBody = isDark ? "text-slate-400" : "text-slate-500";
-        const serviceLink = "text-orange-400 hover:text-orange-300";
+          ? "bg-rubber-800/60 border-rubber-700 hover:border-rim"
+          : "bg-white border-rubber-700/20 hover:border-rim hover:shadow-sm";
+        const serviceTitle = isDark ? "text-white" : "text-ink";
+        const serviceBody = isDark ? "text-graphite" : "text-graphite";
+        const serviceLink = "text-rim hover:text-chrome";
 
         return (
           <section
@@ -240,7 +240,7 @@ export default function WhoWeServePage() {
                         className={`border rounded-xl p-5 ${cardBg}`}
                       >
                         <div className="flex items-start gap-3">
-                          <span className="mt-0.5 flex-shrink-0 text-orange-500">
+                          <span className="mt-0.5 flex-shrink-0 text-rim">
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                             </svg>
@@ -283,16 +283,16 @@ export default function WhoWeServePage() {
                   </div>
 
                   {/* Per-audience CTA */}
-                  <div className={`rounded-xl p-6 border ${isDark ? "bg-orange-500/10 border-orange-500/30" : "bg-orange-50 border-orange-200"}`}>
-                    <p className={`text-sm font-semibold mb-1 ${isDark ? "text-orange-400" : "text-orange-600"}`}>
+                  <div className={`rounded-xl p-6 border ${isDark ? "bg-chrome/10 border-rim/30" : "bg-surface border-rubber-700/25"}`}>
+                    <p className={`text-sm font-semibold mb-1 ${isDark ? "text-rim" : "text-rubber-700"}`}>
                       Ready to talk about your operation?
                     </p>
-                    <p className={`text-sm mb-4 ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+                    <p className={`text-sm mb-4 ${isDark ? "text-graphite" : "text-graphite"}`}>
                       Book a free 30-minute audit. We&apos;ll review your current setup and tell you exactly where we&apos;d start.
                     </p>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-md text-sm transition-colors"
+                      className="inline-flex items-center gap-2 bg-chrome hover:bg-white text-chrome-ink font-semibold px-5 py-2.5 rounded-md text-sm transition-colors"
                     >
                       Book a Free Audit <span aria-hidden="true">→</span>
                     </Link>
@@ -305,12 +305,12 @@ export default function WhoWeServePage() {
       })}
 
       {/* "Not sure which fits you?" bridge section */}
-      <section className="py-14 bg-white border-t border-slate-100">
+      <section className="py-14 bg-white border-t border-rubber-700/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">
+          <h2 className="text-2xl font-bold text-ink mb-3">
             Not sure which category you fall into?
           </h2>
-          <p className="text-slate-600 leading-relaxed mb-6">
+          <p className="text-graphite leading-relaxed mb-6">
             Many of our clients span more than one category — a wholesaler who also retails direct, or a
             distributor who operates a dealer portal. The free audit is the right place to start
             regardless. We&apos;ll figure out what fits your operation together.
@@ -318,13 +318,13 @@ export default function WhoWeServePage() {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
-              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-md transition-colors"
+              className="bg-chrome hover:bg-white text-chrome-ink font-semibold px-6 py-3 rounded-md transition-colors"
             >
               Book a Free Audit
             </Link>
             <Link
               href="/services"
-              className="border border-slate-300 hover:border-slate-500 text-slate-700 font-semibold px-6 py-3 rounded-md transition-colors"
+              className="border border-rubber-700/30 hover:border-rim text-ink/80 font-semibold px-6 py-3 rounded-md transition-colors"
             >
               Browse Services
             </Link>

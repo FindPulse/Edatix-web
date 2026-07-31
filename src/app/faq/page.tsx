@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import FAQAccordion from "@/components/FAQAccordion";
-import CTABand from "@/components/CTABand";
+import Hero from "@/components/sections/Hero";
+import FAQAccordion from "@/components/sections/FAQAccordion";
+import CTABand from "@/components/sections/CTABand";
 import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -179,7 +179,7 @@ export default function FAQPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           {sections.map((section) => (
             <div key={section.heading}>
-              <h2 className="text-xl font-bold text-slate-900 mb-6 pb-3 border-b border-slate-200">
+              <h2 className="text-xl font-bold text-ink mb-6 pb-3 border-b border-rubber-700/20">
                 {section.heading}
               </h2>
               <FAQAccordion items={section.items} heading="" sectionClassName="" inset />

@@ -33,8 +33,8 @@ export default function NewsletterForm() {
 
   if (status === "success") {
     return (
-      <p className="text-slate-300 text-sm">
-        <span className="text-orange-400 font-semibold">You&rsquo;re in.</span> We&rsquo;ll send
+      <p className="text-graphite text-sm">
+        <span className="text-rim font-semibold">You&rsquo;re in.</span> We&rsquo;ll send
         field notes on tire &amp; wheel e-commerce data — no spam, ever.
       </p>
     );
@@ -51,12 +51,12 @@ export default function NewsletterForm() {
         type="email"
         required
         placeholder="your@email.com"
-        className="flex-1 min-w-0 bg-slate-800 border border-slate-700 rounded-md px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+        className="flex-1 min-w-0 bg-rubber-800 border border-rubber-700 rounded-md px-3 py-2 text-sm text-white placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
       />
       <button
         type="submit"
         disabled={status === "sending"}
-        className="flex-none bg-orange-500 hover:bg-orange-600 disabled:bg-orange-400 text-white text-sm font-semibold px-4 py-2 rounded-md transition-colors whitespace-nowrap"
+        className="flex-none bg-chrome hover:bg-white disabled:bg-rim text-chrome-ink text-sm font-semibold px-4 py-2 rounded-md transition-colors whitespace-nowrap"
       >
         {status === "sending" ? "…" : "Subscribe"}
       </button>

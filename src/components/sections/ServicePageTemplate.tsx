@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import FAQAccordion from "@/components/FAQAccordion";
-import CTABand from "@/components/CTABand";
+import Hero from "@/components/sections/Hero";
+import FAQAccordion from "@/components/sections/FAQAccordion";
+import CTABand from "@/components/sections/CTABand";
 
 export interface ServicePageData {
   // Hero
@@ -47,17 +47,17 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
       {/* ── The problem ──────────────────────────────────────────── */}
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-10 max-w-2xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-10 max-w-2xl">
             {data.problemHeading}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {data.problemPoints.map((p) => (
               <div
                 key={p.title}
-                className="border-l-4 border-orange-500 bg-slate-50 rounded-r-xl pl-5 pr-6 py-5"
+                className="border-l-4 border-rim bg-surface rounded-r-xl pl-5 pr-6 py-5"
               >
-                <h3 className="font-semibold text-slate-900 mb-1.5 text-sm">{p.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{p.description}</p>
+                <h3 className="font-semibold text-ink mb-1.5 text-sm">{p.title}</h3>
+                <p className="text-graphite text-sm leading-relaxed">{p.description}</p>
               </div>
             ))}
           </div>
@@ -65,33 +65,33 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
       </section>
 
       {/* ── What's included ──────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-slate-50">
+      <section className="py-16 md:py-20 bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-2">
+            <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-2">
               What&apos;s included
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{data.includedHeading}</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink">{data.includedHeading}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {data.includedItems.map((item) => (
               <div
                 key={item.title}
-                className="bg-white border border-slate-200 rounded-xl p-6 hover:border-orange-300 hover:shadow-sm transition-all"
+                className="bg-white border border-rubber-700/20 rounded-xl p-6 hover:border-rim hover:shadow-sm transition-all"
               >
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="w-2 h-2 rounded-full bg-orange-500 flex-shrink-0" />
-                  <h3 className="font-semibold text-slate-900 text-sm">{item.title}</h3>
+                  <span className="w-2 h-2 rounded-full bg-chrome flex-shrink-0" />
+                  <h3 className="font-semibold text-ink text-sm">{item.title}</h3>
                 </div>
-                <p className="text-slate-600 text-sm leading-relaxed mb-3">{item.description}</p>
+                <p className="text-graphite text-sm leading-relaxed mb-3">{item.description}</p>
                 {item.bullets && item.bullets.length > 0 && (
-                  <ul className="space-y-1.5 mt-3 border-t border-slate-100 pt-3">
+                  <ul className="space-y-1.5 mt-3 border-t border-rubber-700/10 pt-3">
                     {item.bullets.map((b) => (
                       <li
                         key={b}
-                        className="flex items-start gap-1.5 text-slate-500 text-xs leading-relaxed"
+                        className="flex items-start gap-1.5 text-graphite text-xs leading-relaxed"
                       >
-                        <span className="text-orange-400 mt-0.5 flex-shrink-0">—</span>
+                        <span className="text-rim mt-0.5 flex-shrink-0">—</span>
                         {b}
                       </li>
                     ))}
@@ -107,19 +107,19 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-2">
+            <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-2">
               Our process
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{data.processHeading}</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink">{data.processHeading}</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {data.processSteps.map((step, i) => (
               <div key={i} className="flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-full bg-orange-500 text-white font-bold text-xl flex items-center justify-center mb-4 shadow-lg shadow-orange-500/25">
+                <div className="w-12 h-12 rounded-full bg-chrome text-chrome-ink font-bold text-xl flex items-center justify-center mb-4 shadow-lg shadow-rim/20">
                   {i + 1}
                 </div>
-                <h3 className="font-semibold text-slate-900 mb-2">{step.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{step.description}</p>
+                <h3 className="font-semibold text-ink mb-2">{step.title}</h3>
+                <p className="text-graphite text-sm leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>
@@ -127,27 +127,27 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
       </section>
 
       {/* ── Niche knowledge ──────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-slate-900 text-white">
+      <section className="py-16 md:py-20 bg-rubber-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest mb-4">
+              <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-4">
                 Industry knowledge
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold mb-5">{data.nicheHeading}</h2>
-              <p className="text-slate-300 leading-relaxed">{data.nicheBody}</p>
+              <p className="text-graphite leading-relaxed">{data.nicheBody}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {data.nicheFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-slate-600 transition-colors"
+                  className="bg-rubber-800 border border-rubber-700 rounded-xl p-5 hover:border-rubber-700 transition-colors"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="w-2 h-2 rounded-full bg-orange-500 flex-shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-chrome flex-shrink-0" />
                     <span className="text-white font-semibold text-sm">{fact.label}</span>
                   </div>
-                  <p className="text-slate-400 text-xs leading-relaxed">{fact.detail}</p>
+                  <p className="text-graphite text-xs leading-relaxed">{fact.detail}</p>
                 </div>
               ))}
             </div>
@@ -156,19 +156,19 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
       </section>
 
       {/* ── Results callout ──────────────────────────────────────── */}
-      <section className="py-16 md:py-20 bg-slate-50">
+      <section className="py-16 md:py-20 bg-surface">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-4">
+          <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-4">
             Real results
           </p>
-          <div className="text-7xl sm:text-8xl font-bold text-orange-500 leading-none mb-3">
+          <div className="text-7xl sm:text-8xl font-bold text-rim leading-none mb-3">
             {data.resultStat}
           </div>
-          <div className="text-slate-900 font-semibold text-xl mb-5">{data.resultStatLabel}</div>
-          <p className="text-slate-600 leading-relaxed max-w-xl mx-auto">{data.resultStory}</p>
+          <div className="text-ink font-semibold text-xl mb-5">{data.resultStatLabel}</div>
+          <p className="text-graphite leading-relaxed max-w-xl mx-auto">{data.resultStory}</p>
           <Link
             href="/results"
-            className="mt-6 inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-600 font-semibold text-sm transition-colors"
+            className="mt-6 inline-flex items-center gap-1.5 text-rim hover:text-rubber-700 font-semibold text-sm transition-colors"
           >
             See full case studies <span aria-hidden="true">→</span>
           </Link>

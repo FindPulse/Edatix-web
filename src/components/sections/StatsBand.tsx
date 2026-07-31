@@ -7,13 +7,38 @@ interface StatDef {
   prefix: string;
   suffix: string;
   label: string;
+  detail: string;
 }
 
 const STATS: StatDef[] = [
-  { target: 12000, prefix: "", suffix: "+", label: "SKUs managed monthly" },
-  { target: 94,    prefix: "", suffix: "%", label: "average error reduction" },
-  { target: 40,    prefix: "$", suffix: "K+", label: "freight savings identified" },
-  { target: 3,     prefix: "", suffix: "×", label: "faster catalog cycles" },
+  {
+    target: 12000,
+    prefix: "",
+    suffix: "+",
+    label: "SKUs under management",
+    detail: "Active listings kept current across channels",
+  },
+  {
+    target: 94,
+    prefix: "",
+    suffix: "%",
+    label: "catalog error reduction",
+    detail: "Measured after first managed cleanup cycle",
+  },
+  {
+    target: 40,
+    prefix: "$",
+    suffix: "K+",
+    label: "freight savings found",
+    detail: "Recoverable LTL and dimensional-weight waste",
+  },
+  {
+    target: 3,
+    prefix: "",
+    suffix: "×",
+    label: "faster update cycles",
+    detail: "From manufacturer change to live listing",
+  },
 ];
 
 const DURATION_MS = 2200;
@@ -30,13 +55,12 @@ function fmt(stat: StatDef, n: number) {
 
 export default function StatsBand() {
   const ref = useRef<HTMLElement>(null);
-  // SSR fallback: initialize to final values so search engines and no-JS users see real numbers
   const [counts, setCounts] = useState<number[]>(() => STATS.map((s) => s.target));
   const animated = useRef(false);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return; // Already showing final values — no animation needed
+    if (reduced) return;
 
     const el = ref.current;
     if (!el) return;
@@ -49,7 +73,6 @@ export default function StatsBand() {
         animated.current = true;
         obs.disconnect();
 
-        // Reset to 0, then let one paint flush before starting the animation
         setCounts(STATS.map(() => 0));
         requestAnimationFrame(() => {
           requestAnimationFrame((startTs) => {
@@ -79,20 +102,32 @@ export default function StatsBand() {
   return (
     <section
       ref={ref}
-      className="bg-slate-900 border-y border-slate-800 py-12"
+      className="relative overflow-hidden border-b border-rubber-700/10 bg-white py-16 md:py-20"
       aria-label="Key results"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rubber-700">
+            Proof in the numbers
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Outcomes tire &amp; wheel sellers actually feel
+          </h2>
+        </div>
+        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6">
           {STATS.map((stat, i) => (
-            <div key={i} className="text-center">
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-rubber-700/15 bg-surface p-5 text-center md:p-6"
+            >
               <div
-                className="text-3xl sm:text-4xl font-bold text-orange-500 tabular-nums"
+                className="text-3xl font-bold tabular-nums text-rubber-950 sm:text-4xl"
                 aria-label={`${fmt(stat, stat.target)} ${stat.label}`}
               >
                 {fmt(stat, counts[i])}
               </div>
-              <div className="mt-1.5 text-sm text-slate-400">{stat.label}</div>
+              <div className="mt-2 text-sm font-semibold text-ink">{stat.label}</div>
+              <p className="mt-1.5 text-xs leading-relaxed text-graphite">{stat.detail}</p>
             </div>
           ))}
         </div>

@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact",                              priority: 0.8, freq: "monthly" },
     { path: "/faq",                                  priority: 0.7, freq: "monthly" },
     { path: "/fitment-chatbot",                      priority: 0.8, freq: "monthly" },
+    { path: "/wheel-visualizer",                     priority: 0.8, freq: "monthly" },
     { path: "/resources",                            priority: 0.8, freq: "weekly"  },
     { path: "/resources/fixing-fitment-data",        priority: 0.7, freq: "monthly" },
     { path: "/resources/map-compliance",             priority: 0.7, freq: "monthly" },

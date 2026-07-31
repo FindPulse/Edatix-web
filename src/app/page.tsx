@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import ServiceCard from "@/components/ServiceCard";
-import ProcessSteps from "@/components/ProcessSteps";
-import TestimonialSlider from "@/components/TestimonialSlider";
-import CTABand from "@/components/CTABand";
-import CaseStudyCard from "@/components/CaseStudyCard";
-import HeroWheel from "@/components/HeroWheel";
-import StatsBand from "@/components/StatsBand";
-import DiagnosisModule from "@/components/DiagnosisModule";
-import PlatformStrip from "@/components/PlatformStrip";
-import CatalogHealthForm from "@/components/CatalogHealthForm";
+import ServiceCard from "@/components/sections/ServiceCard";
+import ProcessSteps from "@/components/sections/ProcessSteps";
+import TestimonialSlider from "@/components/sections/TestimonialSlider";
+import CTABand from "@/components/sections/CTABand";
+import CaseStudyCard from "@/components/sections/CaseStudyCard";
+import HeroWheel from "@/components/sections/HeroWheel";
+import StatsBand from "@/components/sections/StatsBand";
+import DiagnosisModule from "@/components/sections/DiagnosisModule";
+import PlatformStrip from "@/components/sections/PlatformStrip";
+import CatalogHealthForm from "@/components/sections/CatalogHealthForm";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: {
@@ -20,71 +22,42 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/* ── Icons ───────────────────────────────────────────────────────── */
-
-function IconCatalog() {
-  return (
-    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
-    </svg>
-  );
-}
-
-function IconPricing() {
-  return (
-    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 6h.008v.008H6V6z" />
-    </svg>
-  );
-}
-
-function IconTruck() {
-  return (
-    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-    </svg>
-  );
-}
-
-function IconPuzzle() {
-  return (
-    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
-    </svg>
-  );
-}
-
-/* ── Page data ────────────────────────────────────────────────────── */
+/* ── Page ─────────────────────────────────────────────────────────── */
 
 const services = [
   {
-    icon: <IconCatalog />,
-    title: "Product Listings & Catalog Data",
+    eyebrow: "Catalog ops",
+    title: "Product listings that stay shoppable",
     description:
-      "We build and maintain every SKU — new launches, discontinued products, data mismatches, and size-specific images. Your catalog, always current.",
+      "New launches, discontinuations, size-specific images, and ACES/PIES fitment — maintained so every channel listing converts instead of creating returns.",
     href: "/services/product-listings",
+    image: images.eldoradoAngle,
+    imageFit: "contain" as const,
   },
   {
-    icon: <IconPricing />,
-    title: "Pricing Management",
+    eyebrow: "Pricing & MAP",
+    title: "MAP-safe pricing without the scramble",
     description:
-      "Day-to-day price maintenance, rebate pricing, and MAP compliance — so you stay competitive without risking manufacturer relationships.",
+      "Day-to-day price maintenance, rebates, and MAP monitoring across Amazon, eBay, Walmart, and your DTC store — competitive without manufacturer risk.",
     href: "/services/pricing",
+    image: images.elementRim,
+    imageFit: "contain" as const,
   },
   {
-    icon: <IconTruck />,
-    title: "Orders & Shipping Operations",
+    eyebrow: "Freight & orders",
+    title: "Oversized shipping that protects margin",
     description:
-      "We analyze your freight costs and help plan orders — protecting your margins on every oversized tire and wheel shipment.",
+      "Tire and wheel LTL is its own language. We audit freight spend, recover waste, and help plan orders so dimensional weight stops eating your profit.",
     href: "/services/orders-shipping",
+    image: images.sectionFreight,
   },
   {
-    icon: <IconPuzzle />,
-    title: "Add-ons & Flexible Plans",
+    eyebrow: "Storefront tools",
+    title: "Fitment chatbot & visualizer add-ons",
     description:
-      "Start free with our fitment chatbot. Scale up with pay-as-you-go data augmentation or optional storefront design help.",
+      "Start free with a fitment chatbot. Scale into wheel visualizers, catalog health checks, and UX work that turns browsers into buyers.",
     href: "/services/add-ons",
+    image: images.sectionAddons,
   },
 ];
 
@@ -97,84 +70,71 @@ const specColumns: string[][] = [
 
 const nichePoints = [
   {
-    title: "Tire size specs",
-    detail: "Width / aspect ratio / rim diameter, load index, speed rating, UTQG — we read it fluently.",
+    title: "Tire size fluency",
+    detail:
+      "Width, aspect ratio, rim diameter, load index, speed rating, UTQG — we maintain catalogs in the language your buyers search.",
   },
   {
-    title: "Fitment accuracy",
-    detail: "Year / make / model / trim fitment data that prevents wrong orders and bad reviews.",
+    title: "Fitment that ships right",
+    detail:
+      "YMM + trim + bolt pattern validation so shoppers get the right SKU the first time — fewer returns, better reviews.",
   },
   {
-    title: "MAP & rebate rules",
-    detail: "Manufacturer pricing policies enforced automatically across your entire catalog.",
+    title: "MAP without drama",
+    detail:
+      "Manufacturer floors enforced across every channel. Catch violations before partners escalate or margins collapse.",
   },
   {
-    title: "Oversized freight",
-    detail: "Tire & wheel LTL rules that most platforms and carriers handle differently — we know where the money hides.",
+    title: "LTL that pencils out",
+    detail:
+      "Oversized tire and wheel freight rules differ by carrier and platform. We find the dollars hiding in dim weight.",
   },
 ];
 
 const steps = [
   {
-    title: "Free Audit",
-    description: "We review your catalog, pricing, and ops to identify exactly where data is costing you money.",
+    title: "Diagnose the leaks",
+    description:
+      "We audit fitment, MAP risk, catalog drift, and freight waste — then put dollar signs on what’s leaking.",
+    outcome: "Week 1",
   },
   {
-    title: "Custom Plan",
-    description: "We scope a plan specific to your platforms, SKU count, and every problem found in the audit.",
+    title: "Build your playbook",
+    description:
+      "A scoped plan for your channels and SKU count — ranked by ROI, not a one-size retainer deck.",
+    outcome: "Clear scope",
   },
   {
-    title: "We Execute",
-    description: "Our team handles the work — cleaning, building, correcting, and managing your data end to end.",
+    title: "We run the work",
+    description:
+      "Cleanup, validation, feeds, and channel updates — executed by our team so yours can sell.",
+    outcome: "Hands-off ops",
   },
   {
-    title: "Ongoing Optimization",
-    description: "We monitor manufacturer launches, pricing shifts, and data drift so you never fall behind again.",
+    title: "Stay ahead of change",
+    description:
+      "Launches, MAP shifts, and data drift get handled continuously. Your catalog doesn’t go stale again.",
+    outcome: "Always on",
   },
 ];
 
-// Card 1: real, anonymized. Cards 2 & 3: un-comment and fill in real data before publishing.
-// TODO (owner): provide challenge, outcome, and a second metric for cards 2 & 3.
 const caseStudies = [
   {
     clientType: "Regional Tire Retailer",
     challenge:
-      "Catalog riddled with fitment errors causing wrong-fit returns and marketplace suppression notices. Team spending three days per month manually correcting data.",
+      "Fitment errors drove wrong-fit returns and marketplace suppression. Ops spent three days a month hand-fixing listings.",
     outcome:
-      "Catalog cleaned, validated against ACES/PIES standards, and put on an ongoing managed update cycle. Zero suppression notices in 6+ months since.",
+      "Full ACES/PIES cleanup plus a managed update cycle. Zero suppression notices for 6+ months — and the team got their time back.",
     metrics: [
-      { value: "94%", label: "reduction in catalog errors" },
+      { value: "94%", label: "catalog error reduction" },
       { value: "0", label: "suppression notices in 6 months" },
     ],
     quote:
       "We went from spending three days a month fixing listing errors to zero. The catalog is always current with manufacturer updates now.",
     quoteAuthor: "Operations Manager, Regional Tire Retailer",
   },
-  // {
-  //   clientType: "Wheel Distributor",
-  //   challenge: "TODO: owner to provide real challenge copy",
-  //   outcome: "TODO: owner to provide real outcome copy",
-  //   metrics: [
-  //     { value: "100%", label: "MAP compliance maintained" },
-  //     { value: "TODO", label: "TODO: second confirmed metric" },
-  //   ],
-  //   quote: "MAP pricing compliance was a constant headache. Now it's fully handled and we haven't had a single manufacturer complaint in six months.",
-  //   quoteAuthor: "E-commerce Director, Wheel Distributor",
-  // },
-  // {
-  //   clientType: "Online Tire Retailer",
-  //   challenge: "TODO: owner to provide real challenge copy",
-  //   outcome: "TODO: owner to provide real outcome copy",
-  //   metrics: [
-  //     { value: "$40K+", label: "annual freight savings identified" },
-  //     { value: "TODO", label: "TODO: second confirmed metric" },
-  //   ],
-  //   quote: "The fitment accuracy improvement alone reduced our return rate significantly in the first quarter. We should have done this years ago.",
-  //   quoteAuthor: "Owner, Online Tire Retailer",
-  // },
 ];
 
-// TODO (owner): Add 2 more unique client testimonials. Do not reuse quotes from case study cards above.
 const testimonials = [
   {
     quote:
@@ -183,29 +143,49 @@ const testimonials = [
     role: "Operations Manager",
     company: "Regional Tire Retailer",
   },
-  // { quote: "TODO: real client quote 2", author: "Anonymized", role: "...", company: "..." },
-  // { quote: "TODO: real client quote 3", author: "Anonymized", role: "...", company: "..." },
 ];
 
 const audiences = [
   {
     label: "Retailers",
-    description: "Selling direct-to-consumer on your own store or marketplaces.",
-    points: ["Clean listings that convert", "Fitment accuracy that stops returns", "MAP compliance on every channel"],
+    description: "DTC and marketplace sellers who need listings that convert and fitment that does not create returns.",
+    points: [
+      "Clean, shoppable product data",
+      "Fitment accuracy that cuts returns",
+      "MAP compliance on every channel",
+    ],
     href: "/who-we-serve",
+    image: images.sectionRetail,
   },
   {
     label: "Wholesalers",
-    description: "Managing massive SKU counts and complex tiered pricing for dealers.",
-    points: ["Bulk catalog management at scale", "Tiered & dealer pricing logic", "Manufacturer feed integration"],
+    description: "High SKU counts and dealer pricing that must stay accurate as manufacturers change weekly.",
+    points: [
+      "Bulk catalog management at scale",
+      "Tiered & dealer pricing logic",
+      "Manufacturer feed integration",
+    ],
     href: "/who-we-serve",
+    image: images.sectionWholesale,
   },
   {
     label: "Distributors",
-    description: "Syndicating data across channels, brands, and fulfillment partners.",
-    points: ["Multi-channel data consistency", "Inventory & shipping operations", "Flexible, scalable engagement"],
+    description: "Multi-channel syndication where one bad attribute can cascade across partners and marketplaces.",
+    points: [
+      "Consistent data across channels",
+      "Inventory & shipping ops support",
+      "Flexible, scalable engagement",
+    ],
     href: "/who-we-serve",
+    image: images.sectionOps,
   },
+];
+
+const productStrip = [
+  { image: images.eldoradoSide, caption: "Sidewall catalog assets" },
+  { image: images.elementRim, caption: "Rim PNGs for visualizers" },
+  { image: images.eldoradoAngle, caption: "Angle shots that sell" },
+  { image: images.eldoradoTread, caption: "Tread detail for PDPs" },
 ];
 
 /* ── Page ─────────────────────────────────────────────────────────── */
@@ -214,39 +194,45 @@ export default function HomePage() {
   return (
     <>
       {/* ── 1. Hero ────────────────────────────────────────────────── */}
-      <section
-        className="relative bg-slate-900 text-white py-20 md:py-28 overflow-hidden"
-        style={{
-          backgroundImage: "radial-gradient(circle, rgba(100,116,139,0.18) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      >
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none" aria-hidden="true" />
-
-        {/* Ambient orange glow */}
+      <section className="relative bg-rubber-950 text-white pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+        {/* Layered atmosphere: mesh + grid + vignette */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: "radial-gradient(60% 60% at 78% 35%, rgba(249,115,22,0.14) 0%, transparent 60%)",
+            backgroundImage: `
+              radial-gradient(ellipse 80% 60% at 70% 40%, rgba(197,201,206,0.14) 0%, transparent 55%),
+              radial-gradient(ellipse 50% 40% at 15% 80%, rgba(232,234,237,0.05) 0%, transparent 50%),
+              linear-gradient(180deg, #0b0b0c 0%, #141416 45%, #0b0b0c 100%)
+            `,
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.35]"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(197,201,206,0.18) 1px, transparent 1px)",
+            backgroundSize: "26px 26px",
+            maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%)",
           }}
           aria-hidden="true"
         />
 
-        {/* Decorative scrolling spec-code columns (desktop only) */}
+        {/* Scrolling fitment / catalog codes — industry language as atmosphere */}
         <div
           className="absolute inset-0 overflow-hidden pointer-events-none hidden lg:block"
           style={{
-            opacity: 0.5,
-            maskImage: "linear-gradient(180deg, transparent, #000 20%, #000 75%, transparent)",
-            WebkitMaskImage: "linear-gradient(180deg, transparent, #000 20%, #000 75%, transparent)",
+            opacity: 0.45,
+            maskImage: "linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent)",
+            WebkitMaskImage: "linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent)",
           }}
           aria-hidden="true"
         >
-          <div className="absolute inset-0 flex justify-end gap-10 pr-8 lg:pr-16">
+          <div className="absolute inset-0 flex justify-end gap-10 pr-6 lg:pr-14">
             {specColumns.map((lines, i) => (
               <div
                 key={i}
-                className="hero-code-scroll font-mono text-sm leading-[2.6] text-slate-600 whitespace-nowrap"
+                className="hero-code-scroll font-mono text-sm leading-[2.6] text-graphite whitespace-nowrap"
                 style={{ animationDuration: `${26 + i * 6}s`, animationDelay: `${-i * 6}s` }}
               >
                 {[...lines, ...lines].map((line, j) => (
@@ -258,390 +244,491 @@ export default function HomePage() {
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            {/* Left: text */}
-            <div>
-              <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/25 text-orange-400 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-7 tracking-widest uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" aria-hidden="true" />
-                Exclusively for tire &amp; wheel businesses
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.06] tracking-tight">
-                Tire &amp; Wheel E-Commerce{" "}
-                <span className="text-orange-400">Catalog Management &amp; Data Services</span>
-              </h1>
-              <p className="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl">
-                We handle your catalog, pricing, and operations end-to-end — so you can focus on
-                selling, not spreadsheets. No generic agency. We speak tire.
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 xl:gap-16 items-center">
+            {/* Left: brand + offer */}
+            <div className="relative z-10">
+              <p className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-5">
+                Edatix
+                <span className="block text-base sm:text-lg font-semibold text-rim tracking-wide mt-1.5">
+                  Tire &amp; Wheel Data Ops
+                </span>
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="inline-flex items-center gap-2 bg-chrome/10 border border-rim/30 text-rim text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6 tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-rim animate-pulse" aria-hidden="true" />
+                Built for sellers — not a tire shop
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-6xl font-bold leading-[1.05] tracking-tight">
+                Tire &amp; Wheel E-Commerce{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-rim to-chrome">
+                  Catalog Management &amp; Data Services
+                </span>
+              </h1>
+              <p className="mt-6 text-lg sm:text-xl text-graphite leading-relaxed max-w-xl">
+                Done-for-you ACES/PIES fitment, MAP-safe pricing, freight visibility, and storefront
+                tools — for retailers, wholesalers, and distributors. We speak{" "}
+                <span className="text-white font-medium">235/55R17</span>, not generic agency.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
                 <Link
                   href="/contact"
                   data-track-event="book_audit_click"
                   data-track-label="hero"
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-7 py-3.5 rounded-md transition-colors text-base shadow-lg shadow-orange-500/25"
+                  className="bg-chrome hover:bg-white text-chrome-ink font-semibold px-7 py-3.5 rounded-md transition-colors text-base shadow-lg shadow-chrome/10"
                 >
                   Book a Free Audit
                 </Link>
                 <Link
-                  href="/services"
-                  className="border border-slate-600 hover:border-slate-400 text-slate-200 hover:text-white font-semibold px-7 py-3.5 rounded-md transition-colors text-base"
+                  href="/wheel-visualizer"
+                  className="border border-rubber-700 hover:border-rim/60 bg-rubber-950/40 hover:bg-rubber-800/60 text-chrome hover:text-white font-semibold px-7 py-3.5 rounded-md transition-colors text-base backdrop-blur-sm"
                 >
-                  See Our Services
+                  Try wheel visualizer
                 </Link>
               </div>
 
-              {/* Stat pills */}
-              <div className="mt-10 flex flex-wrap gap-3">
-                {[
-                  { value: "12,000+", label: "SKUs managed" },
-                  { value: "94%", label: "error reduction" },
-                  { value: "$40K+", label: "freight savings" },
-                ].map((m) => (
-                  <div
-                    key={m.label}
-                    className="flex items-center gap-2.5 bg-slate-800/80 border border-slate-700 rounded-full px-4 py-2 text-sm backdrop-blur-sm"
-                  >
-                    <span className="text-orange-400 font-bold">{m.value}</span>
-                    <span className="text-slate-400">{m.label}</span>
-                  </div>
-                ))}
-              </div>
+              <p className="mt-5 text-sm text-graphite">
+                Free audit · Free fitment chatbot · No long contract required
+              </p>
             </div>
 
-            {/* Right: wheel visual (hidden below lg — mobile hero is text-only) */}
-            <div className="hidden lg:flex justify-center">
-              <HeroWheel />
+            {/* Right: realistic spinning wheel + data layer */}
+            <div className="relative hidden md:flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[480px]">
+                <HeroWheel />
+                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-[70%] h-8 rounded-[100%] bg-black/50 blur-xl pointer-events-none" aria-hidden="true" />
+                <p className="mt-6 text-center font-mono text-[11px] tracking-wide text-graphite uppercase">
+                  Product photo + Edatix data layer
+                </p>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-rubber-950 to-transparent pointer-events-none" aria-hidden="true" />
+      </section>
+
+      {/* ── Product imagery strip ──────────────────────────────────── */}
+      <section className="border-y border-rubber-800 bg-rubber-950 py-10" aria-label="Catalog imagery we manage">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <p className="text-xs font-semibold uppercase tracking-widest text-rim">
+              The assets behind every SKU
+            </p>
+            <p className="mt-1 max-w-xl text-sm text-graphite">
+              Sidewalls, rims, angles, tread — catalog imagery we keep tied to clean product data.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {productStrip.map(({ image, caption }) => (
+              <figure
+                key={image.src}
+                className="group relative overflow-hidden rounded-xl border border-rubber-700/80 bg-rubber-900"
+              >
+                <div className="relative aspect-[4/3] bg-[radial-gradient(ellipse_at_center,_#2a2a2e_0%,_#0b0b0c_70%)]">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                    sizes="240px"
+                  />
+                </div>
+                <figcaption className="border-t border-rubber-800 px-3 py-2.5 text-center text-[11px] font-medium uppercase tracking-wider text-chrome/70">
+                  {caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── 2. Platform strip ──────────────────────────────────────── */}
       <PlatformStrip />
-
-      {/* ── 3. Stats band (count-up on scroll) ─────────────────────── */}
       <StatsBand />
-
-      {/* ── 4. Diagnosis module ────────────────────────────────────── */}
       <DiagnosisModule />
 
-      {/* ── 5. Services grid ───────────────────────────────────────── */}
-      <section id="services" className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center mb-14">
-            <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3">What we do</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-              Four service areas. One niche.
+      {/* ── Services ───────────────────────────────────────────────── */}
+      <section id="services" className="bg-surface py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rubber-700">
+              What we run for you
+            </p>
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+              Four levers. One tire &amp; wheel specialty.
             </h2>
-            <p className="mt-4 text-slate-600 text-lg">
-              Everything we offer is purpose-built for tire &amp; wheel — nothing generic.
+            <p className="mt-4 text-lg text-graphite">
+              Catalog, pricing, freight, and storefront tools — managed by people who already speak
+              ACES/PIES, MAP, and LTL.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {services.map((s) => (
               <ServiceCard key={s.href} {...s} />
             ))}
           </div>
-          <div className="text-center mt-8">
+          <div className="mt-10 text-center">
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-600 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-rim transition-colors hover:text-ink"
             >
-              View all services <span aria-hidden="true">→</span>
+              See the full service map <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ── 6. Why niche matters ───────────────────────────────────── */}
-      <section id="why-niche" className="bg-slate-900 py-20 md:py-28 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      {/* ── Why niche ──────────────────────────────────────────────── */}
+      <section id="why-niche" className="bg-rubber-atmosphere py-20 text-white md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest mb-4">
-                Why niche matters
+              <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-rim">
+                Why specialty wins
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold leading-tight mb-6">
+              <h2 className="mb-6 text-3xl font-bold leading-tight sm:text-4xl">
                 A generic agency doesn&apos;t know what a{" "}
-                <span className="text-orange-400">235/55R17</span> is.
+                <span className="text-chrome">235/55R17</span> is.
               </h2>
-              <p className="text-slate-300 text-lg leading-relaxed mb-6">
-                Tire and wheel e-commerce has its own language — width, aspect ratio, rim diameter,
-                load index, speed rating, UTQG grades, fitment rules, MAP policies, and oversized
-                freight. We live in that world. Your competitors&apos; agencies don&apos;t.
+              <p className="mb-6 text-lg leading-relaxed text-graphite">
+                Tire and wheel e-commerce has its own grammar — fitment, MAP floors, UTQG, bolt
+                patterns, oversized freight. We live in that world so your catalog, pricing, and
+                ops stay accurate without hiring a full in-house data team.
               </p>
-              <div className="flex flex-wrap gap-3 mb-8">
-                {["ACES/PIES fitment", "MAP enforcement", "LTL freight rules", "Manufacturer feeds"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium px-3 py-1.5 rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              <div className="mb-8 flex flex-wrap gap-2.5">
+                {["ACES/PIES fitment", "MAP enforcement", "LTL freight rules", "Manufacturer feeds"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-rubber-700 bg-rubber-900 px-3 py-1.5 text-xs font-medium text-chrome"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
               </div>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-orange-400 hover:text-orange-300 font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-rim transition-colors hover:text-chrome"
               >
-                Our background in the industry <span aria-hidden="true">→</span>
+                How we built this specialty <span aria-hidden="true">→</span>
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {nichePoints.map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-slate-800 rounded-xl p-5 border border-slate-700 hover:border-slate-600 transition-colors"
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="w-2 h-2 rounded-full bg-orange-500 flex-shrink-0" aria-hidden="true" />
-                    <span className="text-white font-semibold text-sm">{item.title}</span>
+            <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-rubber-700">
+                <Image
+                  src={images.atmosphereWheels.src}
+                  alt={images.atmosphereWheels.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-rubber-950/80 via-rubber-950/20 to-transparent" />
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {nichePoints.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-xl border border-rubber-700 bg-rubber-900/90 p-4"
+                  >
+                    <p className="text-sm font-semibold text-white">{item.title}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-graphite">{item.detail}</p>
                   </div>
-                  <p className="text-slate-400 text-xs leading-relaxed">{item.detail}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 7. How it works ────────────────────────────────────────── */}
       <ProcessSteps
-        heading="From messy to managed in four steps"
-        subheading="We don't do a one-time cleanup and disappear. We stay on and keep your data sharp."
+        eyebrow="How engagement works"
+        heading="Audit once. Stay managed."
+        subheading="We don’t disappear after a cleanup. We own the loop so manufacturer changes never bury your team again."
         steps={steps}
       />
 
-      {/* ── 8. Social proof: case studies ──────────────────────────── */}
-      <section id="results" className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center mb-14">
-            <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3">
-              Client results
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-              Real outcomes for tire &amp; wheel businesses
-            </h2>
-            <p className="mt-4 text-slate-600">
-              Anonymized to protect our clients. Real numbers.
+      {/* ── Results ────────────────────────────────────────────────── */}
+      <section id="results" className="bg-surface py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 grid grid-cols-1 items-end gap-6 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rubber-700">
+                Client results
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Real outcomes for tire &amp; wheel businesses
+              </h2>
+            </div>
+            <p className="text-graphite lg:text-right">
+              Anonymized to protect clients. Numbers verified from managed engagements — not
+              vanity marketing stats.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {caseStudies.map((cs, i) => (
-              <CaseStudyCard key={i} {...cs} />
-            ))}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+            <div className="relative hidden overflow-hidden rounded-2xl border border-rubber-700/15 lg:col-span-2 lg:block">
+              <Image
+                src={images.sectionOps.src}
+                alt={images.sectionOps.alt}
+                fill
+                className="object-cover"
+                sizes="40vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-rubber-950/70 to-transparent" />
+              <p className="absolute bottom-5 left-5 right-5 text-sm font-medium text-chrome">
+                Catalog ops that show up in fewer returns and cleaner marketplaces.
+              </p>
+            </div>
+            <div className="lg:col-span-3">
+              {caseStudies.map((cs, i) => (
+                <CaseStudyCard key={i} {...cs} />
+              ))}
+            </div>
           </div>
 
-          <div className="text-center mt-8">
+          <div className="mt-10 text-center">
             <Link
               href="/results"
-              className="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-600 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-rim transition-colors hover:text-ink"
             >
-              See full case studies <span aria-hidden="true">→</span>
+              Browse all case studies <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ── 9. Testimonials ────────────────────────────────────────── */}
       <TestimonialSlider testimonials={testimonials} />
 
-      {/* ── 10. Free fitment chatbot (elevated) ────────────────────── */}
-      <section id="fitment-chatbot" className="py-20 md:py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-slate-900 overflow-hidden border border-slate-800">
-            <div className="grid grid-cols-1 lg:grid-cols-5">
-              {/* Text */}
-              <div className="lg:col-span-3 p-8 md:p-12">
-                <span className="inline-block bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-6">
-                  Free — no account needed
+      {/* ── Lead magnets: chatbot + visualizer ─────────────────────── */}
+      <section className="bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rubber-700">
+              Try before you commit
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Tools that prove we speak tire
+            </h2>
+            <p className="mt-4 text-lg text-graphite">
+              Free chatbot and a live wheel visualizer demo — built the way we build for retailer
+              storefronts.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <article
+              id="fitment-chatbot"
+              className="flex flex-col overflow-hidden rounded-2xl border border-rubber-700/15 bg-rubber-950 text-white"
+            >
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={images.sectionChat.src}
+                  alt={images.sectionChat.alt}
+                  fill
+                  className="object-cover opacity-80"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-rubber-950 via-rubber-950/40 to-transparent" />
+                <span className="absolute left-5 top-5 rounded-md bg-chrome px-3 py-1 text-xs font-bold uppercase tracking-wide text-chrome-ink">
+                  Free
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                  Fitment chatbot for your store
-                </h2>
-                <p className="text-slate-300 text-lg leading-relaxed mb-6">
-                  A free chatbot that answers &ldquo;what tire fits my vehicle?&rdquo; for your
-                  customers — reducing returns, improving conversions, and giving you a taste of what
-                  we do.
+              </div>
+              <div className="flex flex-1 flex-col p-7 md:p-8">
+                <h3 className="text-2xl font-bold">Fitment chatbot for your store</h3>
+                <p className="mt-3 text-sm leading-relaxed text-graphite">
+                  Answers &ldquo;what tire fits my vehicle?&rdquo; on Shopify, Woo, and BigCommerce —
+                  cutting wrong-fit orders while you sample Edatix quality.
                 </p>
-                <ul className="space-y-2 mb-8">
+                <ul className="mt-5 space-y-2 text-sm text-graphite">
                   {[
-                    "Works on Shopify, WooCommerce, BigCommerce",
-                    "Year / make / model / trim fitment lookup",
+                    "YMM + trim lookup",
                     "Installs in under 10 minutes",
                     "No contract, no credit card",
                   ].map((point) => (
-                    <li key={point} className="flex items-center gap-2.5 text-slate-300 text-sm">
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" aria-hidden="true" />
+                    <li key={point} className="flex items-center gap-2.5">
+                      <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-rim" aria-hidden="true" />
                       {point}
                     </li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap gap-4">
-                  <Link
-                    href="/fitment-chatbot"
-                    className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-md transition-colors"
-                  >
-                    Get it free <span aria-hidden="true">→</span>
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 border border-slate-600 hover:border-slate-400 text-slate-300 hover:text-white font-semibold px-6 py-3 rounded-md transition-colors"
-                  >
-                    Talk about full services
-                  </Link>
-                </div>
+                <Link
+                  href="/fitment-chatbot"
+                  className="mt-7 inline-flex w-fit items-center gap-2 rounded-md bg-chrome px-5 py-2.5 text-sm font-semibold text-chrome-ink transition-colors hover:bg-white"
+                >
+                  Get the free chatbot <span aria-hidden="true">→</span>
+                </Link>
               </div>
+            </article>
 
-              {/* Decorative: tire size codes */}
-              <div className="lg:col-span-2 flex items-center justify-center p-8 md:p-12 border-t lg:border-t-0 lg:border-l border-slate-800" aria-hidden="true">
-                <div className="font-mono text-sm leading-8 select-none pointer-events-none space-y-1">
-                  {[
-                    { code: "235/55R17 99H",     dim: false },
-                    { code: "P265/70R17 113S",   dim: true  },
-                    { code: "LT285/75R16 126Q",  dim: false },
-                    { code: "215/65R16 98T",     dim: true  },
-                    { code: "275/60R20 115T",    dim: false },
-                    { code: "255/45R19 104Y XL", dim: true  },
-                    { code: "195/65R15 91H",     dim: false },
-                  ].map((item) => (
-                    <div key={item.code} className={item.dim ? "text-slate-700" : "text-slate-500"}>
-                      {item.code}
-                    </div>
-                  ))}
-                </div>
+            <article
+              id="wheel-visualizer"
+              className="flex flex-col overflow-hidden rounded-2xl border border-rubber-700/15 bg-surface"
+            >
+              <div className="relative aspect-[16/9] bg-rubber-900">
+                <Image
+                  src={images.demoVehicle.src}
+                  alt={images.demoVehicle.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-rubber-950/70 via-transparent to-transparent" />
+                <span className="absolute left-5 top-5 rounded-md border border-rubber-700 bg-rubber-950/80 px-3 py-1 text-xs font-bold uppercase tracking-wide text-rim backdrop-blur-sm">
+                  Live demo
+                </span>
               </div>
-            </div>
+              <div className="flex flex-1 flex-col p-7 md:p-8">
+                <h3 className="text-2xl font-bold text-ink">Wheel visualizer for client stores</h3>
+                <p className="mt-3 text-sm leading-relaxed text-graphite">
+                  Let shoppers preview rims on a real vehicle photo. We design the UX and wire the
+                  fitment data layer retailers need to convert with confidence.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm text-ink/80">
+                  {[
+                    "One-car photo plate + rim overlays",
+                    "Plus-sizing & shareable URLs",
+                    "Built for Shopify / Woo / custom",
+                  ].map((point) => (
+                    <li key={point} className="flex items-center gap-2.5">
+                      <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-rubber-700" aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/wheel-visualizer"
+                  className="mt-7 inline-flex w-fit items-center gap-2 rounded-md bg-rubber-950 px-5 py-2.5 text-sm font-semibold text-chrome transition-colors hover:bg-rubber-900"
+                >
+                  Try the interactive demo <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* ── 11. Catalog Health Check lead capture ──────────────────── */}
-      <section id="catalog-health" className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
-            {/* Left: value prop */}
-            <div className="lg:pt-2">
-              <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-4">
+      {/* ── Catalog health ─────────────────────────────────────────── */}
+      <section id="catalog-health" className="border-t border-rubber-700/10 bg-surface py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <div className="relative mb-8 aspect-[16/10] overflow-hidden rounded-2xl border border-rubber-700/15">
+                <Image
+                  src={images.sectionFreight.src}
+                  alt={images.sectionFreight.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-rubber-950/60 to-transparent" />
+              </div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rubber-700">
                 Free, no obligation
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-6">
-                Get your free Tire Catalog Health Check
+              <h2 className="text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+                Get your Tire Catalog Health Check
               </h2>
-              <p className="text-slate-600 text-lg leading-relaxed mb-8">
-                Tell us about your catalog, platforms, and biggest data challenge. We&rsquo;ll come
-                back with a clear picture of where your data is leaking revenue — and a prioritized
-                list of what to fix first.
+              <p className="mt-4 text-lg leading-relaxed text-graphite">
+                Tell us your platforms, SKU scale, and biggest data headache. We reply with where
+                revenue is leaking — and what to fix first.
               </p>
-
-              <ul className="space-y-4 mb-8">
+              <ul className="mt-8 space-y-4">
                 {[
                   {
-                    icon: "🔍",
                     heading: "Catalog error scan",
-                    body: "We identify fitment gaps, title inconsistencies, and suppressed listing risk.",
+                    body: "Fitment gaps, title drift, and suppression risk — surfaced before marketplaces punish you.",
                   },
                   {
-                    icon: "💰",
                     heading: "Revenue leak analysis",
-                    body: "MAP gaps, freight overcharges, and catalog drift — quantified.",
+                    body: "MAP gaps, freight overcharges, and stale feeds quantified in plain language.",
                   },
                   {
-                    icon: "📋",
                     heading: "Prioritized action list",
-                    body: "Not a generic checklist. What to fix first for your specific catalog and channels.",
+                    body: "Not a generic PDF. The highest-ROI fixes for your catalog and channels.",
                   },
                 ].map((item) => (
-                  <li key={item.heading} className="flex items-start gap-4">
-                    <span className="text-2xl flex-shrink-0 mt-0.5">{item.icon}</span>
+                  <li key={item.heading} className="flex gap-3 border-l-2 border-rim/40 pl-4">
                     <div>
-                      <p className="font-semibold text-slate-900 text-sm">{item.heading}</p>
-                      <p className="text-slate-500 text-sm mt-0.5">{item.body}</p>
+                      <p className="text-sm font-semibold text-ink">{item.heading}</p>
+                      <p className="mt-0.5 text-sm text-graphite">{item.body}</p>
                     </div>
                   </li>
                 ))}
               </ul>
-
-              <div className="flex items-center gap-3 p-4 bg-orange-50 rounded-lg border border-orange-100">
-                <span className="text-orange-500 flex-shrink-0" aria-hidden="true">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </span>
-                <p className="text-sm text-slate-700">
-                  <span className="font-semibold">Reply within 1 business day.</span> No pitch, just findings.
-                </p>
-              </div>
+              <p className="mt-6 text-sm text-ink/80">
+                <span className="font-semibold">Reply within 1 business day.</span> Findings first —
+                pitch optional.
+              </p>
             </div>
 
-            {/* Right: form */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm">
+            <div className="rounded-2xl border border-rubber-700/20 bg-white p-7 shadow-[0_20px_50px_rgba(11,11,12,0.06)] md:p-8">
+              <h3 className="mb-6 text-lg font-bold text-ink">Request your health check</h3>
               <CatalogHealthForm />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 12. Who we serve ───────────────────────────────────────── */}
-      <section id="who-we-serve" className="py-20 md:py-28 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center mb-14">
-            <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3">Who we serve</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-              Retailers, wholesalers, and distributors
+      {/* ── Who we serve ───────────────────────────────────────────── */}
+      <section id="who-we-serve" className="bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rubber-700">
+              Who we serve
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Built for how tire &amp; wheel businesses actually sell
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {audiences.map((a, i) => (
-              <div
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {audiences.map((a) => (
+              <Link
                 key={a.label}
-                className="group relative border border-slate-200 bg-white rounded-xl p-7 hover:border-orange-300 hover:shadow-lg transition-all overflow-hidden"
+                href={a.href}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-rubber-700/15 bg-surface transition-all hover:border-rim/50 hover:shadow-lg"
               >
-                <div className="absolute -top-4 -right-2 text-8xl font-black text-slate-50 select-none pointer-events-none leading-none" aria-hidden="true">
-                  {i + 1}
+                <div className="relative aspect-[16/10] overflow-hidden bg-rubber-900">
+                  <Image
+                    src={a.image.src}
+                    alt={a.image.alt}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-rubber-950/55 to-transparent" />
                 </div>
-                <h3 className="text-slate-900 font-bold text-2xl mb-2 relative">{a.label}</h3>
-                <p className="text-slate-500 text-sm mb-5 relative">{a.description}</p>
-                <ul className="space-y-2 mb-6 relative">
-                  {a.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-slate-700 text-sm">
-                      <span className="text-orange-500 font-bold mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={a.href}
-                  className="relative text-orange-500 hover:text-orange-600 text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all"
-                >
-                  See how we help <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-xl font-bold text-ink">{a.label}</h3>
+                  <p className="mt-2 text-sm text-graphite">{a.description}</p>
+                  <ul className="mt-4 space-y-2">
+                    {a.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2 text-sm text-ink/80">
+                        <span className="mt-0.5 font-bold text-rim" aria-hidden="true">
+                          ✓
+                        </span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-all group-hover:gap-2.5 group-hover:text-rubber-700">
+                    See how we help <span aria-hidden="true" className="text-rim">→</span>
+                  </span>
+                </div>
+              </Link>
             ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Link
-              href="/who-we-serve"
-              className="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-600 font-semibold text-sm transition-colors"
-            >
-              Explore by business type <span aria-hidden="true">→</span>
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* ── 13. Final CTA ──────────────────────────────────────────── */}
       <CTABand
-        heading="Your catalog is losing you money right now."
-        subtext="Book a free 30-minute audit. We'll show you exactly what's wrong and what it's costing you — no obligation."
+        heading="Your catalog is leaking money every week."
+        subtext="Book a free 30-minute audit. We'll show you what's wrong, what it's costing, and what we'd fix first — no obligation."
         primaryCta={{ label: "Book a Free Audit", href: "/contact" }}
-        secondaryCta={{ label: "See Our Services", href: "/services" }}
+        secondaryCta={{ label: "Explore services", href: "/services" }}
       />
     </>
   );

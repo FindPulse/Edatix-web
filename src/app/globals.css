@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
+/* ── Rubber & Rim design tokens ──────────────────────────────── */
+@theme {
+  --color-rubber-950: #0b0b0c;
+  --color-rubber-900: #141416;
+  --color-rubber-800: #1e1e22;
+  --color-rubber-700: #2a2a2e;
+  --color-tread: #2a2a2e;
+  --color-graphite: #9a9aa3;
+  --color-rim: #c5c9ce;
+  --color-chrome: #e8eaed;
+  --color-chrome-ink: #0b0b0c;
+  --color-surface: #f4f4f5;
+  --color-ink: #121214;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #f4f4f5;
+  --foreground: #121214;
 }
 
 html {
@@ -15,10 +30,24 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Orange focus ring */
+/* Rim focus ring */
 :focus-visible {
-  outline: 2px solid #f97316;
+  outline: 2px solid #c5c9ce;
   outline-offset: 2px;
+}
+
+/* Atmosphere: subtle spoke arcs on dark sections */
+.bg-rubber-atmosphere {
+  background-color: #0b0b0c;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(197, 201, 206, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(232, 234, 237, 0.04), transparent 50%);
+}
+
+.bg-rubber-panel {
+  background-color: #141416;
+  background-image:
+    radial-gradient(ellipse 70% 60% at 50% -20%, rgba(197, 201, 206, 0.06), transparent 60%);
 }
 
 /* ── Marquee (PlatformStrip) ─────────────────────────────────── */
@@ -55,7 +84,6 @@ body {
   }
 }
 
-/* Hide scrollbar on horizontal tab overflow (mobile) */
 .scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -84,15 +112,15 @@ body {
 }
 
 .hero-wheel-spin {
-  animation: heroSpin 60s linear infinite;
+  animation: heroSpin 28s linear infinite;
 }
 
 .hero-wheel-spin-fast {
-  animation: heroSpin 7s linear infinite;
+  animation: heroSpin 5.5s linear infinite;
 }
 
 .hero-wheel-spin-reverse {
-  animation: heroSpinReverse 40s linear infinite;
+  animation: heroSpinReverse 32s linear infinite;
 }
 
 .hero-code-scroll {

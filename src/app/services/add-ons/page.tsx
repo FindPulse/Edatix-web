@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ServicePageTemplate, { type ServicePageData } from "@/components/ServicePageTemplate";
+import ServicePageTemplate, { type ServicePageData } from "@/components/sections/ServicePageTemplate";
 import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -177,12 +177,12 @@ export default function AddOnsPage() {
       />
       <ServicePageTemplate data={data} />
       {/* Extra "get the chatbot" band above the footer */}
-      <section className="bg-slate-50 py-10 border-t border-slate-200">
+      <section className="bg-surface py-10 border-t border-rubber-700/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-slate-600 text-sm mb-3">Want to try the free fitment chatbot right now?</p>
+          <p className="text-graphite text-sm mb-3">Want to try the free fitment chatbot right now?</p>
           <Link
             href="/fitment-chatbot"
-            className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-md transition-colors"
+            className="inline-flex items-center gap-2 bg-chrome hover:bg-white text-chrome-ink font-semibold px-6 py-3 rounded-md transition-colors"
           >
             Get the free chatbot <span aria-hidden="true">→</span>
           </Link>

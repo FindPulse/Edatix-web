@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import CaseStudyCard from "@/components/CaseStudyCard";
-import CTABand from "@/components/CTABand";
+import Hero from "@/components/sections/Hero";
+import CaseStudyCard from "@/components/sections/CaseStudyCard";
+import CTABand from "@/components/sections/CTABand";
 import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -84,9 +84,9 @@ export default function ResultsPage() {
       />
 
       {/* Transparency note */}
-      <section className="bg-slate-50 border-b border-slate-200 py-8">
+      <section className="bg-surface border-b border-rubber-700/20 py-8">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-slate-600 text-sm leading-relaxed">
+          <p className="text-graphite text-sm leading-relaxed">
             We don&apos;t share client names publicly without permission. All case studies use
             anonymized business types with accurate numbers. If you&apos;d like to speak with a
             reference client, just ask on the audit call.
@@ -106,18 +106,18 @@ export default function ResultsPage() {
       </section>
 
       {/* Aggregate stats */}
-      <section className="bg-slate-900 py-16">
+      <section className="bg-rubber-950 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest text-center mb-12">
+          <p className="text-rim text-sm font-semibold uppercase tracking-widest text-center mb-12">
             Combined across all clients
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {aggregateStats.map((m) => (
               <div key={m.label}>
-                <div className="text-4xl sm:text-5xl font-bold text-orange-500 mb-2 leading-none">
+                <div className="text-4xl sm:text-5xl font-bold text-rim mb-2 leading-none">
                   {m.value}
                 </div>
-                <div className="text-slate-400 text-sm leading-snug mt-2">{m.label}</div>
+                <div className="text-graphite text-sm leading-snug mt-2">{m.label}</div>
               </div>
             ))}
           </div>

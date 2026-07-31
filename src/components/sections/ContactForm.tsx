@@ -52,28 +52,28 @@ export default function ContactForm() {
       {/* Name + Company */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Your name <span className="text-orange-500">*</span>
+          <label htmlFor="name" className="block text-sm font-medium text-ink/80 mb-1.5">
+            Your name <span className="text-rim">*</span>
           </label>
           <input
             type="text"
             id="name"
             name="name"
             required
-            className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
             placeholder="Jane Smith"
           />
         </div>
         <div>
-          <label htmlFor="company" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Company <span className="text-orange-500">*</span>
+          <label htmlFor="company" className="block text-sm font-medium text-ink/80 mb-1.5">
+            Company <span className="text-rim">*</span>
           </label>
           <input
             type="text"
             id="company"
             name="company"
             required
-            className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
             placeholder="Acme Tire Co."
           />
         </div>
@@ -82,27 +82,27 @@ export default function ContactForm() {
       {/* Email + Phone */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Email <span className="text-orange-500">*</span>
+          <label htmlFor="email" className="block text-sm font-medium text-ink/80 mb-1.5">
+            Email <span className="text-rim">*</span>
           </label>
           <input
             type="email"
             id="email"
             name="email"
             required
-            className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
             placeholder="jane@yourcompany.com"
           />
         </div>
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Phone <span className="text-slate-400 font-normal">(optional)</span>
+          <label htmlFor="phone" className="block text-sm font-medium text-ink/80 mb-1.5">
+            Phone <span className="text-graphite font-normal">(optional)</span>
           </label>
           <input
             type="tel"
             id="phone"
             name="phone"
-            className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
             placeholder="+1 (555) 000-0000"
           />
         </div>
@@ -110,14 +110,14 @@ export default function ContactForm() {
 
       {/* Business type */}
       <div>
-        <label htmlFor="business_type" className="block text-sm font-medium text-slate-700 mb-1.5">
-          Business type <span className="text-orange-500">*</span>
+        <label htmlFor="business_type" className="block text-sm font-medium text-ink/80 mb-1.5">
+          Business type <span className="text-rim">*</span>
         </label>
         <select
           id="business_type"
           name="business_type"
           required
-          className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+          className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
         >
           <option value="">Select one</option>
           <option value="retailer">Retailer (direct to consumer)</option>
@@ -129,8 +129,8 @@ export default function ContactForm() {
 
       {/* Channels */}
       <div>
-        <p className="block text-sm font-medium text-slate-700 mb-2">
-          Channels you sell on <span className="text-slate-400 font-normal">(select all that apply)</span>
+        <p className="block text-sm font-medium text-ink/80 mb-2">
+          Channels you sell on <span className="text-graphite font-normal">(select all that apply)</span>
         </p>
         <div className="flex flex-wrap gap-2">
           {channels.map((ch) => {
@@ -142,8 +142,8 @@ export default function ContactForm() {
                 onClick={() => toggleChannel(ch)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${
                   active
-                    ? "bg-orange-500 border-orange-500 text-white"
-                    : "bg-white border-slate-300 text-slate-600 hover:border-orange-400"
+                    ? "bg-chrome border-rim text-white"
+                    : "bg-white border-rubber-700/30 text-graphite hover:border-rim"
                 }`}
               >
                 {ch}
@@ -155,15 +155,15 @@ export default function ContactForm() {
 
       {/* Biggest challenge */}
       <div>
-        <label htmlFor="challenge" className="block text-sm font-medium text-slate-700 mb-1.5">
-          Biggest challenge right now <span className="text-orange-500">*</span>
+        <label htmlFor="challenge" className="block text-sm font-medium text-ink/80 mb-1.5">
+          Biggest challenge right now <span className="text-rim">*</span>
         </label>
         <textarea
           id="challenge"
           name="challenge"
           required
           rows={4}
-          className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none"
+          className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent resize-none"
           placeholder="e.g. Our catalog has a lot of errors and we're getting marketplace suppression notices..."
         />
       </div>
@@ -172,7 +172,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white font-semibold px-6 py-3.5 rounded-md transition-colors text-base"
+        className="w-full bg-chrome hover:bg-white disabled:bg-rim/50 text-chrome-ink font-semibold px-6 py-3.5 rounded-md transition-colors text-base"
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
@@ -186,7 +186,7 @@ export default function ContactForm() {
         </p>
       )}
 
-      <p className="text-slate-400 text-xs text-center">
+      <p className="text-graphite text-xs text-center">
         We reply within 1 business day.
       </p>
     </form>

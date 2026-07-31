@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ServicePageTemplate, { type ServicePageData } from "@/components/ServicePageTemplate";
+import ServicePageTemplate, { type ServicePageData } from "@/components/sections/ServicePageTemplate";
 import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {

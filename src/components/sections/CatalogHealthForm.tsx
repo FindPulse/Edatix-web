@@ -60,14 +60,20 @@ export default function CatalogHealthForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-orange-50 border border-orange-200 rounded-xl p-8 text-center">
-        <div className="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center mx-auto mb-4">
-          <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <div className="bg-surface border border-rubber-700/25 rounded-xl p-8 text-center">
+        <div className="w-12 h-12 rounded-full bg-chrome flex items-center justify-center mx-auto mb-4">
+          <svg
+            className="w-6 h-6 text-chrome-ink"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-xl font-bold text-slate-900 mb-2">Request received.</h3>
-        <p className="text-slate-600 text-sm">
+        <h3 className="text-xl font-bold text-ink mb-2">Request received.</h3>
+        <p className="text-graphite text-sm">
           We&rsquo;ll review your details and send your Catalog Health Check within one business day.
         </p>
       </div>
@@ -76,11 +82,10 @@ export default function CatalogHealthForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Name + Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="chf-name" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Your name <span className="text-orange-500">*</span>
+          <label htmlFor="chf-name" className="block text-sm font-medium text-ink/80 mb-1.5">
+            Your name <span className="text-rim">*</span>
           </label>
           <input
             id="chf-name"
@@ -88,12 +93,12 @@ export default function CatalogHealthForm() {
             type="text"
             required
             placeholder="Jane Smith"
-            className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
           />
         </div>
         <div>
-          <label htmlFor="chf-email" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Work email <span className="text-orange-500">*</span>
+          <label htmlFor="chf-email" className="block text-sm font-medium text-ink/80 mb-1.5">
+            Work email <span className="text-rim">*</span>
           </label>
           <input
             id="chf-email"
@@ -101,15 +106,15 @@ export default function CatalogHealthForm() {
             type="email"
             required
             placeholder="jane@yourcompany.com"
-            className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
           />
         </div>
       </div>
 
-      {/* Platforms */}
       <div>
-        <p className="block text-sm font-medium text-slate-700 mb-2">
-          Platforms you sell on <span className="text-slate-400 font-normal">(select all that apply)</span>
+        <p className="block text-sm font-medium text-ink/80 mb-2">
+          Platforms you sell on{" "}
+          <span className="text-graphite font-normal">(select all that apply)</span>
         </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Platform selection">
           {PLATFORMS.map((p) => {
@@ -122,8 +127,8 @@ export default function CatalogHealthForm() {
                 aria-pressed={active}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${
                   active
-                    ? "bg-orange-500 border-orange-500 text-white"
-                    : "bg-white border-slate-300 text-slate-600 hover:border-orange-400"
+                    ? "bg-chrome border-rim text-chrome-ink"
+                    : "bg-white border-rubber-700/30 text-graphite hover:border-rim"
                 }`}
               >
                 {p}
@@ -133,16 +138,15 @@ export default function CatalogHealthForm() {
         </div>
       </div>
 
-      {/* SKU count */}
       <div>
-        <label htmlFor="chf-skus" className="block text-sm font-medium text-slate-700 mb-1.5">
-          Approximate SKU count <span className="text-orange-500">*</span>
+        <label htmlFor="chf-skus" className="block text-sm font-medium text-ink/80 mb-1.5">
+          Approximate SKU count <span className="text-rim">*</span>
         </label>
         <select
           id="chf-skus"
           name="sku_count"
           required
-          className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+          className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent"
         >
           <option value="">Select a range</option>
           {SKU_RANGES.map((r) => (
@@ -153,27 +157,26 @@ export default function CatalogHealthForm() {
         </select>
       </div>
 
-      {/* Biggest blocker */}
       <div>
-        <label htmlFor="chf-blocker" className="block text-sm font-medium text-slate-700 mb-1.5">
-          Biggest data or ops challenge right now <span className="text-orange-500">*</span>
+        <label htmlFor="chf-blocker" className="block text-sm font-medium text-ink/80 mb-1.5">
+          Biggest data or ops challenge right now <span className="text-rim">*</span>
         </label>
         <textarea
           id="chf-blocker"
           name="biggest_blocker"
           required
           rows={3}
-          placeholder="e.g. Fitment errors causing returns, MAP violations, hours spent on catalog updates…"
-          className="w-full border border-slate-300 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none"
+          placeholder="e.g. Fitment errors causing returns, MAP violations, hours spent on catalog updates..."
+          className="w-full border border-rubber-700/30 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder-graphite focus:outline-none focus:ring-2 focus:ring-rim focus:border-transparent resize-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white font-semibold px-6 py-3.5 rounded-md transition-colors text-base"
+        className="w-full bg-chrome hover:bg-white disabled:bg-rim/50 text-chrome-ink font-semibold px-6 py-3.5 rounded-md transition-colors text-base"
       >
-        {status === "sending" ? "Sending…" : "Send my free Catalog Health Check →"}
+        {status === "sending" ? "Sending..." : "Send my free Catalog Health Check →"}
       </button>
 
       {status === "error" && (
@@ -185,7 +188,9 @@ export default function CatalogHealthForm() {
         </p>
       )}
 
-      <p className="text-slate-400 text-xs text-center">We reply within 1 business day. No pitch, just findings.</p>
+      <p className="text-graphite text-xs text-center">
+        We reply within 1 business day. No pitch, just findings.
+      </p>
     </form>
   );
 }

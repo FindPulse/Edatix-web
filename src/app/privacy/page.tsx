@@ -1,8 +1,8 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy â€” Edatix",
-  description: "Privacy policy for Edatix â€” how we collect, use, and protect your information.",
+  title: "Privacy Policy — Edatix",
+  description: "Privacy policy for Edatix — how we collect, use, and protect your information.",
 };
 
 export default function PrivacyPage() {
@@ -10,13 +10,13 @@ export default function PrivacyPage() {
     <div className="bg-white py-16 md:py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
-          <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-2">Legal</p>
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Privacy Policy</h1>
-          <p className="text-slate-500 text-sm">Last updated: June 2026</p>
+          <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-2">Legal</p>
+          <h1 className="text-4xl font-bold text-ink mb-2">Privacy Policy</h1>
+          <p className="text-graphite text-sm">Last updated: June 2026</p>
         </div>
 
-        <div className="prose prose-slate max-w-none space-y-8 text-slate-700 leading-relaxed">
-          <p className="text-slate-500 text-sm border border-amber-200 bg-amber-50 rounded-lg p-4">
+        <div className="prose prose-slate max-w-none space-y-8 text-ink/80 leading-relaxed">
+          <p className="text-graphite text-sm border border-amber-200 bg-amber-50 rounded-lg p-4">
             <strong className="text-amber-700">Note:</strong> This is a starter privacy policy. Have it reviewed by a qualified attorney before publishing your site publicly.
           </p>
 
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             },
             {
               title: "2. Information we collect",
-              body: `We collect information you provide directly to us â€” such as when you fill out a contact form, request the free fitment chatbot, or book an audit call. This may include your name, company name, email address, phone number, and information about your business. We also collect basic analytics data (pages visited, browser type, referrer) through our website host to understand how people use our site.`,
+              body: `We collect information you provide directly to us — such as when you fill out a contact form, request the free fitment chatbot, or book an audit call. This may include your name, company name, email address, phone number, and information about your business. We also collect basic analytics data (pages visited, browser type, referrer) through our website host to understand how people use our site.`,
             },
             {
               title: "3. How we use your information",
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             },
           ].map((section) => (
             <section key={section.title}>
-              <h2 className="text-lg font-bold text-slate-900 mb-2">{section.title}</h2>
+              <h2 className="text-lg font-bold text-ink mb-2">{section.title}</h2>
               <p>{section.body}</p>
             </section>
           ))}

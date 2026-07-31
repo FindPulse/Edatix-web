@@ -24,18 +24,18 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
   const t = testimonials[current];
 
   return (
-    <section className="bg-slate-900 py-16 md:py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest mb-8">
-          What clients say
+    <section className="relative overflow-hidden bg-rubber-atmosphere py-20 md:py-24">
+      <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <p className="mb-8 text-sm font-semibold uppercase tracking-widest text-rim">
+          From the field
         </p>
 
-        <blockquote className="text-white text-xl sm:text-2xl font-medium leading-relaxed mb-8">
+        <blockquote className="text-xl font-medium leading-relaxed text-white sm:text-2xl md:text-3xl">
           &ldquo;{t.quote}&rdquo;
         </blockquote>
 
-        <div className="text-slate-400 text-sm">
-          <span className="font-semibold text-white">{t.author}</span>
+        <div className="mt-8 text-sm text-graphite">
+          <span className="font-semibold text-chrome">{t.author}</span>
           {" · "}
           {t.role}, {t.company}
         </div>
@@ -44,7 +44,7 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
           <div className="flex items-center justify-center gap-4 mt-8">
             <button
               onClick={prev}
-              className="w-9 h-9 rounded-full border border-slate-600 hover:border-white text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full border border-rubber-700 hover:border-chrome text-graphite hover:text-white flex items-center justify-center transition-colors"
               aria-label="Previous testimonial"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -58,7 +58,7 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
                   key={i}
                   onClick={() => setCurrent(i)}
                   className={`w-2 h-2 rounded-full transition-colors ${
-                    i === current ? "bg-orange-500" : "bg-slate-600 hover:bg-slate-400"
+                    i === current ? "bg-chrome" : "bg-rubber-700 hover:bg-graphite"
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}
                 />
@@ -67,7 +67,7 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
 
             <button
               onClick={next}
-              className="w-9 h-9 rounded-full border border-slate-600 hover:border-white text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full border border-rubber-700 hover:border-chrome text-graphite hover:text-white flex items-center justify-center transition-colors"
               aria-label="Next testimonial"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

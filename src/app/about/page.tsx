@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import CTABand from "@/components/CTABand";
+import Hero from "@/components/sections/Hero";
+import CTABand from "@/components/sections/CTABand";
 import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -60,13 +60,13 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
             <div className="lg:col-span-3">
-              <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-4">
+              <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-4">
                 Why we exist
               </p>
-              <h2 className="text-3xl font-bold text-slate-900 mb-6">
+              <h2 className="text-3xl font-bold text-ink mb-6">
                 Tire and wheel data isn&apos;t like other product data.
               </h2>
-              <div className="space-y-4 text-slate-600 leading-relaxed">
+              <div className="space-y-4 text-graphite leading-relaxed">
                 <p>
                   A 235/55R17 isn&apos;t just a product name — it&apos;s a structured spec that
                   determines fitment for specific vehicles, load capacity, speed safety, and eligibility
@@ -87,8 +87,8 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="lg:col-span-2">
-              <div className="bg-slate-900 rounded-2xl p-7 text-white">
-                <p className="text-orange-400 text-xs font-semibold uppercase tracking-widest mb-4">
+              <div className="bg-rubber-950 rounded-2xl p-7 text-white">
+                <p className="text-rim text-xs font-semibold uppercase tracking-widest mb-4">
                   Our focus
                 </p>
                 <ul className="space-y-3">
@@ -101,17 +101,17 @@ export default function AboutPage() {
                     <li key={item} className="flex items-center gap-3 text-sm">
                       <span
                         className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                          i < 3 ? "bg-orange-500" : "bg-slate-600"
+                          i < 3 ? "bg-chrome" : "bg-rubber-700"
                         }`}
                       />
-                      <span className={i < 3 ? "text-white" : "text-slate-500 line-through"}>
+                      <span className={i < 3 ? "text-white" : "text-graphite line-through"}>
                         {item}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 pt-6 border-t border-slate-700">
-                  <p className="text-slate-400 text-xs leading-relaxed">
+                <div className="mt-6 pt-6 border-t border-rubber-700">
+                  <p className="text-graphite text-xs leading-relaxed">
                     Staying in one niche means deeper knowledge, better results, and a team that
                     understands your business without a lengthy onboarding.
                   </p>
@@ -123,22 +123,22 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-16 md:py-20 bg-slate-50">
+      <section className="py-16 md:py-20 bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-3">
+            <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-3">
               How we work
             </p>
-            <h2 className="text-3xl font-bold text-slate-900">What we believe.</h2>
+            <h2 className="text-3xl font-bold text-ink">What we believe.</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {values.map((v) => (
-              <div key={v.title} className="bg-white rounded-xl p-7 border border-slate-200">
-                <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center mb-5">
-                  <span className="w-3 h-3 rounded-full bg-orange-500" />
+              <div key={v.title} className="bg-white rounded-xl p-7 border border-rubber-700/20">
+                <div className="w-10 h-10 rounded-lg bg-rubber-900 flex items-center justify-center mb-5">
+                  <span className="w-3 h-3 rounded-full bg-chrome" />
                 </div>
-                <h3 className="font-bold text-slate-900 text-lg mb-3">{v.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{v.description}</p>
+                <h3 className="font-bold text-ink text-lg mb-3">{v.title}</h3>
+                <p className="text-graphite text-sm leading-relaxed">{v.description}</p>
               </div>
             ))}
           </div>
@@ -146,10 +146,10 @@ export default function AboutPage() {
       </section>
 
       {/* Expertise grid */}
-      <section className="py-16 md:py-24 bg-slate-900 text-white">
+      <section className="py-16 md:py-24 bg-rubber-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest mb-3">
+            <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-3">
               Industry knowledge
             </p>
             <h2 className="text-3xl font-bold text-white">
@@ -160,13 +160,13 @@ export default function AboutPage() {
             {expertise.map((e) => (
               <div
                 key={e.label}
-                className="bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-slate-600 transition-colors"
+                className="bg-rubber-800 border border-rubber-700 rounded-xl p-5 hover:border-rubber-700 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2 h-2 rounded-full bg-orange-500 flex-shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-chrome flex-shrink-0" />
                   <span className="text-white font-semibold text-sm">{e.label}</span>
                 </div>
-                <p className="text-slate-400 text-xs leading-relaxed">{e.detail}</p>
+                <p className="text-graphite text-xs leading-relaxed">{e.detail}</p>
               </div>
             ))}
           </div>
@@ -176,24 +176,24 @@ export default function AboutPage() {
       {/* How we engage */}
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-4">
+          <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-4">
             How we engage
           </p>
-          <h2 className="text-3xl font-bold text-slate-900 mb-6">
+          <h2 className="text-3xl font-bold text-ink mb-6">
             Every engagement starts with a free audit.
           </h2>
-          <p className="text-slate-600 leading-relaxed mb-4">
+          <p className="text-graphite leading-relaxed mb-4">
             We don&apos;t sell packages from a price sheet. We start by understanding your operation
             — your SKU count, your channels, your current data quality, and your biggest pain — and
             then we scope a plan that fits what you actually need.
           </p>
-          <p className="text-slate-600 leading-relaxed mb-8">
+          <p className="text-graphite leading-relaxed mb-8">
             The audit is free, takes 30 minutes, and has no obligation. If we&apos;re a fit, we
             move forward. If we&apos;re not, we&apos;ll tell you that too.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-7 py-3.5 rounded-md transition-colors"
+            className="inline-flex items-center gap-2 bg-chrome hover:bg-white text-chrome-ink font-semibold px-7 py-3.5 rounded-md transition-colors"
           >
             Book a Free Audit
           </Link>

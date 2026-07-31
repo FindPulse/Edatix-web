@@ -36,9 +36,9 @@ export default function FAQAccordion({
   const body = (
     <>
       {heading && (
-        <h2 className="text-3xl font-bold text-slate-900 text-center mb-10">{heading}</h2>
+        <h2 className="text-3xl font-bold text-ink text-center mb-10">{heading}</h2>
       )}
-      <div className="divide-y divide-slate-200 border-y border-slate-200">
+      <div className="divide-y divide-rubber-700/20 border-y border-rubber-700/20">
         {items.map((item, index) => {
           const isOpen = openIndexes.has(index);
           return (
@@ -48,9 +48,9 @@ export default function FAQAccordion({
                 className="w-full flex items-center justify-between py-5 text-left gap-4"
                 aria-expanded={isOpen}
               >
-                <span className="text-slate-900 font-medium text-base">{item.question}</span>
+                <span className="text-ink font-medium text-base">{item.question}</span>
                 <span
-                  className={`flex-shrink-0 w-5 h-5 text-orange-500 transition-transform duration-200 ${
+                  className={`flex-shrink-0 w-5 h-5 text-rim transition-transform duration-200 ${
                     isOpen ? "rotate-45" : ""
                   }`}
                   aria-hidden="true"
@@ -65,7 +65,7 @@ export default function FAQAccordion({
                 </span>
               </button>
               {isOpen && (
-                <div className="pb-5 text-slate-600 text-sm leading-relaxed">{item.answer}</div>
+                <div className="pb-5 text-graphite text-sm leading-relaxed">{item.answer}</div>
               )}
             </div>
           );

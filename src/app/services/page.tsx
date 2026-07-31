@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import CTABand from "@/components/CTABand";
+import Hero from "@/components/sections/Hero";
+import CTABand from "@/components/sections/CTABand";
 import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ const categories = [
       "Size-specific product images",
     ],
     href: "/services/product-listings",
-    accent: "bg-orange-50 border-orange-200",
+    accent: "bg-surface border-rubber-700/25",
   },
   {
     letter: "B",
@@ -40,7 +40,7 @@ const categories = [
       "MAP compliance enforcement",
     ],
     href: "/services/pricing",
-    accent: "bg-slate-50 border-slate-200",
+    accent: "bg-surface border-rubber-700/20",
   },
   {
     letter: "C",
@@ -50,7 +50,7 @@ const categories = [
       "Tires and wheels are heavy, oversized, and expensive to ship. We analyze your freight and help you plan orders to stop leaving money on the table.",
     services: ["Shipping cost analysis & savings identification", "Order planning augmentation"],
     href: "/services/orders-shipping",
-    accent: "bg-orange-50 border-orange-200",
+    accent: "bg-surface border-rubber-700/25",
   },
   {
     letter: "D",
@@ -64,7 +64,7 @@ const categories = [
       "Optional UI/UX design for your storefront",
     ],
     href: "/services/add-ons",
-    accent: "bg-slate-50 border-slate-200",
+    accent: "bg-surface border-rubber-700/20",
   },
 ];
 
@@ -97,24 +97,24 @@ export default function ServicesPage() {
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
-                    <span className="text-xs font-bold text-orange-500 uppercase tracking-widest">
+                    <span className="text-xs font-bold text-rim uppercase tracking-widest">
                       Category {cat.letter}
                     </span>
-                    <h2 className="text-xl font-bold text-slate-900 mt-1">{cat.title}</h2>
-                    <p className="text-orange-600 text-sm font-medium mt-0.5 italic">{cat.tagline}</p>
+                    <h2 className="text-xl font-bold text-ink mt-1">{cat.title}</h2>
+                    <p className="text-rubber-700 text-sm font-medium mt-0.5 italic">{cat.tagline}</p>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-orange-500 text-white font-black text-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-chrome text-chrome-ink font-black text-lg flex items-center justify-center flex-shrink-0">
                     {cat.letter}
                   </div>
                 </div>
 
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">{cat.description}</p>
+                <p className="text-graphite text-sm leading-relaxed mb-6">{cat.description}</p>
 
                 {/* Service list */}
                 <ul className="space-y-2 mb-6">
                   {cat.services.map((s) => (
-                    <li key={s} className="flex items-start gap-2 text-slate-700 text-sm">
-                      <span className="text-orange-500 font-bold mt-0.5 flex-shrink-0">✓</span>
+                    <li key={s} className="flex items-start gap-2 text-ink/80 text-sm">
+                      <span className="text-rim font-bold mt-0.5 flex-shrink-0">✓</span>
                       {s}
                     </li>
                   ))}
@@ -122,7 +122,7 @@ export default function ServicesPage() {
 
                 <Link
                   href={cat.href}
-                  className="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-600 font-semibold text-sm transition-all group-hover:gap-2.5"
+                  className="inline-flex items-center gap-1.5 text-rim hover:text-rubber-700 font-semibold text-sm transition-all group-hover:gap-2.5"
                 >
                   Explore this service <span aria-hidden="true">→</span>
                 </Link>
@@ -133,21 +133,21 @@ export default function ServicesPage() {
       </section>
 
       {/* Why niche strip */}
-      <section className="bg-slate-900 py-12 md:py-16 text-white">
+      <section className="bg-rubber-950 py-12 md:py-16 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-xl">
-              <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest mb-2">
+              <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-2">
                 Why we only work in this niche
               </p>
-              <p className="text-slate-300 leading-relaxed">
+              <p className="text-graphite leading-relaxed">
                 Tire fitment specs, MAP policies, LTL freight rules, ACES/PIES data standards — this
                 industry has complexity that generalist agencies miss. We don&apos;t miss it.
               </p>
             </div>
             <Link
               href="/about"
-              className="flex-shrink-0 border border-slate-600 hover:border-white text-slate-300 hover:text-white font-semibold px-6 py-3 rounded-md transition-colors text-sm"
+              className="flex-shrink-0 border border-rubber-700 hover:border-chrome text-graphite hover:text-white font-semibold px-6 py-3 rounded-md transition-colors text-sm"
             >
               Our background →
             </Link>
