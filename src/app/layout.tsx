@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Analytics from "@/components/sections/Analytics";
+import CustomCursor from "@/components/ui/CustomCursor";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -116,6 +117,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-surface text-ink">
+        <CustomCursor />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

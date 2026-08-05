@@ -10,7 +10,7 @@ export default function NotFound() {
         </div>
 
         <h1 className="text-3xl font-bold text-ink mb-4">Page not found.</h1>
-        <p className="text-graphite text-lg leading-relaxed mb-8">
+        <p className="text-muted text-lg leading-relaxed mb-8">
           The page you&apos;re looking for doesn&apos;t exist or may have moved. Try one of the
           links below.
         </p>
@@ -37,7 +37,7 @@ export default function NotFound() {
         </div>
 
         <div className="border-t border-rubber-700/10 pt-8">
-          <p className="text-graphite text-sm">
+          <p className="text-muted text-sm">
             Looking for something specific?{" "}
             <a href="mailto:info@edatix.com" className="text-rim hover:text-rubber-700 transition-colors">
               Email us

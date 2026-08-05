@@ -1,10 +1,19 @@
 # Edatix Web — Progress Log
 
-_Last updated: 2026-07-28_
+_Last updated: 2026-08-01_
 
 Living document of what shipped. Update this after meaningful product or marketing work.
 
 ---
+
+## 2026-08-01 — Homepage streamlining + shared services explorer
+
+### Shipped
+- **Homepage trimmed** — Removed product strip, PlatformStrip, why-niche block, duplicate testimonial, and who-we-serve card grid (now linked from CTABand)
+- **Shared `ServicesExplorer`** — Extracted `serviceCategories` to `src/lib/service-categories.ts`; homepage and `/services` use the same tab/slider UI
+- **Hero** — Full-bleed tire-shop background (`servicesHero`) with gradient overlay
+- **Images** — Reused `site/` assets for results, chatbot, catalog health, and visualizer promo sections
+- Production build verified
 
 ## 2026-07-28 — Homepage top-to-bottom polish
 

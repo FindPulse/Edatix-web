@@ -1,72 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Hero from "@/components/sections/Hero";
 import CTABand from "@/components/sections/CTABand";
+import ServicesExplorer from "@/components/sections/ServicesExplorer";
+import { serviceCategories } from "@/lib/service-categories";
 import { breadcrumbLd } from "@/lib/site";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "E-Commerce Catalog Management Services for Tire & Wheel — Edatix",
+  title: "Tire & Wheel E-Commerce Services — Catalog, Pricing, Freight & More | Edatix",
   description:
-    "Catalog data, MAP compliance monitoring, LTL shipping operations, and flexible add-ons — built exclusively for tire and wheel e-commerce businesses.",
+    "Catalog management, MAP compliance, LTL shipping ops, and storefront tools — built exclusively for tire and wheel e-commerce. Four services, one niche.",
   alternates: { canonical: "/services" },
 };
-
-const categories = [
-  {
-    letter: "A",
-    title: "Product Listings & Catalog Data",
-    tagline: "We keep your catalog complete, accurate, and current.",
-    description:
-      "From building brand-new listings to cleaning bad data — we handle every SKU in your catalog so your store always reflects reality.",
-    services: [
-      "New product listings built from scratch",
-      "Manufacturer launch tracking",
-      "Discontinued product cleanup",
-      "Data mismatch detection & correction",
-      "Size-specific product images",
-    ],
-    href: "/services/product-listings",
-    accent: "bg-surface border-rubber-700/25",
-  },
-  {
-    letter: "B",
-    title: "Pricing Management",
-    tagline: "We keep your pricing competitive and compliant.",
-    description:
-      "Day-to-day price maintenance, rebate pricing, and MAP compliance — automated and managed so you never risk a manufacturer relationship.",
-    services: [
-      "Inventory & daily pricing upkeep",
-      "Rebate pricing management",
-      "MAP compliance enforcement",
-    ],
-    href: "/services/pricing",
-    accent: "bg-surface border-rubber-700/20",
-  },
-  {
-    letter: "C",
-    title: "Orders & Shipping Operations",
-    tagline: "We protect your margins on every order.",
-    description:
-      "Tires and wheels are heavy, oversized, and expensive to ship. We analyze your freight and help you plan orders to stop leaving money on the table.",
-    services: ["Shipping cost analysis & savings identification", "Order planning augmentation"],
-    href: "/services/orders-shipping",
-    accent: "bg-surface border-rubber-700/25",
-  },
-  {
-    letter: "D",
-    title: "Add-ons & Flexible Engagements",
-    tagline: "Start small, scale up.",
-    description:
-      "Not ready for a full engagement? Start with our free fitment chatbot, add pay-as-you-go data work, or get optional storefront design help.",
-    services: [
-      "Free fitment chatbot (no account needed)",
-      "Pay-as-you-go data augmentation",
-      "Optional UI/UX design for your storefront",
-    ],
-    href: "/services/add-ons",
-    accent: "bg-surface border-rubber-700/20",
-  },
-];
 
 const breadcrumb = breadcrumbLd([{ name: "Services", url: "/services" }]);
 
@@ -77,88 +23,92 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <Hero
-        eyebrow="What we do"
-        heading="Four service areas. One niche."
-        subheading="Every service we offer is purpose-built for tire and wheel e-commerce. No generalist work, no divided attention — only the industry we know inside out."
-        primaryCta={{ label: "Book a Free Audit", href: "/contact" }}
-        secondaryCta={{ label: "Who We Serve", href: "/who-we-serve" }}
-      />
 
-      {/* Category cards */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {categories.map((cat) => (
-              <div
-                key={cat.href}
-                className={`group border rounded-2xl p-8 hover:shadow-lg transition-all ${cat.accent}`}
+      <section className="relative overflow-hidden bg-rubber-950 pt-20 pb-20 md:pt-28 md:pb-24">
+        <Image
+          src={images.servicesHero.src}
+          alt=""
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+          priority
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-rubber-950 via-rubber-950/90 to-rubber-950/55"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(197,201,206,0.2) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="mb-5 text-xs font-bold uppercase tracking-widest text-rim">What we do</p>
+            <h1 className="text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">
+              Four services.
+              <br />
+              One niche.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-silver">
+              Every service is purpose-built for tire and wheel e-commerce. No generalist work —
+              only the industry we know inside out.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="rounded-md bg-chrome px-6 py-3 text-sm font-semibold text-chrome-ink shadow-lg shadow-chrome/10 transition-colors hover:bg-white"
               >
-                {/* Header */}
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div>
-                    <span className="text-xs font-bold text-rim uppercase tracking-widest">
-                      Category {cat.letter}
-                    </span>
-                    <h2 className="text-xl font-bold text-ink mt-1">{cat.title}</h2>
-                    <p className="text-rubber-700 text-sm font-medium mt-0.5 italic">{cat.tagline}</p>
-                  </div>
-                  <div className="w-10 h-10 rounded-full bg-chrome text-chrome-ink font-black text-lg flex items-center justify-center flex-shrink-0">
-                    {cat.letter}
-                  </div>
-                </div>
-
-                <p className="text-graphite text-sm leading-relaxed mb-6">{cat.description}</p>
-
-                {/* Service list */}
-                <ul className="space-y-2 mb-6">
-                  {cat.services.map((s) => (
-                    <li key={s} className="flex items-start gap-2 text-ink/80 text-sm">
-                      <span className="text-rim font-bold mt-0.5 flex-shrink-0">✓</span>
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href={cat.href}
-                  className="inline-flex items-center gap-1.5 text-rim hover:text-rubber-700 font-semibold text-sm transition-all group-hover:gap-2.5"
-                >
-                  Explore this service <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            ))}
+                Book a Free Audit
+              </Link>
+              <Link
+                href="/who-we-serve"
+                className="rounded-md border border-rubber-700 px-6 py-3 text-sm font-semibold text-chrome transition-colors hover:border-rim hover:text-white"
+              >
+                Who We Serve
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Why niche strip */}
-      <section className="bg-rubber-950 py-12 md:py-16 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div className="max-w-xl">
-              <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-2">
+      <ServicesExplorer categories={serviceCategories} />
+
+      <section className="bg-rubber-950 py-14 text-white md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-3 md:gap-12">
+            <div className="md:col-span-2">
+              <p className="mb-3 text-xs font-bold uppercase tracking-widest text-rim">
                 Why we only work in this niche
               </p>
-              <p className="text-graphite leading-relaxed">
-                Tire fitment specs, MAP policies, LTL freight rules, ACES/PIES data standards — this
-                industry has complexity that generalist agencies miss. We don&apos;t miss it.
+              <p className="max-w-2xl text-lg leading-relaxed text-silver">
+                Tire fitment specs, MAP policies, LTL freight rules, ACES/PIES data standards —
+                this industry has complexity that generalist agencies miss every time. We built our
+                entire practice here. We don&apos;t miss it.
               </p>
             </div>
-            <Link
-              href="/about"
-              className="flex-shrink-0 border border-rubber-700 hover:border-chrome text-graphite hover:text-white font-semibold px-6 py-3 rounded-md transition-colors text-sm"
-            >
-              Our background →
-            </Link>
+            <div className="flex md:justify-end">
+              <Link
+                href="/about"
+                className="flex-shrink-0 rounded-md border border-rubber-700 px-6 py-3 text-sm font-semibold text-fog transition-colors hover:border-chrome hover:text-white"
+              >
+                Our background →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       <CTABand
-        heading="Not sure which service you need?"
-        subtext="Book a free 30-minute audit. We'll review your store and tell you exactly where to start."
+        heading="Not sure which service fits?"
+        subtext="Book a free 30-minute audit. We'll review your store and tell you exactly where to start — and what it'll cost if you don't."
         primaryCta={{ label: "Book a Free Audit", href: "/contact" }}
+        secondaryCta={{ label: "Who We Serve", href: "/who-we-serve" }}
       />
     </>
   );

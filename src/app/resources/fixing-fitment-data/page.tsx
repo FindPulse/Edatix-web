@@ -32,12 +32,12 @@ export default function FixingFitmentDataPage() {
             <span className="bg-blue-500/20 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full">
               Catalog Data
             </span>
-            <span className="text-graphite text-xs">6 min read</span>
+            <span className="text-muted text-xs">6 min read</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-6">
             Fixing Fitment Data to Cut Returns
           </h1>
-          <p className="text-graphite text-lg leading-relaxed">
+          <p className="text-muted text-lg leading-relaxed">
             Wrong fitment data is one of the most expensive, least-visible problems in tire
             e-commerce. Here&rsquo;s what causes it, how to find it in your catalog, and how to
             eliminate it systematically.
@@ -51,7 +51,7 @@ export default function FixingFitmentDataPage() {
 
           {/* Table of contents */}
           <nav className="bg-surface border border-rubber-700/20 rounded-xl p-5 mb-10" aria-label="Table of contents">
-            <p className="text-xs font-semibold text-graphite uppercase tracking-wider mb-3">In this article</p>
+            <p className="text-xs font-semibold text-muted uppercase tracking-wider mb-3">In this article</p>
             <ol className="space-y-2">
               {[
                 "What is fitment data and why does it break?",
@@ -61,7 +61,7 @@ export default function FixingFitmentDataPage() {
                 "How to audit your own catalog for fitment errors",
                 "Preventing errors from coming back",
               ].map((item, i) => (
-                <li key={i} className="text-sm text-graphite flex gap-2">
+                <li key={i} className="text-sm text-muted flex gap-2">
                   <span className="text-rim font-semibold flex-shrink-0">{i + 1}.</span>
                   {item}
                 </li>
@@ -81,7 +81,7 @@ export default function FixingFitmentDataPage() {
                    - Why it's complex for tires (same tire can fit 200 vehicles, wrong for 5)
                    - Sources: ACES/PIES standard, manufacturer fitment guides, TecDoc
               */}
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Editorial draft for this section — explain fitment data structure,
                 year/make/model/submodel/engine, and why errors are common. ~200–250 words.]
               </p>
@@ -97,7 +97,7 @@ export default function FixingFitmentDataPage() {
                    - Conflicting data between channels
                    - Stale fitment data not updated with model year changes
               */}
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Explain the 3–4 common paths fitment errors take from source to live listing.
                 Include real examples where possible. ~150–200 words.]
               </p>
@@ -114,7 +114,7 @@ export default function FixingFitmentDataPage() {
                    - Staff time processing returns
                    Include the 94% error-reduction stat from Edatix's work.
               */}
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Quantify the cost of fitment errors — freight, reviews, marketplace penalties,
                 staff time. Mention Edatix&rsquo;s 94% error reduction result. ~150–200 words.]
               </p>
@@ -131,7 +131,7 @@ export default function FixingFitmentDataPage() {
                    - Why validating against ACES/PIES catches errors manual checks miss
                    - Link: /services/product-listings (our catalog data service validates against this)
               */}
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Explain ACES/PIES in plain language for a non-technical audience. Mention
                 Edatix validates every SKU against these standards.{" "}
                 <Link href="/services/product-listings" className="text-rim">
@@ -152,7 +152,7 @@ export default function FixingFitmentDataPage() {
                    4. Use YMM lookup tools to verify a sample
                    5. Flag stale entries (no update in 12+ months)
               */}
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Practical 5-step audit process owners can run themselves. Include a note that
                 Edatix&rsquo;s free audit covers this for them. ~200–250 words.]
               </p>
@@ -168,7 +168,7 @@ export default function FixingFitmentDataPage() {
                    - Why fitment data is never "done"
                    - CTA: link to /services/product-listings and /contact
               */}
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Explain that one-time cleanup isn&rsquo;t enough — fitment data must be
                 maintained. Transition to Edatix&rsquo;s managed service. ~150–200 words.]
               </p>
@@ -214,7 +214,7 @@ export default function FixingFitmentDataPage() {
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
             Find out how many fitment errors are in your catalog right now
           </h2>
-          <p className="text-graphite mb-8">
+          <p className="text-muted mb-8">
             Book a free audit — we&rsquo;ll tell you what we find, no obligation.
           </p>
           <Link

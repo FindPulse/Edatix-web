@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServicePageTemplate, { type ServicePageData } from "@/components/sections/ServicePageTemplate";
 import { breadcrumbLd } from "@/lib/site";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Oversized Tire & Wheel Freight Operations — Edatix",
@@ -10,10 +11,12 @@ export const metadata: Metadata = {
 };
 
 const data: ServicePageData = {
-  eyebrow: "Category C · Orders & Shipping Operations",
+  serviceId: "freight",
+  eyebrow: "Freight & orders",
   heading: "Stop losing money on every shipment.",
   subheading:
-    "Tires and wheels are among the most expensive products to ship. We analyze your freight costs and help plan your orders — so you know exactly where the margin leaks are and how to close them.",
+    "Tires and wheels are among the most expensive products to ship. We audit your freight spend, find the waste, and help you plan orders so the margin stops bleeding out the back door.",
+  heroImage: images.servicesFreight,
 
   problemHeading: "Shipping is where tire and wheel margins quietly disappear",
   problemPoints: [

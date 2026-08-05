@@ -65,7 +65,7 @@ export default function FAQAccordion({
                 </span>
               </button>
               {isOpen && (
-                <div className="pb-5 text-graphite text-sm leading-relaxed">{item.answer}</div>
+                <div className="pb-5 text-muted text-sm leading-relaxed">{item.answer}</div>
               )}
             </div>
           );

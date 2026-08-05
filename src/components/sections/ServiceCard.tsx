@@ -54,7 +54,7 @@ export default function ServiceCard({
           </p>
         )}
         <h3 className="text-lg font-bold text-ink md:text-xl">{title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-graphite">{description}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
         <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-all group-hover:gap-2.5 group-hover:text-rubber-700">
           Explore service <span aria-hidden="true" className="text-rim">
             →

@@ -44,7 +44,7 @@ export default function ProcessSteps({
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{heading}</h2>
           {subheading && (
-            <p className="mt-4 text-lg leading-relaxed text-graphite">{subheading}</p>
+            <p className="mt-4 text-lg leading-relaxed text-silver">{subheading}</p>
           )}
         </div>
 
@@ -71,7 +71,7 @@ export default function ProcessSteps({
                 )}
               </div>
               <h3 className="text-lg font-bold text-white">{step.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-graphite">
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-fog">
                 {step.description}
               </p>
               {index < steps.length - 1 && (

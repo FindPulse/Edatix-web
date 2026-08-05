@@ -29,7 +29,7 @@ export default function CTABand({
           Next step
         </p>
         <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">{heading}</h2>
-        <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-graphite">{subtext}</p>
+        <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-silver">{subtext}</p>
         <div className="flex flex-wrap justify-center gap-4">
           <Button href={primaryCta.href} size="lg">
             {primaryCta.label}

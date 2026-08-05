@@ -7,12 +7,19 @@ export type SiteImage = {
   height?: number;
 };
 
-export const images = {
+/** Owner-provided product & demo assets — do not replace with stock. */
+const products = {
   heroWheel: {
     src: "/images/hero-wheel.png",
     alt: "Premium alloy wheel and tire assembly",
     width: 800,
     height: 800,
+  },
+  cursorWheel: {
+    src: "/images/site/cursor-wheel.jpg",
+    alt: "Shiny silver alloy wheel with tire — custom cursor",
+    width: 1200,
+    height: 1200,
   },
   eldoradoSide: {
     src: "/images/eldorado-htx-sport-side.jpg",
@@ -44,72 +51,161 @@ export const images = {
     width: 1920,
     height: 1080,
   },
-  atmosphereShop: {
-    src: "/images/atmosphere-shop.jpg",
-    alt: "Automotive workshop and service bay",
+} as const satisfies Record<string, SiteImage>;
+
+/** Stock marketing photos — tire industry, warehouse, ops (Unsplash + Pexels). */
+const site = {
+  // Who we serve
+  pageWhoHero: {
+    src: "/images/site/who-hero.jpg",
+    alt: "Tire shop interior with stacked tires and rims",
+    width: 1920,
+    height: 1280,
+  },
+  pageWhoRetail: {
+    src: "/images/site/who-retail.jpg",
+    alt: "Tire shop storefront with stacked inventory",
     width: 1600,
     height: 1067,
   },
-  atmosphereGarage: {
-    src: "/images/atmosphere-garage.jpg",
-    alt: "Performance car in a garage bay",
+  pageWhoWholesale: {
+    src: "/images/site/who-wholesale.jpg",
+    alt: "Bulk tire inventory stacked in a yard",
     width: 1600,
     height: 1067,
   },
-  atmosphereWheels: {
-    src: "/images/atmosphere-wheels.jpg",
-    alt: "Alloy wheels and tire detail",
+  pageWhoDistributor: {
+    src: "/images/site/who-distributor.jpg",
+    alt: "Warehouse worker with shipping boxes — distribution logistics",
     width: 1600,
     height: 1067,
   },
-  sectionCatalog: {
-    src: "/images/section-catalog.jpg",
-    alt: "Premium sedan with performance wheels — catalog-ready product context",
+  // Services hub + detail heroes
+  servicesHero: {
+    src: "/images/site/services-hero.jpg",
+    alt: "Tire service shop with stacked tires and rims",
+    width: 1920,
+    height: 1280,
+  },
+  servicesCatalog: {
+    src: "/images/site/services-catalog.jpg",
+    alt: "Automotive parts inventory on warehouse shelves",
     width: 1600,
     height: 1067,
   },
-  sectionPricing: {
-    src: "/images/section-pricing.jpg",
-    alt: "Performance coupe on dark alloy wheels — pricing and MAP context",
+  servicesPricing: {
+    src: "/images/site/services-pricing.jpg",
+    alt: "Business analytics and pricing dashboard on laptop",
     width: 1600,
     height: 1067,
   },
-  sectionFreight: {
-    src: "/images/section-freight.jpg",
-    alt: "Warehouse shipping and freight operations",
+  servicesFreight: {
+    src: "/images/site/services-freight.jpg",
+    alt: "Warehouse aisle with inventory and shipping operations",
     width: 1600,
     height: 1067,
   },
-  sectionAddons: {
-    src: "/images/section-addons.jpg",
-    alt: "Performance car ready for storefront visualization",
+  servicesAddons: {
+    src: "/images/site/services-addons.jpg",
+    alt: "Online shopping on laptop — storefront and ecommerce tools",
     width: 1600,
     height: 1067,
   },
-  sectionRetail: {
-    src: "/images/section-retail.jpg",
-    alt: "Premium vehicle on the road — retail seller context",
+  // Homepage sections
+  homeNiche: {
+    src: "/images/site/home-niche.jpg",
+    alt: "Stacked tire inventory — tire and wheel industry focus",
     width: 1600,
     height: 1067,
   },
-  sectionWholesale: {
-    src: "/images/section-wholesale.jpg",
-    alt: "Warehouse aisle with inventory ready for distribution",
+  homeAudienceRetail: {
+    src: "/images/site/home-audience-retail.jpg",
+    alt: "Local tire retail shop storefront",
     width: 1600,
     height: 1067,
   },
-  sectionOps: {
-    src: "/images/section-ops.jpg",
-    alt: "Operations dashboard and analytics on a laptop",
+  homeAudienceWholesale: {
+    src: "/images/site/home-audience-wholesale.jpg",
+    alt: "Bulk tire stacks — wholesale inventory",
     width: 1600,
     height: 1067,
   },
-  sectionChat: {
-    src: "/images/section-chat.jpg",
-    alt: "Performance car at dusk — shopper fitment and storefront experience",
+  homeAudienceDistributor: {
+    src: "/images/site/home-audience-distributor.jpg",
+    alt: "Warehouse shipping and distribution",
+    width: 1600,
+    height: 1067,
+  },
+  homeChatbot: {
+    src: "/images/site/home-chatbot.jpg",
+    alt: "Mechanic working in a tire service bay",
+    width: 1600,
+    height: 1067,
+  },
+  homeCatalogHealth: {
+    src: "/images/site/home-catalog-health.jpg",
+    alt: "Warehouse inventory rows — catalog audit context",
+    width: 1600,
+    height: 1067,
+  },
+  homeResults: {
+    src: "/images/site/home-results.jpg",
+    alt: "Warehouse worker moving inventory — operational results",
+    width: 1600,
+    height: 1067,
+  },
+  homeServiceFreight: {
+    src: "/images/site/home-service-freight.jpg",
+    alt: "Warehouse freight and fulfillment operations",
+    width: 1600,
+    height: 1067,
+  },
+  homeServiceAddons: {
+    src: "/images/site/home-service-addons.jpg",
+    alt: "E-commerce shopping on a laptop",
+    width: 1600,
+    height: 1067,
+  },
+  // Results page
+  pageResultsHero: {
+    src: "/images/site/results-hero.jpg",
+    alt: "Team collaboration over business data",
+    width: 1920,
+    height: 1280,
+  },
+  pageResultsRetail: {
+    src: "/images/site/results-retail.jpg",
+    alt: "Tire shop with stacked inventory — retail catalog cleanup",
+    width: 1600,
+    height: 1067,
+  },
+  pageResultsDistributor: {
+    src: "/images/site/results-distributor.jpg",
+    alt: "Warehouse team packing shipments",
+    width: 1600,
+    height: 1067,
+  },
+  pageResultsWholesale: {
+    src: "/images/site/results-wholesale.jpg",
+    alt: "Bulk tire inventory — wholesale freight savings",
+    width: 1600,
+    height: 1067,
+  },
+  // About page
+  pageAboutHero: {
+    src: "/images/site/about-hero.jpg",
+    alt: "Tire technician working in a service shop",
+    width: 1920,
+    height: 1280,
+  },
+  pageAboutStory: {
+    src: "/images/site/about-story.jpg",
+    alt: "Tire service bay — hands-on industry work",
     width: 1600,
     height: 1067,
   },
 } as const satisfies Record<string, SiteImage>;
+
+export const images = { ...products, ...site } as const satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof images;

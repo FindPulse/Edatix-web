@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServicePageTemplate, { type ServicePageData } from "@/components/sections/ServicePageTemplate";
 import { breadcrumbLd } from "@/lib/site";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Tire Catalog Management Service — Product Listings & Data",
@@ -15,10 +16,12 @@ const breadcrumb = breadcrumbLd([
 ]);
 
 const data: ServicePageData = {
-  eyebrow: "Category A · Product Listings & Catalog Data",
+  serviceId: "catalog",
+  eyebrow: "Catalog ops",
   heading: "Your catalog, always complete and correct.",
   subheading:
-    "We build and maintain every SKU — new launches, discontinued products, data mismatches, and size-specific images — so your store always reflects reality.",
+    "New launches, discontinued products, data mismatches, size-specific images — we handle every SKU so your store stops lying to shoppers.",
+  heroImage: images.servicesCatalog,
 
   problemHeading: "What happens when catalog data goes wrong",
   problemPoints: [

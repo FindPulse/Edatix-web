@@ -127,7 +127,7 @@ const TABS: TabDef[] = [
 ];
 
 const STAGE_TONE = [
-  { rail: "border-rubber-700", metric: "text-graphite", label: "text-graphite" },
+  { rail: "border-rubber-700", metric: "text-subtle", label: "text-subtle" },
   { rail: "border-rim", metric: "text-ink", label: "text-rubber-700" },
   { rail: "border-chrome", metric: "text-ink", label: "text-rubber-700" },
 ];
@@ -180,17 +180,16 @@ export default function DiagnosisModule() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center md:mb-14">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rim">
-            Revenue leaks we fix
+            Where the money goes
           </p>
           <h2
             id="diagnosis-heading"
             className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
           >
-            Pick the leak that matches your week
+            Four problems we&apos;re called in to fix
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-graphite">
-            Four patterns we see across tire &amp; wheel catalogs. Select one — see the break, the
-            fix, and the outcome.
+          <p className="mt-4 text-lg leading-relaxed text-silver">
+            Pick the one that sounds like your last bad month.
           </p>
         </div>
 
@@ -232,7 +231,7 @@ export default function DiagnosisModule() {
                 <span className="mt-2 block text-sm font-bold md:text-base">{t.label}</span>
                 <span
                   className={`mt-1.5 block text-xs leading-relaxed ${
-                    selected ? "text-rubber-700" : "text-graphite"
+                    selected ? "text-rubber-700" : "text-steel"
                   }`}
                 >
                   {t.blurb}
@@ -255,7 +254,7 @@ export default function DiagnosisModule() {
               Deep dive
             </p>
             <h3 className="mt-1 text-xl font-bold text-ink md:text-2xl">{tab.label}</h3>
-            <p className="mt-1 text-sm text-graphite">{tab.blurb}</p>
+            <p className="mt-1 text-sm text-muted">{tab.blurb}</p>
           </div>
 
           <div className="grid grid-cols-1 divide-y divide-rubber-700/10 md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -275,14 +274,14 @@ export default function DiagnosisModule() {
                 >
                   {stage.metric}
                 </p>
-                <p className="mt-1 text-xs font-medium text-graphite">{stage.metricLabel}</p>
+                <p className="mt-1 text-xs font-medium text-muted">{stage.metricLabel}</p>
                 <p className="mt-4 text-sm leading-relaxed text-ink/80">{stage.body}</p>
               </div>
             ))}
           </div>
 
           <div className="flex flex-col items-start justify-between gap-4 border-t border-rubber-700/10 bg-surface px-6 py-5 sm:flex-row sm:items-center md:px-8">
-            <p className="text-sm text-graphite">
+            <p className="text-sm text-muted">
               Sound familiar? A free audit maps this leak to your catalog and channels.
             </p>
             <Button href="/contact" size="sm" trackEvent="book_audit_click" trackLabel="diagnosis">
@@ -291,7 +290,7 @@ export default function DiagnosisModule() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-graphite">
+        <p className="mt-6 text-center text-xs text-steel">
           Prefer to browse services first?{" "}
           <Link href="/services" className="font-semibold text-rim hover:text-chrome">
             See how we work →

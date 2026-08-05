@@ -96,7 +96,7 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="phone" className="block text-sm font-medium text-ink/80 mb-1.5">
-            Phone <span className="text-graphite font-normal">(optional)</span>
+            Phone <span className="text-muted font-normal">(optional)</span>
           </label>
           <input
             type="tel"
@@ -130,7 +130,7 @@ export default function ContactForm() {
       {/* Channels */}
       <div>
         <p className="block text-sm font-medium text-ink/80 mb-2">
-          Channels you sell on <span className="text-graphite font-normal">(select all that apply)</span>
+          Channels you sell on <span className="text-muted font-normal">(select all that apply)</span>
         </p>
         <div className="flex flex-wrap gap-2">
           {channels.map((ch) => {
@@ -143,7 +143,7 @@ export default function ContactForm() {
                 className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${
                   active
                     ? "bg-chrome border-rim text-white"
-                    : "bg-white border-rubber-700/30 text-graphite hover:border-rim"
+                    : "bg-white border-rubber-700/30 text-muted hover:border-rim"
                 }`}
               >
                 {ch}
@@ -186,7 +186,7 @@ export default function ContactForm() {
         </p>
       )}
 
-      <p className="text-graphite text-xs text-center">
+      <p className="text-muted text-xs text-center">
         We reply within 1 business day.
       </p>
     </form>

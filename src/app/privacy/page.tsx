@@ -12,11 +12,11 @@ export default function PrivacyPage() {
         <div className="mb-10">
           <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-2">Legal</p>
           <h1 className="text-4xl font-bold text-ink mb-2">Privacy Policy</h1>
-          <p className="text-graphite text-sm">Last updated: June 2026</p>
+          <p className="text-muted text-sm">Last updated: June 2026</p>
         </div>
 
         <div className="prose prose-slate max-w-none space-y-8 text-ink/80 leading-relaxed">
-          <p className="text-graphite text-sm border border-amber-200 bg-amber-50 rounded-lg p-4">
+          <p className="text-muted text-sm border border-amber-200 bg-amber-50 rounded-lg p-4">
             <strong className="text-amber-700">Note:</strong> This is a starter privacy policy. Have it reviewed by a qualified attorney before publishing your site publicly.
           </p>
 

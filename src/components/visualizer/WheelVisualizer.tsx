@@ -53,7 +53,7 @@ function SelectField({
 }) {
   return (
     <label className="block">
-      <span className="text-xs font-semibold uppercase tracking-wider text-graphite mb-1.5 block">
+      <span className="text-xs font-semibold uppercase tracking-wider text-muted mb-1.5 block">
         {label}
       </span>
       <select
@@ -106,7 +106,7 @@ export default function WheelVisualizer() {
             </span>
             <h2 className="font-bold text-ink">Demo vehicle</h2>
           </div>
-          <p className="text-sm text-graphite leading-relaxed mb-4">
+          <p className="text-sm text-muted leading-relaxed mb-4">
             This demo runs on one calibrated car photo — the production pattern we build for
             retailers (EVOX plates × your rim catalog × ACES fitment).
           </p>
@@ -115,7 +115,7 @@ export default function WheelVisualizer() {
               Fixed demo YMM
             </p>
             <p className="font-bold text-ink">{demoVehicle.label}</p>
-            <p className="text-xs text-graphite mt-1">
+            <p className="text-xs text-muted mt-1">
               {demoVehicle.boltPattern} · OEM {demoVehicle.oemWheel}
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function WheelVisualizer() {
               onChange={setTireSize}
             />
             <fieldset>
-              <legend className="text-xs font-semibold uppercase tracking-wider text-graphite mb-2">
+              <legend className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
                 Fitment level
               </legend>
               <div className="grid grid-cols-2 gap-2">
@@ -148,14 +148,14 @@ export default function WheelVisualizer() {
                     className={`rounded-lg border px-3 py-2 text-left text-sm transition-all ${
                       fitmentLevel === f.id
                         ? "border-rim bg-surface text-ink font-semibold ring-2 ring-rim/30"
-                        : "border-rubber-700/20 text-graphite hover:border-rim/50"
+                        : "border-rubber-700/20 text-muted hover:border-rim/50"
                     }`}
                   >
                     {f.label}
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-graphite">{fitmentNote}</p>
+              <p className="mt-2 text-xs text-muted">{fitmentNote}</p>
             </fieldset>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function WheelVisualizer() {
                   <p className="font-bold text-ink">
                     {selectedWheel.brand} {selectedWheel.model}
                   </p>
-                  <p className="text-sm text-graphite">
+                  <p className="text-sm text-muted">
                     {selectedWheel.finish} · {selectedWheel.diameter}×{selectedWheel.width} · ET
                     {selectedWheel.offset > 0 ? "+" : ""}
                     {selectedWheel.offset}
@@ -228,10 +228,10 @@ export default function WheelVisualizer() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 text-xs">
-                <span className="rounded-md bg-surface px-3 py-1.5 text-graphite">
+                <span className="rounded-md bg-surface px-3 py-1.5 text-muted">
                   Tire: {tireSize}
                 </span>
-                <span className="rounded-md bg-surface px-3 py-1.5 text-graphite">
+                <span className="rounded-md bg-surface px-3 py-1.5 text-muted">
                   OE rim: {oemDiameter}&Prime;
                 </span>
                 <span className="rounded-md bg-rubber-900 px-3 py-1.5 text-rim font-medium">
@@ -243,7 +243,7 @@ export default function WheelVisualizer() {
         </div>
 
         <div className="mt-6 rounded-xl border border-rubber-700/25 bg-rubber-950 p-5">
-          <p className="text-sm text-graphite leading-relaxed">
+          <p className="text-sm text-muted leading-relaxed">
             <span className="font-semibold text-chrome">One-car photo demo.</span> Production
             visualizers use licensed vehicle photography (e.g. EVOX) plus transparent rim PNGs —
             composited with fitment APIs. Edatix builds and integrates these for tire &amp; wheel
@@ -276,7 +276,7 @@ function SpecBadge({
   return (
     <span
       className={`inline-flex flex-col rounded-lg px-3 py-1.5 text-xs ${
-        accent ? "bg-rubber-900 text-rim" : "bg-surface text-graphite"
+        accent ? "bg-rubber-900 text-rim" : "bg-surface text-muted"
       }`}
     >
       <span className="font-medium opacity-70">{label}</span>
@@ -316,8 +316,8 @@ function WheelCard({
       <p className="text-xs font-bold text-ink truncate">
         {wheel.brand} {wheel.model}
       </p>
-      <p className="text-[10px] text-graphite truncate">{wheel.finish}</p>
-      <p className="text-[10px] text-graphite/70 mt-0.5">
+      <p className="text-[10px] text-muted truncate">{wheel.finish}</p>
+      <p className="text-[10px] text-muted/70 mt-0.5">
         {wheel.diameter}×{wheel.width} ET{wheel.offset > 0 ? "+" : ""}
         {wheel.offset}
       </p>

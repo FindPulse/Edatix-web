@@ -36,7 +36,7 @@ export default function WheelVisualizerPage() {
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
               Wheel visualizer for your clients&apos; stores
             </h1>
-            <p className="mt-5 text-lg text-graphite leading-relaxed">
+            <p className="mt-5 text-lg text-muted leading-relaxed">
               Tire and wheel retailers use visualizers to reduce purchase hesitation — customers see
               rims on a real vehicle before buying. This one-car photo demo shows what Edatix
               designs, builds, and integrates for sellers.
@@ -54,7 +54,7 @@ export default function WheelVisualizerPage() {
         <Container>
           <Suspense
             fallback={
-              <div className="rounded-2xl border border-rubber-700/20 bg-white p-16 text-center text-graphite">
+              <div className="rounded-2xl border border-rubber-700/20 bg-white p-16 text-center text-muted">
                 Loading visualizer…
               </div>
             }
@@ -97,7 +97,7 @@ export default function WheelVisualizerPage() {
             <h2 className="text-3xl font-bold text-ink">
               What you need for a production wheel visualizer
             </h2>
-            <p className="mt-4 text-graphite leading-relaxed">
+            <p className="mt-4 text-muted leading-relaxed">
               Edatix doesn&apos;t sell wheels — we build the data layer and storefront tools that
               wheel &amp; tire retailers need. A production visualizer combines three asset types:
             </p>
@@ -127,14 +127,14 @@ export default function WheelVisualizerPage() {
               >
                 <span className="text-4xl font-black text-chrome">{item.step}</span>
                 <h3 className="text-lg font-bold text-ink mt-2 mb-2">{item.title}</h3>
-                <p className="text-sm text-graphite leading-relaxed">{item.body}</p>
+                <p className="text-sm text-muted leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-12 rounded-2xl bg-rubber-atmosphere p-8 md:p-10 text-white border border-rubber-800">
             <h3 className="text-xl font-bold mb-4">Where Edatix fits</h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-graphite">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-muted">
               {[
                 "ACES/PIES fitment data powering the YMM selector",
                 "Wheel catalog normalization (SKU → rim image URL, specs)",

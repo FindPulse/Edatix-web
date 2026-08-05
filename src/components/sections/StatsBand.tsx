@@ -108,10 +108,10 @@ export default function StatsBand() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rubber-700">
-            Proof in the numbers
+            The scorecard
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Outcomes tire &amp; wheel sellers actually feel
+            What a year of managed ops looks like
           </h2>
         </div>
         <div className="grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6">
@@ -127,7 +127,7 @@ export default function StatsBand() {
                 {fmt(stat, counts[i])}
               </div>
               <div className="mt-2 text-sm font-semibold text-ink">{stat.label}</div>
-              <p className="mt-1.5 text-xs leading-relaxed text-graphite">{stat.detail}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">{stat.detail}</p>
             </div>
           ))}
         </div>

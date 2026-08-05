@@ -39,17 +39,17 @@ export default function CaseStudyCard({
 
         <div className="space-y-3 mb-5">
           <div>
-            <span className="text-xs font-semibold text-graphite uppercase tracking-wider">Challenge</span>
+            <span className="text-xs font-semibold text-muted uppercase tracking-wider">Challenge</span>
             <p className="text-ink/80 text-sm mt-1 leading-relaxed">{challenge}</p>
           </div>
           <div>
-            <span className="text-xs font-semibold text-graphite uppercase tracking-wider">Outcome</span>
+            <span className="text-xs font-semibold text-muted uppercase tracking-wider">Outcome</span>
             <p className="text-ink/80 text-sm mt-1 leading-relaxed">{outcome}</p>
           </div>
         </div>
 
         {quote && (
-          <blockquote className="mt-4 pl-4 border-l-2 border-rubber-700/20 italic text-graphite text-sm leading-relaxed">
+          <blockquote className="mt-4 pl-4 border-l-2 border-rubber-700/20 italic text-muted text-sm leading-relaxed">
             &ldquo;{quote}&rdquo;
             {quoteAuthor && (
               <cite className="block mt-2 not-italic font-semibold text-ink/80 text-xs">

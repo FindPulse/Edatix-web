@@ -22,7 +22,7 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-rubber-950 text-graphite mt-auto">
+    <footer className="bg-rubber-950 text-steel mt-auto">
       <div className="border-b border-rubber-800">
         <Container className="py-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -30,7 +30,7 @@ export default function Footer() {
               <p className="text-white text-sm font-semibold">
                 Field notes on tire &amp; wheel e-commerce data
               </p>
-              <p className="text-rubber-700 text-xs mt-1">
+              <p className="text-fog text-xs mt-1">
                 Practical insights on catalog ops, MAP compliance, and freight — no spam.
               </p>
             </div>

@@ -77,7 +77,7 @@ export default function FitmentChatbotPage() {
                   <span className="w-2 h-2 rounded-full bg-chrome" />
                 </div>
                 <h3 className="font-semibold text-ink mb-2">{f.title}</h3>
-                <p className="text-graphite text-sm leading-relaxed">{f.description}</p>
+                <p className="text-muted text-sm leading-relaxed">{f.description}</p>
               </div>
             ))}
           </div>
@@ -100,7 +100,7 @@ export default function FitmentChatbotPage() {
                   {s.step}
                 </div>
                 <h3 className="font-semibold text-ink mb-2">{s.title}</h3>
-                <p className="text-graphite text-sm leading-relaxed">{s.description}</p>
+                <p className="text-muted text-sm leading-relaxed">{s.description}</p>
               </div>
             ))}
           </div>
@@ -115,7 +115,7 @@ export default function FitmentChatbotPage() {
               Free — no credit card
             </span>
             <h2 className="text-3xl font-bold text-ink mb-3">Get the free chatbot</h2>
-            <p className="text-graphite">
+            <p className="text-muted">
               Fill in your store details and we&apos;ll send you the chatbot snippet and installation
               guide within one business day.
             </p>
@@ -197,7 +197,7 @@ export default function FitmentChatbotPage() {
               Send me the free chatbot
             </button>
 
-            <p className="text-center text-graphite text-xs">
+            <p className="text-center text-muted text-xs">
               No spam. We&apos;ll reply within one business day with your setup files.
             </p>
           </form>
@@ -208,13 +208,13 @@ export default function FitmentChatbotPage() {
       <section className="py-14 bg-surface border-t border-rubber-700/20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold text-ink mb-4">Why is it free?</h2>
-          <p className="text-graphite leading-relaxed mb-6">
+          <p className="text-muted leading-relaxed mb-6">
             The fitment chatbot is a genuine sample of what we do — connecting accurate tire and wheel
             fitment data to a customer-facing tool. We offer it for free because we believe the
             industry deserves better data, and because most clients who see it working on their store
             want to know what else we can do for them.
           </p>
-          <p className="text-graphite leading-relaxed">
+          <p className="text-muted leading-relaxed">
             There&apos;s no obligation. Use the chatbot forever, or use it as your first look at our
             work before exploring our paid services.
           </p>

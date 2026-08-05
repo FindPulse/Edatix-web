@@ -33,7 +33,7 @@ export default function NewsletterForm() {
 
   if (status === "success") {
     return (
-      <p className="text-graphite text-sm">
+      <p className="text-muted text-sm">
         <span className="text-rim font-semibold">You&rsquo;re in.</span> We&rsquo;ll send
         field notes on tire &amp; wheel e-commerce data — no spam, ever.
       </p>

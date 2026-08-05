@@ -28,7 +28,7 @@ export default function ThankYouPage() {
         </div>
 
         <h1 className="text-4xl font-bold text-ink mb-4">Message received.</h1>
-        <p className="text-graphite text-lg leading-relaxed mb-8">
+        <p className="text-muted text-lg leading-relaxed mb-8">
           Thanks for reaching out. We&apos;ll review your message and reply within one business
           day to schedule your free audit.
         </p>
@@ -42,7 +42,7 @@ export default function ThankYouPage() {
               "You get a clear picture of what we found and what we'd do",
               "No obligation — just a frank assessment",
             ].map((item, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-graphite text-sm leading-relaxed">
+              <li key={i} className="flex items-start gap-2.5 text-muted text-sm leading-relaxed">
                 <span className="flex-shrink-0 w-5 h-5 rounded-full bg-chrome text-chrome-ink text-xs flex items-center justify-center font-bold mt-0.5">
                   {i + 1}
                 </span>

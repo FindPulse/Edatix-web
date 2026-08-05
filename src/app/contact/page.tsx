@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import ContactForm from "@/components/sections/ContactForm";
 import Container from "@/components/ui/Container";
 
@@ -20,7 +20,7 @@ export default function ContactPage() {
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
             Book a free audit.
           </h1>
-          <p className="text-graphite text-lg max-w-xl leading-relaxed">
+          <p className="text-silver text-lg max-w-xl leading-relaxed">
             30 minutes. No obligation. We&apos;ll review your catalog, pricing, and operations and
             tell you exactly where your data is costing you money.
           </p>
@@ -37,12 +37,12 @@ export default function ContactPage() {
           <aside className="lg:col-span-2 space-y-6">
             <div className="rounded-xl border border-rubber-700/15 bg-white p-6">
               <h2 className="font-bold text-ink mb-3">What happens next</h2>
-              <ol className="space-y-3 text-sm text-graphite">
+              <ol className="space-y-3 text-sm text-muted">
                 <li className="flex gap-3">
                   <span className="flex-none w-6 h-6 rounded-full bg-chrome text-chrome-ink text-xs font-bold flex items-center justify-center">
                     1
                   </span>
-                  You submit the form — we reply within one business day.
+                  You submit the form ? we reply within one business day.
                 </li>
                 <li className="flex gap-3">
                   <span className="flex-none w-6 h-6 rounded-full bg-chrome text-chrome-ink text-xs font-bold flex items-center justify-center">
@@ -54,7 +54,7 @@ export default function ContactPage() {
                   <span className="flex-none w-6 h-6 rounded-full bg-chrome text-chrome-ink text-xs font-bold flex items-center justify-center">
                     3
                   </span>
-                  You get a clear picture of what&apos;s leaking revenue — and what we&apos;d fix first.
+                  You get a clear picture of what&apos;s leaking revenue ? and what we&apos;d fix first.
                 </li>
               </ol>
             </div>

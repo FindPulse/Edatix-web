@@ -63,7 +63,7 @@ export default function ResourcesPage() {
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
             Field notes on tire &amp; wheel data
           </h1>
-          <p className="text-graphite text-lg max-w-2xl leading-relaxed">
+          <p className="text-muted text-lg max-w-2xl leading-relaxed">
             Practical guides on catalog ops, MAP compliance, fitment data, and freight — written for
             people who sell tires and wheels online.
           </p>
@@ -83,17 +83,17 @@ export default function ResourcesPage() {
                   <div className="flex items-center gap-3 mb-4">
                     <span
                       className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                        categoryColors[article.category] ?? "bg-surface text-graphite"
+                        categoryColors[article.category] ?? "bg-surface text-muted"
                       }`}
                     >
                       {article.category}
                     </span>
-                    <span className="text-xs text-graphite">{article.readTime}</span>
+                    <span className="text-xs text-muted">{article.readTime}</span>
                   </div>
                   <h2 className="text-lg font-bold text-ink mb-3 leading-snug group-hover:text-rubber-700 transition-colors">
                     {article.title}
                   </h2>
-                  <p className="text-graphite text-sm leading-relaxed mb-6 flex-1">
+                  <p className="text-muted text-sm leading-relaxed mb-6 flex-1">
                     {article.excerpt}
                   </p>
                   <Link
@@ -111,7 +111,7 @@ export default function ResourcesPage() {
             <h2 className="text-2xl font-bold text-ink mb-3">
               More articles coming soon
             </h2>
-            <p className="text-graphite max-w-xl mx-auto mb-6">
+            <p className="text-muted max-w-xl mx-auto mb-6">
               Subscribe to get field notes on tire &amp; wheel e-commerce data — catalog ops, MAP
               compliance, freight, and more.
             </p>

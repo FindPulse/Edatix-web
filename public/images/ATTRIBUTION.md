@@ -9,22 +9,27 @@ Product assets provided by the site owner for Edatix marketing demos.
 | `eldorado-htx-sport-tread.jpg` | Owner-provided product photo | Owner |
 | `element-el006-rim.jpg` | Owner-provided product photo | Owner |
 | `hero-wheel.png` | Owner-provided / site asset | Owner |
+| `visualizer/demo-vehicle.jpg` | Unsplash | Unsplash License |
 
-Stock photography (Unsplash License — free for commercial use):
+Marketing photos in `site/` — **Unsplash License** or **Pexels License** (free commercial use):
 
-| File | Use | Unsplash photo ID |
-|------|-----|-------------------|
-| `visualizer/demo-vehicle.jpg` | Wheel visualizer plate | photo-1618843479313 |
-| `atmosphere-shop.jpg` | Workshop atmosphere | photo-1486262715619 |
-| `atmosphere-garage.jpg` | Garage / performance | photo-1492144534655 |
-| `atmosphere-wheels.jpg` | Wheel detail | photo-1617814076367 |
-| `section-catalog.jpg` | Services — catalog (fallback) | photo-1601362840469 |
-| `section-pricing.jpg` | Services — pricing (fallback) | photo-1617531653332 |
-| `section-freight.jpg` | Services — freight / health check | photo-1586528116311 |
-| `section-addons.jpg` | Services — add-ons | photo-1492144534655 |
-| `section-retail.jpg` | Who we serve — retailers | photo-1503376780353 |
-| `section-wholesale.jpg` | Who we serve — wholesalers | photo-1565043589221 |
-| `section-ops.jpg` | Who we serve — distributors / results | photo-1460925895917 |
-| `section-chat.jpg` | Fitment chatbot promo | photo-1580273916550 |
+| File | Use | Source |
+|------|-----|--------|
+| `site/who-hero.jpg` | Who we serve hero | Unsplash OLbl8nP4Fdk |
+| `site/who-retail.jpg` | Who we serve — retailers | Unsplash KkpbUw9IO4Y |
+| `site/who-wholesale.jpg` | Who we serve — wholesalers | Unsplash VCiGWSU8mrA |
+| `site/who-distributor.jpg` | Who we serve — distributors | Pexels 7688336 |
+| `site/services-hero.jpg` | Services hub hero | Unsplash OLbl8nP4Fdk |
+| `site/services-catalog.jpg` | Catalog service | Unsplash IN0uI_T0vMs |
+| `site/services-pricing.jpg` | Pricing service | Pexels 669996 |
+| `site/services-freight.jpg` | Freight service | Pexels 448361 |
+| `site/services-addons.jpg` | Storefront tools | Pexels 230544 |
+| `site/home-*.jpg` | Homepage sections | Unsplash + Pexels (see filenames) |
+| `site/results-*.jpg` | Results page | Unsplash + Pexels |
+| `site/about-*.jpg` | About page | Pexels 3807277 |
 
-We do **not** scrape Google Images. Stock files are from Unsplash CDN under the [Unsplash License](https://unsplash.com/license).
+| `site/cursor-wheel.jpg` | Custom site cursor | Unsplash roDIMUicssQ (silver 5-spoke wheel + tire) |
+
+We do **not** scrape Google Images. Stock files are from [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/) under their free commercial licenses.
+
+Legacy files in `public/images/` root (`section-*.jpg`, `atmosphere-*.jpg`, `page-who-*.jpg`) are deprecated — active paths are under `images.site.*` in `src/lib/images.ts`.

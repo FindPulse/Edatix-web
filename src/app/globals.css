@@ -1,23 +1,40 @@
 @import "tailwindcss";
 
-/* ── Rubber & Rim design tokens ──────────────────────────────── */
+/* ── Rubber & Rim — Machined Steel palette ───────────────────── */
 @theme {
-  --color-rubber-950: #0b0b0c;
-  --color-rubber-900: #141416;
-  --color-rubber-800: #1e1e22;
-  --color-rubber-700: #2a2a2e;
-  --color-tread: #2a2a2e;
-  --color-graphite: #9a9aa3;
-  --color-rim: #c5c9ce;
-  --color-chrome: #e8eaed;
-  --color-chrome-ink: #0b0b0c;
-  --color-surface: #f4f4f5;
-  --color-ink: #121214;
+  /* Depth */
+  --color-rubber-950: #060607;
+  --color-rubber-900: #0f0f12;
+  --color-rubber-800: #17171b;
+  --color-rubber-700: #242429;
+  --color-tread: #242429;
+
+  /* Secondary text on dark backgrounds */
+  --color-silver: #d0d4db;
+  --color-steel: #9399a5;
+  --color-fog: #adb2bc;
+
+  /* Secondary text on light backgrounds */
+  --color-muted: #4a515a;
+  --color-subtle: #66707c;
+
+  /* Legacy alias — prefer silver/muted in new code */
+  --color-graphite: #9399a5;
+
+  /* Accents — brighter machined metal */
+  --color-rim: #e0e4ea;
+  --color-chrome: #f3f4f6;
+  --color-chrome-ink: #060607;
+
+  /* Light surfaces */
+  --color-surface: #f8f9fb;
+  --color-ink: #0c0c0f;
+  --color-mist: #e6e8ec;
 }
 
 :root {
-  --background: #f4f4f5;
-  --foreground: #121214;
+  --background: #f8f9fb;
+  --foreground: #0c0c0f;
 }
 
 html {
@@ -32,22 +49,22 @@ body {
 
 /* Rim focus ring */
 :focus-visible {
-  outline: 2px solid #c5c9ce;
+  outline: 2px solid #e0e4ea;
   outline-offset: 2px;
 }
 
 /* Atmosphere: subtle spoke arcs on dark sections */
 .bg-rubber-atmosphere {
-  background-color: #0b0b0c;
+  background-color: #060607;
   background-image:
-    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(197, 201, 206, 0.08), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(232, 234, 237, 0.04), transparent 50%);
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(224, 228, 234, 0.1), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(243, 244, 246, 0.05), transparent 50%);
 }
 
 .bg-rubber-panel {
-  background-color: #141416;
+  background-color: #0f0f12;
   background-image:
-    radial-gradient(ellipse 70% 60% at 50% -20%, rgba(197, 201, 206, 0.06), transparent 60%);
+    radial-gradient(ellipse 70% 60% at 50% -20%, rgba(224, 228, 234, 0.08), transparent 60%);
 }
 
 /* ── Marquee (PlatformStrip) ─────────────────────────────────── */
@@ -139,4 +156,31 @@ body {
   .hero-breathe {
     animation: none;
   }
+}
+
+/* ── Custom wheel cursor (desktop only) ───────────────────────── */
+html.custom-cursor-active,
+html.custom-cursor-active body,
+html.custom-cursor-active a,
+html.custom-cursor-active button,
+html.custom-cursor-active [role="button"],
+html.custom-cursor-active label,
+html.custom-cursor-active summary {
+  cursor: none !important;
+}
+
+html.custom-cursor-active input,
+html.custom-cursor-active textarea,
+html.custom-cursor-active select,
+html.custom-cursor-active [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.custom-cursor {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.custom-cursor-scale {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }

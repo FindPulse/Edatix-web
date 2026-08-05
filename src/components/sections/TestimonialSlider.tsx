@@ -34,7 +34,7 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
           &ldquo;{t.quote}&rdquo;
         </blockquote>
 
-        <div className="mt-8 text-sm text-graphite">
+        <div className="mt-8 text-sm text-fog">
           <span className="font-semibold text-chrome">{t.author}</span>
           {" · "}
           {t.role}, {t.company}
@@ -44,7 +44,7 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
           <div className="flex items-center justify-center gap-4 mt-8">
             <button
               onClick={prev}
-              className="w-9 h-9 rounded-full border border-rubber-700 hover:border-chrome text-graphite hover:text-white flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full border border-rubber-700 hover:border-chrome text-steel hover:text-white flex items-center justify-center transition-colors"
               aria-label="Previous testimonial"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -67,7 +67,7 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
 
             <button
               onClick={next}
-              className="w-9 h-9 rounded-full border border-rubber-700 hover:border-chrome text-graphite hover:text-white flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full border border-rubber-700 hover:border-chrome text-steel hover:text-white flex items-center justify-center transition-colors"
               aria-label="Next testimonial"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

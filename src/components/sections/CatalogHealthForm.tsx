@@ -73,7 +73,7 @@ export default function CatalogHealthForm() {
           </svg>
         </div>
         <h3 className="text-xl font-bold text-ink mb-2">Request received.</h3>
-        <p className="text-graphite text-sm">
+        <p className="text-muted text-sm">
           We&rsquo;ll review your details and send your Catalog Health Check within one business day.
         </p>
       </div>
@@ -114,7 +114,7 @@ export default function CatalogHealthForm() {
       <div>
         <p className="block text-sm font-medium text-ink/80 mb-2">
           Platforms you sell on{" "}
-          <span className="text-graphite font-normal">(select all that apply)</span>
+          <span className="text-muted font-normal">(select all that apply)</span>
         </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Platform selection">
           {PLATFORMS.map((p) => {
@@ -128,7 +128,7 @@ export default function CatalogHealthForm() {
                 className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${
                   active
                     ? "bg-chrome border-rim text-chrome-ink"
-                    : "bg-white border-rubber-700/30 text-graphite hover:border-rim"
+                    : "bg-white border-rubber-700/30 text-muted hover:border-rim"
                 }`}
               >
                 {p}
@@ -188,7 +188,7 @@ export default function CatalogHealthForm() {
         </p>
       )}
 
-      <p className="text-graphite text-xs text-center">
+      <p className="text-muted text-xs text-center">
         We reply within 1 business day. No pitch, just findings.
       </p>
     </form>

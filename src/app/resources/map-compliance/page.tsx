@@ -30,12 +30,12 @@ export default function MapCompliancePage() {
             <span className="bg-chrome/20 text-rim text-xs font-semibold px-3 py-1 rounded-full">
               Pricing
             </span>
-            <span className="text-graphite text-xs">5 min read</span>
+            <span className="text-muted text-xs">5 min read</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-6">
             Staying MAP-Compliant Across Hundreds of SKUs
           </h1>
-          <p className="text-graphite text-lg leading-relaxed">
+          <p className="text-muted text-lg leading-relaxed">
             Manual MAP monitoring breaks down fast. Here&rsquo;s how violations actually happen,
             what they cost you, and how to run a compliance process that scales.
           </p>
@@ -46,7 +46,7 @@ export default function MapCompliancePage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <nav className="bg-surface border border-rubber-700/20 rounded-xl p-5 mb-10" aria-label="Table of contents">
-            <p className="text-xs font-semibold text-graphite uppercase tracking-wider mb-3">In this article</p>
+            <p className="text-xs font-semibold text-muted uppercase tracking-wider mb-3">In this article</p>
             <ol className="space-y-2">
               {[
                 "What MAP is — and what it isn't",
@@ -56,7 +56,7 @@ export default function MapCompliancePage() {
                 "Building a scalable MAP compliance process",
                 "What to do when you find a violation",
               ].map((item, i) => (
-                <li key={i} className="text-sm text-graphite flex gap-2">
+                <li key={i} className="text-sm text-muted flex gap-2">
                   <span className="text-rim font-semibold flex-shrink-0">{i + 1}.</span>
                   {item}
                 </li>
@@ -68,7 +68,7 @@ export default function MapCompliancePage() {
 
             <section>
               <h2 className="text-2xl font-bold text-ink mb-4">What MAP is — and what it isn&rsquo;t</h2>
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Explain MAP (Minimum Advertised Price) vs. MSRP vs. floor price. Clarify what
                 manufacturers can and can&rsquo;t enforce. Note that tire brands vary in how strictly
                 they enforce MAP. ~150–200 words.]
@@ -79,7 +79,7 @@ export default function MapCompliancePage() {
               <h2 className="text-2xl font-bold text-ink mb-4">
                 How MAP violations happen in tire &amp; wheel e-commerce
               </h2>
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Cover the 4–5 most common causes — algorithmic repricing, competitor price
                 matching, promotional discounts applied incorrectly, channel-specific pricing rules,
                 clearance items going below MAP. ~200 words.]
@@ -88,7 +88,7 @@ export default function MapCompliancePage() {
 
             <section>
               <h2 className="text-2xl font-bold text-ink mb-4">The real cost of going below MAP</h2>
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Explain the consequences — manufacturer warnings, loss of co-op advertising
                 funds, account termination risk, brand relationship damage. Mention that Edatix&rsquo;s
                 clients have maintained 100% MAP compliance through managed monitoring. ~150–200 words.]
@@ -97,7 +97,7 @@ export default function MapCompliancePage() {
 
             <section>
               <h2 className="text-2xl font-bold text-ink mb-4">Why manual monitoring fails at scale</h2>
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Explain the math — if you have 500 SKUs on 4 channels, that&rsquo;s 2,000
                 price points to check. Prices change daily. Manual checks = 8–15 hours/week wasted,
                 plus detection lag. Link to{" "}
@@ -110,7 +110,7 @@ export default function MapCompliancePage() {
               <h2 className="text-2xl font-bold text-ink mb-4">
                 Building a scalable MAP compliance process
               </h2>
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Practical steps — maintain a live MAP reference file, set up automated price
                 monitoring, define an escalation process when violations are found, review MAP
                 agreements with each manufacturer annually. ~200 words.]
@@ -119,7 +119,7 @@ export default function MapCompliancePage() {
 
             <section>
               <h2 className="text-2xl font-bold text-ink mb-4">What to do when you find a violation</h2>
-              <p className="text-graphite italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
+              <p className="text-muted italic text-sm bg-surface border border-rubber-700/20 rounded-lg p-4">
                 [TODO: Step-by-step: correct the price within 24 hrs, notify the manufacturer
                 proactively, document the cause and fix for your records, audit for similar pricing
                 rules that may trigger future violations. ~150 words.]
@@ -150,7 +150,7 @@ export default function MapCompliancePage() {
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
             Find out if your catalog has MAP violations right now
           </h2>
-          <p className="text-graphite mb-8">
+          <p className="text-muted mb-8">
             A free audit covers your pricing surface — we&rsquo;ll show you what we find.
           </p>
           <Link

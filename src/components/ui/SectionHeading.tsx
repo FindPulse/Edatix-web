@@ -18,7 +18,7 @@ export default function SectionHeading({
   const alignClass = align === "center" ? "text-center mx-auto" : "";
   const eyebrowClass = tone === "dark" ? "text-rim" : "text-rubber-700";
   const headingClass = tone === "dark" ? "text-white" : "text-ink";
-  const subClass = tone === "dark" ? "text-graphite" : "text-graphite";
+  const subClass = tone === "dark" ? "text-silver" : "text-muted";
 
   return (
     <div className={`max-w-3xl ${alignClass} ${className}`.trim()}>
