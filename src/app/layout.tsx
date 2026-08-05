@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import Analytics from "@/components/Analytics";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import Analytics from "@/components/sections/Analytics";
+import CustomCursor from "@/components/ui/CustomCursor";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -115,7 +116,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-slate-900">
+      <body className="min-h-full flex flex-col bg-surface text-ink">
+        <CustomCursor />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

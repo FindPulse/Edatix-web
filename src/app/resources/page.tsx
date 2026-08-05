@@ -41,7 +41,7 @@ const articles = [
 
 const categoryColors: Record<string, string> = {
   "Catalog Data": "bg-blue-100 text-blue-700",
-  Pricing: "bg-orange-100 text-orange-700",
+  Pricing: "bg-rubber-900 text-ink",
   Operations: "bg-green-100 text-green-700",
 };
 
@@ -55,15 +55,15 @@ export default function ResourcesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
       {/* Header */}
-      <section className="bg-slate-900 text-white py-16 md:py-20">
+      <section className="bg-rubber-950 text-white py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest mb-4">
+          <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-4">
             Resources
           </p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
             Field notes on tire &amp; wheel data
           </h1>
-          <p className="text-slate-300 text-lg max-w-2xl leading-relaxed">
+          <p className="text-muted text-lg max-w-2xl leading-relaxed">
             Practical guides on catalog ops, MAP compliance, fitment data, and freight — written for
             people who sell tires and wheels online.
           </p>
@@ -77,28 +77,28 @@ export default function ResourcesPage() {
             {articles.map((article) => (
               <article
                 key={article.slug}
-                className="group border border-slate-200 rounded-xl overflow-hidden hover:shadow-md hover:border-orange-200 transition-all flex flex-col"
+                className="group border border-rubber-700/20 rounded-xl overflow-hidden hover:shadow-md hover:border-rubber-700/25 transition-all flex flex-col"
               >
                 <div className="p-6 flex flex-col flex-1">
                   <div className="flex items-center gap-3 mb-4">
                     <span
                       className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                        categoryColors[article.category] ?? "bg-slate-100 text-slate-600"
+                        categoryColors[article.category] ?? "bg-surface text-muted"
                       }`}
                     >
                       {article.category}
                     </span>
-                    <span className="text-xs text-slate-400">{article.readTime}</span>
+                    <span className="text-xs text-muted">{article.readTime}</span>
                   </div>
-                  <h2 className="text-lg font-bold text-slate-900 mb-3 leading-snug group-hover:text-orange-600 transition-colors">
+                  <h2 className="text-lg font-bold text-ink mb-3 leading-snug group-hover:text-rubber-700 transition-colors">
                     {article.title}
                   </h2>
-                  <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                  <p className="text-muted text-sm leading-relaxed mb-6 flex-1">
                     {article.excerpt}
                   </p>
                   <Link
                     href={article.href}
-                    className="text-orange-500 hover:text-orange-600 text-sm font-semibold inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all"
+                    className="text-rim hover:text-rubber-700 text-sm font-semibold inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all"
                   >
                     Read article <span aria-hidden="true">→</span>
                   </Link>
@@ -107,17 +107,17 @@ export default function ResourcesPage() {
             ))}
           </div>
 
-          <div className="mt-16 bg-slate-50 rounded-2xl p-8 md:p-10 text-center border border-slate-200">
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">
+          <div className="mt-16 bg-surface rounded-2xl p-8 md:p-10 text-center border border-rubber-700/20">
+            <h2 className="text-2xl font-bold text-ink mb-3">
               More articles coming soon
             </h2>
-            <p className="text-slate-600 max-w-xl mx-auto mb-6">
+            <p className="text-muted max-w-xl mx-auto mb-6">
               Subscribe to get field notes on tire &amp; wheel e-commerce data — catalog ops, MAP
               compliance, freight, and more.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-md transition-colors"
+              className="inline-flex items-center gap-2 bg-chrome hover:bg-white text-chrome-ink font-semibold px-6 py-3 rounded-md transition-colors"
             >
               Book a free audit while you&rsquo;re here <span aria-hidden="true">→</span>
             </Link>

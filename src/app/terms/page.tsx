@@ -1,7 +1,7 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service â€” Edatix",
+  title: "Terms of Service — Edatix",
   description: "Terms of service for Edatix e-commerce data and operations services.",
 };
 
@@ -10,13 +10,13 @@ export default function TermsPage() {
     <div className="bg-white py-16 md:py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
-          <p className="text-orange-500 text-sm font-semibold uppercase tracking-widest mb-2">Legal</p>
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Terms of Service</h1>
-          <p className="text-slate-500 text-sm">Last updated: June 2026</p>
+          <p className="text-rim text-sm font-semibold uppercase tracking-widest mb-2">Legal</p>
+          <h1 className="text-4xl font-bold text-ink mb-2">Terms of Service</h1>
+          <p className="text-muted text-sm">Last updated: June 2026</p>
         </div>
 
-        <div className="space-y-8 text-slate-700 leading-relaxed">
-          <p className="text-slate-500 text-sm border border-amber-200 bg-amber-50 rounded-lg p-4">
+        <div className="space-y-8 text-ink/80 leading-relaxed">
+          <p className="text-muted text-sm border border-amber-200 bg-amber-50 rounded-lg p-4">
             <strong className="text-amber-700">Note:</strong> This is a starter terms of service. Have it reviewed by a qualified attorney before publishing your site publicly.
           </p>
 
@@ -71,7 +71,7 @@ export default function TermsPage() {
             },
           ].map((section) => (
             <section key={section.title}>
-              <h2 className="text-lg font-bold text-slate-900 mb-2">{section.title}</h2>
+              <h2 className="text-lg font-bold text-ink mb-2">{section.title}</h2>
               <p>{section.body}</p>
             </section>
           ))}

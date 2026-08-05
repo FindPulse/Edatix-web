@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import ServicePageTemplate, { type ServicePageData } from "@/components/ServicePageTemplate";
+import ServicePageTemplate, { type ServicePageData } from "@/components/sections/ServicePageTemplate";
 import { breadcrumbLd } from "@/lib/site";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "MAP Compliance Monitoring & Pricing Management — Edatix",
@@ -10,10 +11,12 @@ export const metadata: Metadata = {
 };
 
 const data: ServicePageData = {
-  eyebrow: "Category B · Pricing Management",
+  serviceId: "pricing",
+  eyebrow: "Pricing & MAP",
   heading: "Pricing that stays competitive and compliant.",
   subheading:
-    "Day-to-day price maintenance, rebate pricing, and MAP compliance — managed end-to-end so you're never caught with the wrong price on the wrong channel.",
+    "Day-to-day price maintenance, rebate management, and MAP monitoring — managed end-to-end so you're never caught with the wrong price on the wrong channel.",
+  heroImage: images.servicesPricing,
 
   problemHeading: "Pricing mistakes in tire e-commerce are expensive",
   problemPoints: [

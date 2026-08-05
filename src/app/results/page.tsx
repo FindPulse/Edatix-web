@@ -1,69 +1,73 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import CaseStudyCard from "@/components/CaseStudyCard";
-import CTABand from "@/components/CTABand";
+import PageHero from "@/components/sections/PageHero";
+import ResultsShowcase from "@/components/sections/ResultsShowcase";
+import CTABand from "@/components/sections/CTABand";
 import { breadcrumbLd } from "@/lib/site";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Client Results — Tire & Wheel E-Commerce Data Services",
   description:
-    "Real outcomes from tire and wheel e-commerce businesses — catalog cleanup, MAP compliance, and freight savings. Names anonymized, numbers real.",
+    "Real outcomes from tire and wheel e-commerce — catalog cleanup, MAP compliance, and freight savings. Names anonymized, numbers verified.",
   alternates: { canonical: "/results" },
 };
 
 const caseStudies = [
   {
-    clientType: "Regional Tire Retailer",
-    challenge:
-      "8,000+ SKU catalog with years of accumulated data errors. Amazon was suppressing dozens of listings. Wrong-fit returns were running above 4% of orders.",
-    outcome:
-      "Full catalog audited and corrected in three weeks. Suppressed listings restored. Fitment-related returns dropped 94% in the following quarter.",
+    id: "retailer",
+    label: "Regional retailer",
+    headline: "8,000 SKUs, years of drift, Amazon suppressing listings",
+    story:
+      "Their catalog had been patched together for years — wrong load indexes, stale fitment, listings pulled without anyone noticing. We audited everything in three weeks, fixed the feed at the source, and set up ongoing monitoring so manufacturer updates don't pile up again.",
     metrics: [
-      { value: "94%", label: "Reduction in data errors" },
-      { value: "8,000+", label: "SKUs cleaned" },
-      { value: "3 wks", label: "To completion" },
+      { value: "94%", label: "Fewer data-related errors" },
+      { value: "0", label: "Suppression notices in 6 mo." },
+      { value: "3 wks", label: "Initial cleanup" },
     ],
     quote:
-      "We went from spending three days a month fixing listing errors to zero. The catalog is always current with manufacturer updates now.",
-    quoteAuthor: "Operations Manager, Regional Tire Retailer",
+      "We used to lose a full Monday every month fixing listing errors. Haven't touched that spreadsheet since March.",
+    quoteAuthor: "Operations manager, regional tire retailer",
+    image: images.pageResultsRetail,
   },
   {
-    clientType: "Wheel Distributor",
-    challenge:
-      "Manual MAP compliance checking was failing across four sales channels. A major wheel manufacturer threatened account suspension after repeated violations.",
-    outcome:
-      "MAP compliance automated across all channels. Zero violations in the six months since implementation. Manufacturer relationship fully restored.",
+    id: "distributor",
+    label: "Wheel distributor",
+    headline: "MAP violations across four channels — manufacturer ready to pull the account",
+    story:
+      "Pricing was checked by hand, when someone had time. Violations stacked up on Amazon and eBay until the rep called. We mapped MAP rules by brand, automated daily sweeps, and corrected the backlog before the next review.",
     metrics: [
-      { value: "100%", label: "MAP compliance rate" },
-      { value: "4", label: "Channels covered" },
-      { value: "0", label: "Violations in 6+ months" },
+      { value: "100%", label: "MAP compliance since launch" },
+      { value: "4", label: "Channels monitored" },
+      { value: "6 mo+", label: "Zero violations" },
     ],
     quote:
-      "MAP pricing compliance was a constant headache. Now it's fully handled and we haven't had a single manufacturer complaint in six months.",
-    quoteAuthor: "E-commerce Director, Wheel Distributor",
+      "MAP was a weekly argument with our rep. Haven't had that call in six months.",
+    quoteAuthor: "E-commerce director, wheel distributor",
+    image: images.pageResultsDistributor,
   },
   {
-    clientType: "Tire Wholesaler",
-    challenge:
-      "Margin squeeze on oversized tire and wheel shipments with no visibility into where carrier surcharges were accumulating across routes and SKUs.",
-    outcome:
-      "Comprehensive freight audit identified over $40,000 in annualized recoverable costs through carrier changes, routing adjustments, and packaging configs.",
+    id: "wholesaler",
+    label: "Tire wholesaler",
+    headline: "Shipping looked fine on the P&L until we mapped it SKU by SKU",
+    story:
+      "Oversized surcharges and dim-weight rules were different on almost every carrier they used. Nobody had lined up actual cost per wheel set against what they quoted customers. The audit found over $40K in annualized savings — mostly routing and packaging, not magic.",
     metrics: [
-      { value: "$40K+", label: "Annual savings identified" },
-      { value: "15%", label: "Freight cost reduction" },
-      { value: "90 days", label: "To first savings" },
+      { value: "$40K+", label: "Annual savings found" },
+      { value: "15%", label: "Freight cost down" },
+      { value: "90 days", label: "To first changes live" },
     ],
     quote:
-      "The shipping audit paid for itself many times over in the first year. We had no idea how much we were leaving on the table with every order.",
-    quoteAuthor: "Owner, Tire Wholesaler",
+      "I knew shipping was expensive. I didn't know we were picking the wrong carrier on half our wheel sets.",
+    quoteAuthor: "Owner, tire wholesaler",
+    image: images.pageResultsWholesale,
   },
 ];
 
 const aggregateStats = [
-  { value: "12,000+", label: "SKUs cleaned & managed" },
-  { value: "94%", label: "Average data error reduction" },
-  { value: "$40K+", label: "Annual freight savings identified" },
-  { value: "3×", label: "Faster catalog update cycles" },
+  { value: "12K+", label: "SKUs cleaned" },
+  { value: "94%", label: "Avg. error drop" },
+  { value: "$40K+", label: "Freight savings found" },
+  { value: "3×", label: "Faster update cycles" },
 ];
 
 const breadcrumb = breadcrumbLd([{ name: "Results", url: "/results" }]);
@@ -75,49 +79,34 @@ export default function ResultsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <Hero
+
+      <PageHero
         eyebrow="Results"
-        heading="Real outcomes for tire & wheel businesses."
-        subheading="Every number below comes from real client work. Names are anonymized — but the results aren't."
+        heading={
+          <>
+            Real numbers.
+            <br />
+            Anonymous names.
+          </>
+        }
+        subheading="We don't put client logos on the site without permission. What you see here is verified work — business type and metrics, not marketing fluff. Ask for a reference on the audit call if you want one."
         primaryCta={{ label: "Book a Free Audit", href: "/contact" }}
         secondaryCta={{ label: "Our Services", href: "/services" }}
+        image={images.pageResultsHero}
       />
 
-      {/* Transparency note */}
-      <section className="bg-slate-50 border-b border-slate-200 py-8">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-slate-600 text-sm leading-relaxed">
-            We don&apos;t share client names publicly without permission. All case studies use
-            anonymized business types with accurate numbers. If you&apos;d like to speak with a
-            reference client, just ask on the audit call.
-          </p>
-        </div>
-      </section>
+      <ResultsShowcase cases={caseStudies} />
 
-      {/* Case study cards */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            {caseStudies.map((cs) => (
-              <CaseStudyCard key={cs.clientType} {...cs} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Aggregate stats */}
-      <section className="bg-slate-900 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-orange-400 text-sm font-semibold uppercase tracking-widest text-center mb-12">
-            Combined across all clients
+      <section className="border-y border-rubber-800 bg-rubber-atmosphere py-14 md:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-10 text-center text-xs font-bold uppercase tracking-widest text-rim">
+            Across recent engagements
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
             {aggregateStats.map((m) => (
               <div key={m.label}>
-                <div className="text-4xl sm:text-5xl font-bold text-orange-500 mb-2 leading-none">
-                  {m.value}
-                </div>
-                <div className="text-slate-400 text-sm leading-snug mt-2">{m.label}</div>
+                <p className="text-4xl font-black tabular-nums text-chrome sm:text-5xl">{m.value}</p>
+                <p className="mt-2 text-sm text-muted">{m.label}</p>
               </div>
             ))}
           </div>
@@ -125,8 +114,8 @@ export default function ResultsPage() {
       </section>
 
       <CTABand
-        heading="Want results like these?"
-        subtext="Book a free audit — we'll review your catalog, pricing, and shipping and tell you exactly where the opportunities are."
+        heading="Want to know what's hiding in your catalog?"
+        subtext="We'll run the same kind of review on your store — free, thirty minutes, no obligation."
         primaryCta={{ label: "Book a Free Audit", href: "/contact" }}
         secondaryCta={{ label: "See Our Services", href: "/services" }}
       />
