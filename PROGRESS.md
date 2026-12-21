@@ -64,3 +64,11 @@ Edatix sells **services and tools to tire/wheel e-commerce businesses**. Lead ma
 2. Bullet what shipped (features, copy, SEO, integrations)
 3. Note anything deferred into `ROADMAP.md`
 4. Keep entries short — link to PRs or routes when useful
+
+## 2026-12-21 — Data Lab redesign ported to Next.js (branch `nextjs-port`)
+
+- Ported the Figma Make React/Vite preview to App Router: 56 indexable routes + confirmation page, all static.
+- `#/` hash routes → real trailing-slash URLs per the handoff URL map; per-page metadata and canonicals, sitemap,
+  robots (noindex outside production), real 404, one-hop legacy 301s.
+- Campaign prefill on check pages (`store`, `co`, `src`, `cmp`); check, newsletter and contact forms are preview-only.
+- Removed the old Rubber & Rim site source (still on `master`) and the Vite build step.

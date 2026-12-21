@@ -1,15 +1,8 @@
-import { MetadataRoute } from "next";
-
-// TODO: Update BASE_URL to your production domain (e.g. https://edatix.com)
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://edatix.com";
+import type { MetadataRoute } from 'next'
+import { INDEXABLE, SITE_URL } from '@/lib/site'
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/", "/thank-you"],
-    },
-    sitemap: `${BASE_URL}/sitemap.xml`,
-  };
+  // Vercel previews and local builds block all crawlers; only production is crawlable.
+  if (!INDEXABLE) return { rules: { userAgent: '*', disallow: '/' } }
+  return { rules: { userAgent: '*', allow: '/', disallow: '/free-checks/thank-you/' }, sitemap: `${SITE_URL}/sitemap.xml`, host: SITE_URL }
 }

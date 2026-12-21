@@ -2,7 +2,7 @@
 
 # Edatix Web — Project Context
 
-Marketing site for **Edatix**, a B2B services company for the tire & wheel e-commerce industry.
+Marketing site for **eDatix**, product data operations for ecommerce stores (tires & wheels is the flagship industry).
 
 ## What Edatix Is (and Is Not)
 
@@ -49,49 +49,46 @@ npm run lint
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Search Console meta tag |
 
-## Architecture
+## Architecture (Data Lab redesign, ported from Figma Make)
 
 ```
 src/
-├── app/                    # Routes (App Router)
-│   ├── page.tsx            # Homepage
-│   ├── wheel-visualizer/   # One-car photo visualizer demo
-│   ├── fitment-chatbot/    # Free tool landing page
-│   ├── services/           # Service category pages
-│   ├── resources/          # SEO content articles
-│   ├── contact/            # Lead capture
-│   ├── layout.tsx          # Root layout, JSON-LD, Header/Footer
-│   ├── sitemap.ts
-│   └── robots.ts
+├── app/                         # App Router — every route is statically prerendered
+│   ├── layout.tsx               # Preview notice, Header, <main>, CTA band, Footer, sticky check bar, JSON-LD
+│   ├── page.tsx                 # Home
+│   ├── free-checks/             # Hub, [check] intake pages, sample-report, thank-you (noindex)
+│   ├── services/ industries/ platforms/   # Hubs + [slug] detail pages; industries/tires-wheels/[topic]
+│   ├── resources/ glossary/ data-health-standard/ results/ about/ how-we-work/ contact/
+│   ├── privacy/ terms/ data-handling/ not-found.tsx
+│   ├── sitemap.ts / robots.ts   # robots + meta noindex everywhere except VERCEL_ENV=production
 ├── components/
-│   ├── layout/             # Header, Footer
-│   ├── ui/                 # Button, Container, SectionHeading, Badge
-│   ├── sections/           # Homepage + shared marketing sections
-│   └── visualizer/         # WheelVisualizer, VehiclePlate, WheelOverlay
-└── lib/
-    ├── site.ts             # breadcrumbLd(), shared site helpers
-    ├── analytics.ts
-    ├── images.ts           # Central image registry
-    └── wheel-visualizer-data.ts  # One-car demo + wheel SKUs
+│   ├── ui.tsx                   # Icon, Brand, Score ring, PageSection (light-card hover/focus), heroes, grids, FAQ
+│   ├── templates.tsx            # DirectoryPage (hubs), DetailPage (service/industry/platform/specialty)
+│   ├── Header.tsx / Footer.tsx / Chrome.tsx   # Nav + mega menu + mobile dialog, CTA band, sticky bar, newsletter
+│   ├── CheckIntake.tsx          # Check form: campaign prefill (store, co, src, cmp), preview-only submit
+│   └── Interactive.tsx          # Guide filters, Data Health Standard search (?rule=), contact mailto form
+├── content/siteContent.ts       # Page copy from the Make project (unchanged)
+└── lib/site.ts                  # Routes/nav map, pageMeta() (title, description, canonical)
 ```
 
-## Design System — Rubber & Rim
+URL map and launch checklist: `docs/WORDPRESS-HANDOFF.md` (use §2 and §4 only; the WordPress build notes don't apply).
+Original Make source stays on branch `figma/make-integration`.
 
-Tire rubber (dark) + machined wheel metal (shine). No orange accent.
+## Design System — The Data Lab
 
-| Token | Role | Example |
-|-------|------|---------|
-| rubber-950 / 900 / 800 | Chrome, cards, borders | `bg-rubber-950` |
-| rim | Eyebrows, links, accents | `text-rim` |
-| chrome / chrome-ink | Primary CTAs | `bg-chrome text-chrome-ink` |
-| graphite | Secondary text | `text-graphite` |
-| surface / ink | Light sections | `bg-surface text-ink` |
+Tokens in `src/app/globals.css` (`@theme`): ink-900/950, teal-50/400/700/800, amber-500/600 (CTA, dark text),
+paper, line, slate-500, score-red/amber/green. Fonts are self-hosted via `@fontsource-variable`:
+Inter (body), Inter Tight (`font-display`), JetBrains Mono (`font-mono`). Respect `prefers-reduced-motion`.
 
-- **Typography:** Geist via `next/font/google`
-- **Patterns:** Eyebrow labels (uppercase tracking-widest), chrome CTAs on rubber, rim focus rings
-- **Atmosphere:** `.bg-rubber-atmosphere` in `globals.css`
-- **Motion:** CSS animations; respect `prefers-reduced-motion`
-- **Imagery:** `src/lib/images.ts` + `public/images/ATTRIBUTION.md`
+## Forms are previews
+
+Check intake, newsletter and contact are NOT connected. Never show a success state that implies a request was
+received or a report/email was sent. Remove the site-wide `#preview-notice` only when real integrations are live.
+
+## Redirects
+
+`next.config.ts`: `trailingSlash: true` with `skipTrailingSlashRedirect` so legacy URLs 301 in one hop; a final rule
+appends the slash. The `*.vercel.app` → canonical host redirect runs only when `VERCEL_ENV=production`.
 
 ## Living docs
 
@@ -101,58 +98,11 @@ Tire rubber (dark) + machined wheel metal (shine). No orange accent.
 | `ROADMAP.md` | Near-term launch + growth backlog |
 | `SEO_PROGRESS.md` | SEO phase checklist |
 
-## Wheel Visualizer — Strategy
 
-Reference: [DWW Wheel Visualizer](https://www.discountedwheelwarehouse.com/wheels/wheel-visualizer) — YMM selector → tire size → fitment level → rim overlay on vehicle photo.
+## Conventions
 
-**For Edatix clients (retailers), a production visualizer needs:**
-
-1. **Vehicle images** — Licensed library (EVOX Images ~40k+ templates) with calibrated wheel positions
-2. **Wheel catalog images** — Transparent PNGs per SKU (250–2000px, slightly angled)
-3. **Fitment data** — ACES/PIES YMM + bolt pattern, diameter, width, offset validation
-4. **Composition API** — e.g. [Wheel-Size Configurator API](https://developer.wheel-size.com/), custom Canvas pipeline, or AI (Vizbl AutoFit)
-
-**Our demo** (`/wheel-visualizer`): **one calibrated car photo** + real rim/tire overlays (Element EL006, Eldorado HTX) + SVG fallbacks. Proves UX; not multi-YMM EVOX production. Position as "what we build for your clients' stores."
-
-**Edatix value-add:** fitment data layer, catalog normalization, UX design, platform integration, MAP-compliant product linking — not licensing EVOX or hosting rim PNGs ourselves.
-
-## Key Pages & CTAs
-
-| Route | Purpose |
-|-------|---------|
-| `/` | Main landing — hero, diagnosis, services, case study, chatbot, catalog health form |
-| `/wheel-visualizer` | Interactive demo + "how production visualizers work" explainer |
-| `/fitment-chatbot` | Free lead magnet |
-| `/contact` | Primary conversion |
-| `/services/*` | Service detail pages via `ServicePageTemplate` |
-
-Track events: `book_audit_click`, `contact_form_submit`, `catalog_health_submit`, `newsletter_signup`
-
-## SEO Status
-
-See `SEO_PROGRESS.md`. Phase 1 complete (canonical, sitemap, schema, analytics wiring). Phase 2 pending (blog, expanded service copy, form integrations).
-
-## Owner TODOs (Do Not Block Dev Work)
-
-- Wire Formspree/Resend form IDs in ContactForm, fitment-chatbot, catalog-health, newsletter APIs
-- Set production env vars in Vercel
-- Add real case studies 2 & 3, testimonials, OG image at `public/og-image.png`
-- Replace TODO chip copy in DiagnosisModule with verified client metrics
-
-## Code Conventions
-
-- Server components by default; `"use client"` only when needed (state, effects, event handlers)
-- Metadata export per page; canonical via `alternates`
-- JSON-LD breadcrumbs on inner pages via `breadcrumbLd()` from `src/lib/site.ts`
-- No `<img>` tags — inline SVG preferred (CLS-safe); product photos via `next/image` + `lib/images.ts`
-- Match Rubber & Rim Tailwind tokens; minimal scope per change
-
-## Gotchas
-
-- Next.js 16 in this repo may differ from training data — check local docs first
-- `HeroWheel` hidden below `md` on homepage — intentional for mobile performance
-- Prefer inline SVG for decorative icons; product photos via `next/image` + `lib/images.ts`
-- Match Rubber & Rim Tailwind tokens; minimal scope per change
-- Case study cards 2 & 3 commented out in `page.tsx` until owner provides copy
-- `.next/` is build output — never commit
+- Server components by default; `"use client"` only for state/effects (menus, forms, filters)
+- Every page exports metadata via `pageMeta(path, title, description)` — unique title, description, canonical
+- Internal links use `next/link` with trailing-slash paths; images via `next/image`
+- Next.js 16 may differ from training data — check `node_modules/next/dist/docs/` first
 - Update `PROGRESS.md` / `ROADMAP.md` when shipping meaningful work

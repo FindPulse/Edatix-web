@@ -1,4 +1,0 @@
-#!/bin/sh
-set -eu
-NODE_ENV=production npm run build:make-preview
-NODE_ENV=development exec ./node_modules/.bin/next dev --hostname 0.0.0.0 --port "${PORT:-3000}"
