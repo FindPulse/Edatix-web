@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone Vite prototype and its generated bundle are not Next.js source.
+    "make-preview/**",
+    "public/make-preview/**",
   ]),
 ]);
 

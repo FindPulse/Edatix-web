@@ -10,6 +10,10 @@ const VERCEL_URL = process.env.VERCEL_URL; // e.g. "edatix-web.vercel.app"
 const nextConfig: NextConfig = {
   poweredByHeader: false,
 
+  async rewrites() {
+    return [{ source: "/make-preview", destination: "/make-preview/index.html" }];
+  },
+
   async redirects() {
     if (!VERCEL_URL || !SITE_URL.startsWith("https://edatix.com")) return [];
     return [

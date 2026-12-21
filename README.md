@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Figma Make preview
+
+Open [the Make preview](http://localhost:3000/make-preview) after starting the app. It is a standalone Vite prototype with its own styles, assets, and hash-based navigation. It does not submit checks or newsletter signups to the Next.js app.
+
+Use Node.js 22.12 or later. `npm run dev` and `npm run build` both generate the preview automatically. After changing preview files during a local dev session, run `npm run build:make-preview` and refresh the page. The prototype source lives in `make-preview/`; its generated files in `public/make-preview/` are not tracked.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
