@@ -4,7 +4,10 @@ import { useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useState } from 'react'
 import { articles, standard, standardMeasures } from '@/content/siteContent'
 import { guideLinks, split } from '@/lib/site'
+import { submitIntake } from '@/lib/submit'
 import { PreviewFormNote } from './CheckIntake'
+import { track, useSite } from './SiteProviders'
+import { useSpamGuard } from './SpamGuard'
 import { Icon, LinkGrid, eyebrow, inputClass, panel, platformNames, primary, secondary } from './ui'
 
 type FilterKey = 'topic' | 'platform' | 'industry'
@@ -46,7 +49,19 @@ export function StandardTable() {
   return <Suspense fallback={<StandardInner requestedRule=""/>}><StandardWithRule/></Suspense>
 }
 
-/** Contact form. No contact delivery is connected, so it opens a draft in the visitor's own email app (as in the Make preview). */
+/** Contact form. Live: posts to /api/intake. Not configured: opens an email draft the visitor sends themselves. */
 export function ContactForm() {
-  return <form className={`${panel} grid gap-3 p-5`} onSubmit={e => { e.preventDefault(); const fields = new FormData(e.currentTarget); const body = ['name', 'email', 'store', 'platform', 'message'].map(key => `${key.charAt(0).toUpperCase()}${key.slice(1)}: ${fields.get(key) || '—'}`).join('\n'); window.location.href = `mailto:info@edatix.com?subject=eDatix%20walkthrough&body=${encodeURIComponent(body)}` }}><h2 className="font-display text-2xl font-bold">Tell us about your store</h2><p className="text-sm text-slate-500">Open a draft in your email app, review it, then send when you’re ready.</p><PreviewFormNote>This form doesn’t send anything from the website. It only opens an email draft that you send yourself.</PreviewFormNote><label className="grid gap-1 text-sm font-semibold">Name<input name="name" className={inputClass} required autoComplete="name" maxLength={120}/></label><label className="grid gap-1 text-sm font-semibold">Work email<input name="email" className={inputClass} type="email" required autoComplete="email" maxLength={254}/></label><label className="grid gap-1 text-sm font-semibold">Store URL<input name="store" className={inputClass} type="url" placeholder="https://yourstore.com" maxLength={300}/></label><label className="grid gap-1 text-sm font-semibold">Platform<select name="platform" className={inputClass} defaultValue=""><option value="">Select a platform</option>{[...platformNames, 'Other'].map(name => <option key={name}>{name}</option>)}</select></label><label className="grid gap-1 text-sm font-semibold">What do you need help with?<textarea name="message" className={`${inputClass} min-h-24 py-2`} required rows={3} maxLength={1000}/></label><button type="submit" className={primary}>Open email draft <Icon name="mail" size={16}/></button></form>
+  const { formsLive } = useSite()
+  const spam = useSpamGuard()
+  const [state, setState] = useState<'' | 'busy' | 'done' | string>('')
+  if (state === 'done') return <div role="status" className={`${panel} grid gap-2 p-5`}><p className={eyebrow}>Message sent</p><h2 className="font-display text-2xl font-bold">Thanks, we’ve got it.</h2><p className="text-sm text-slate-500">We’ll reply to the email address you gave during US business hours (Mon–Fri). A confirmation is on its way to your inbox.</p></div>
+  return <form className={`${panel} relative grid gap-3 p-5`} onSubmit={async e => {
+    e.preventDefault()
+    const form = e.currentTarget
+    if (!formsLive) { const fields = new FormData(form); const body = ['name', 'email', 'store', 'platform', 'message'].map(key => `${key.charAt(0).toUpperCase()}${key.slice(1)}: ${fields.get(key) || '—'}`).join('\n'); window.location.href = `mailto:info@edatix.com?subject=eDatix%20walkthrough&body=${encodeURIComponent(body)}`; return }
+    setState('busy')
+    const result = await submitIntake('contact', form, spam.startedAt, spam.token)
+    if (result.ok) { track('contact_submit'); setState('done'); return }
+    spam.reset(); setState(result.message)
+  }}><h2 className="font-display text-2xl font-bold">Tell us about your store</h2><p className="text-sm text-slate-500">{formsLive ? 'Send us a few details and we’ll reply by email.' : 'Open a draft in your email app, review it, then send when you’re ready.'}</p>{!formsLive && <PreviewFormNote>This form doesn’t send anything from the website. It only opens an email draft that you send yourself.</PreviewFormNote>}{spam.guard}<label className="grid gap-1 text-sm font-semibold">Name<input name="name" className={inputClass} required autoComplete="name" maxLength={120}/></label><label className="grid gap-1 text-sm font-semibold">Work email<input name="email" className={inputClass} type="email" required autoComplete="email" maxLength={254}/></label><label className="grid gap-1 text-sm font-semibold">Store URL<input name="store" className={inputClass} type="url" placeholder="https://yourstore.com" maxLength={300}/></label><label className="grid gap-1 text-sm font-semibold">Platform<select name="platform" className={inputClass} defaultValue=""><option value="">Select a platform</option>{[...platformNames, 'Other'].map(name => <option key={name}>{name}</option>)}</select></label><label className="grid gap-1 text-sm font-semibold">What do you need help with?<textarea name="message" className={`${inputClass} min-h-24 py-2`} required rows={3} maxLength={2000}/></label>{state && state !== 'busy' && <p role="alert" className="rounded-lg bg-[#FCEAE8] p-3 text-sm text-[#8D2929]">{state}</p>}<button type="submit" disabled={state === 'busy'} className={`${primary} disabled:opacity-60`}>{formsLive ? (state === 'busy' ? 'Sending…' : <>Send message <Icon name="arrow" size={16}/></>) : <>Open email draft <Icon name="mail" size={16}/></>}</button></form>
 }

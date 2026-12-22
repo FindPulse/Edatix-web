@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { checkLinks, company, dataStandard, industries, sampleReport, services, type Destination } from '@/lib/site'
 import { NewsletterForm } from './Chrome'
+import { CookieSettingsLink } from './ConsentBanner'
 import { Brand, Icon, siteWidth } from './ui'
 
 const textLinks = (links: Destination[]) => links.map(item => <li key={item.path}><Link href={item.path} className="inline-flex min-h-11 items-center rounded-sm text-left text-sm text-[#E0E4E0] hover:text-teal-400 hover:underline">{item.name}</Link></li>)
@@ -17,7 +18,7 @@ export default function Footer() {
         <div><h2 className="font-display text-xl font-bold">The Data Health Brief</h2><p className="mt-1 text-sm text-[#E0E4E0]">One practical catalog fix every two weeks.</p></div>
         <NewsletterForm/>
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 py-2 text-sm text-[#E0E4E0]"><span className="py-2">© {new Date().getFullYear()} eDatix</span>{[['Privacy', '/privacy/'], ['Terms', '/terms/'], ['Data Handling', '/data-handling/']].map(([name, path]) => <Link key={path} href={path} className="inline-flex min-h-11 items-center rounded-md hover:text-teal-400">{name}</Link>)}<Link href={dataStandard.path} className="inline-flex min-h-11 items-center rounded-md text-left text-sm text-teal-400 lg:ml-auto">Explore the eDatix Data Health Standard</Link></div>
+      <div className="flex flex-wrap items-center gap-x-4 py-2 text-sm text-[#E0E4E0]"><span className="py-2">© {new Date().getFullYear()} eDatix</span>{[['Privacy', '/privacy/'], ['Terms', '/terms/'], ['Data Handling', '/data-handling/']].map(([name, path]) => <Link key={path} href={path} className="inline-flex min-h-11 items-center rounded-md hover:text-teal-400">{name}</Link>)}<CookieSettingsLink/><Link href={dataStandard.path} className="inline-flex min-h-11 items-center rounded-md text-left text-sm text-teal-400 lg:ml-auto">Explore the eDatix Data Health Standard</Link></div>
     </div>
   </footer>
 }

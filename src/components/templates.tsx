@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import { catalog, checkLinks, glossaryIndex, groups, industries, sampleReport, services, trustPages, walkthrough } from '@/lib/site'
 import { GuideFilters } from './Interactive'
-import { CheckTiles, Faq, Icon, LinkGrid, PageAction, PageHero, PageSection, SignalCard, StudioHero, TileGrid, homeFaq, panel, secondary, studioSecondary } from './ui'
+import { CheckTiles, Faq, Icon, LinkGrid, PageAction, PageHero, PageSection, SignalCard, StudioHero, TileGrid, homeFaq, lead, pageH2, panel, secondary, siteWidth, studioSecondary, eyebrow } from './ui'
 
 export const directoryCopy = [
   ['Free ecommerce data checks for any store', 'Five ways to find catalog problems before they affect customers. Get a scored report and prioritized fixes by email.'],
@@ -28,11 +29,12 @@ export function DirectoryPage({ index }: { index: number }) {
 const checkLabel = ['Catalog Check', 'Pricing Check', 'Attribute Check', 'SEO Check', 'Stock Snapshot']
 
 /** Shared template for service, industry, platform and tire-specialty detail pages. */
-export function DetailPage({ art, label, title, intro, pain, fields, checkIndex = 0, type, liveUrl, record, faq }: { art: string; label: string; title: string; intro: string; pain: string[]; fields: string[]; checkIndex?: number; type: 'service' | 'industry' | 'platform' | 'specialty'; liveUrl?: string; record?: readonly [string, string, string]; faq?: (readonly string[])[] }) {
+export function DetailPage({ art, label, title, intro, pain, fields, checkIndex = 0, type, tool, record, faq }: { art: string; label: string; title: string; intro: string; pain: string[]; fields: string[]; checkIndex?: number; type: 'service' | 'industry' | 'platform' | 'specialty'; tool?: { label: string; title: string; intro: string; node: ReactNode; extra?: ReactNode }; record?: readonly [string, string, string]; faq?: (readonly string[])[] }) {
   const check = checkLinks[checkIndex]
   const headings = { service: 'What we deliver.', industry: 'The attributes we manage.', platform: 'What we can manage here.', specialty: 'What this covers.' }
   return <>
-    <StudioHero art={art} label={label} title={title} intro={intro} actions={<><PageAction item={check}>Run a free {checkLabel[checkIndex]}</PageAction>{liveUrl ? <a href={liveUrl} className={studioSecondary}>Open live demo <Icon name="diagonal" size={16}/></a> : <PageAction item={walkthrough} kind={studioSecondary}>Book a walkthrough</PageAction>}</>}/>
+    <StudioHero art={art} label={label} title={title} intro={intro} actions={<><PageAction item={check}>Run a free {checkLabel[checkIndex]}</PageAction>{tool ? <a href="#try-it" className={studioSecondary}>Try it now <Icon name="arrow" size={16}/></a> : <PageAction item={walkthrough} kind={studioSecondary}>Book a walkthrough</PageAction>}</>}/>
+    {tool && <section id="try-it" tabIndex={-1} className="scroll-mt-20 border-b border-line bg-white"><div className={`${siteWidth} py-14 lg:py-20`}><p className={eyebrow}>{tool.label}</p><h2 className={`${pageH2} mt-3 max-w-[26ch]`}>{tool.title}</h2><p className={`${lead} mt-4 max-w-[65ch] text-slate-500`}>{tool.intro}</p><div className="mt-7">{tool.node}</div>{tool.extra}</div></section>}
     <PageSection label="01 — Common problems" title="What usually breaks first." className="bg-white"><TileGrid items={pain.map(name => [name])}/></PageSection>
     <PageSection label="02 — Scope" title={headings[type]} className="bg-teal-50">{type === 'industry' ? <ul className="grid gap-2 sm:grid-cols-3 lg:grid-cols-4">{fields.map(field => <li key={field} className={`${panel} p-3 font-mono text-sm`}>{field}</li>)}</ul> : <TileGrid items={fields.map(name => [name])}/>}</PageSection>
     {record && <PageSection label="Product record · illustrative" title="What changes in the data." className="bg-white"><div className="max-w-3xl"><SignalCard label={`Example / ${record[0]}`} items={[['Before', record[1]], ['After', record[2]]]}/></div></PageSection>}

@@ -6,6 +6,9 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { CtaBand, RouteFocus, StickyCheckBar } from '@/components/Chrome'
+import ConsentBanner from '@/components/ConsentBanner'
+import SiteProviders from '@/components/SiteProviders'
+import { CONSENT_BANNER, FORMS_LIVE, GA_ID, TURNSTILE_SITE_KEY } from '@/lib/forms'
 import { INDEXABLE, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -34,15 +37,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className="min-h-screen bg-paper font-sans text-ink-900">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}/>
-        <p id="preview-notice" className="bg-teal-50 px-4 py-2 text-center text-sm text-teal-800">Preview site · Check, contact, and newsletter forms are not connected and do not submit or send email.</p>
-        <Header/>
-        <main id="main" tabIndex={-1} className="outline-none">
-          {children}
-          <CtaBand/>
-        </main>
-        <Footer/>
-        <StickyCheckBar/>
-        <RouteFocus/>
+        <SiteProviders formsLive={FORMS_LIVE} turnstileSiteKey={TURNSTILE_SITE_KEY} gaId={GA_ID} showBanner={CONSENT_BANNER}>
+          {/* Shown until form delivery env vars are configured in Vercel. */}
+          {!FORMS_LIVE && <p id="preview-notice" className="bg-teal-50 px-4 py-2 text-center text-sm text-teal-800">Preview site · Check, contact, and newsletter forms are not connected and do not submit or send email.</p>}
+          <Header/>
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+            <CtaBand/>
+          </main>
+          <Footer/>
+          <StickyCheckBar/>
+          <ConsentBanner/>
+          <RouteFocus/>
+        </SiteProviders>
       </body>
     </html>
   )

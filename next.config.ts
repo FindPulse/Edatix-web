@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://edatix.com";
-const VERCEL_URL = process.env.VERCEL_URL; // e.g. "edatix-web-abc123.vercel.app"
+const CANONICAL_HOST = new URL(SITE_URL).host; // edatix.com
 const IS_PRODUCTION = process.env.VERCEL_ENV === "production";
 
 const guideSlugs = ["catalog-cleanup-checklist", "normalize-shopify-variants", "fix-shopping-availability", "spot-wheel-fitment-gaps"];
@@ -9,8 +9,8 @@ const guideSlugs = ["catalog-cleanup-checklist", "normalize-shopify-variants", "
 /**
  * One-hop 301s from the previous site's URLs to the closest new page.
  * Review against Search Console's indexed-URL export before launch.
- * The legacy /fitment-chatbot and /wheel-visualizer tools are intentionally NOT redirected:
- * the new wrapper pages link out to them, so redirecting would create a loop (see docs/WORDPRESS-HANDOFF.md §2).
+ * The previous /fitment-chatbot and /wheel-visualizer tools now live on their Tires & Wheels pages
+ * (query strings such as ?tiresize=&wheel= are carried over by the redirect).
  */
 const legacyRedirects: [string, string][] = [
   ["/who-we-serve", "/industries/"],
@@ -24,6 +24,8 @@ const legacyRedirects: [string, string][] = [
   ["/resources/fixing-fitment-data", "/resources/guides/spot-wheel-fitment-gaps/"],
   ["/resources/oversized-freight-costs", "/industries/tires-wheels/freight-tax/"],
   ["/results/discounted-wheel-warehouse", "/results/"],
+  ["/wheel-visualizer", "/industries/tires-wheels/wheel-visualizer/"],
+  ["/fitment-chatbot", "/industries/tires-wheels/fitment-chatbot/"],
   ...guideSlugs.map((slug): [string, string] => [`/resources/${slug}`, `/resources/guides/${slug}/`]),
 ];
 
@@ -34,12 +36,21 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
 
   async redirects() {
-    const rules = legacyRedirects.map(([source, destination]) => ({ source: `${source}{/}?`, destination, permanent: true }));
-    // Production only: send the *.vercel.app deployment host to the canonical domain.
-    // Never on Preview, or every preview URL would bounce to the live site.
-    if (IS_PRODUCTION && VERCEL_URL && SITE_URL.startsWith("https://edatix.com")) {
-      rules.push({ source: "/:path*", has: [{ type: "host", value: VERCEL_URL }], destination: `${SITE_URL}/:path*`, permanent: true } as never);
+    const rules = [];
+    // Production only: every other host (edatix.io, www.edatix.io, www.edatix.com, *.vercel.app) → the final URL on
+    // the canonical domain in ONE hop, keeping the query string (UTM / campaign links from email still work).
+    // Never on Preview, or preview URLs would bounce to the live site.
+    if (IS_PRODUCTION) {
+      const offHost = [{ type: "host" as const, value: CANONICAL_HOST }];
+      rules.push(
+        ...legacyRedirects.map(([source, destination]) => ({ source: `${source}{/}?`, missing: offHost, destination: `${SITE_URL}${destination}`, permanent: true })),
+        { source: "/", missing: offHost, destination: `${SITE_URL}/`, permanent: true },
+        // Pages only (with their trailing slash). /_next assets, /api and files (images, robots.txt, sitemap.xml) are
+        // served on any host: the image optimizer fetches sources internally and must not be redirected.
+        { source: "/:path((?!_next/|api/)(?!.*\\.[^/]*$).+)", missing: offHost, destination: `${SITE_URL}/:path/`, permanent: true },
+      );
     }
+    rules.push(...legacyRedirects.map(([source, destination]) => ({ source: `${source}{/}?`, destination, permanent: true })));
     // Append the trailing slash to page URLs (not /_next assets or files with an extension).
     rules.push({ source: "/:path((?!_next/)(?!.*\\.[^/]*$)(?!.*/$).*[^/])", destination: "/:path/", permanent: true });
     return rules;

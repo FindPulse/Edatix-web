@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { catalog, checkLinks, type Destination } from '@/lib/site'
+import { catalog, checkLinks, platformNames, type Destination } from '@/lib/site'
+export { platformNames }
 import HeroImage from './HeroImage'
 
 const paths: Record<string, ReactNode> = {
@@ -85,7 +86,6 @@ export const homeFaq = [
   ['How is service pricing decided?', 'We quote based on catalog size, sales channels, and the scope of work.'],
   ['How fast can you start?', 'We confirm the start date after reviewing your data sources and scope.'],
 ]
-export const platformNames = ['Shopify', 'WooCommerce', 'BigCommerce', 'Magento', 'Amazon', 'eBay Motors', 'Walmart', 'Google Merchant Center']
 
 /** Light sections get the Make "light card" hover and keyboard-focus feedback on any [data-page-card] child. */
 export function PageSection({ label, title, intro, className = '', children }: { label: string; title: string; intro?: string; className?: string; children: ReactNode }) {

@@ -4,7 +4,10 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { checkHref, checkLinks, normalizeStore, thankYou, walkthrough } from '@/lib/site'
+import { submitIntake } from '@/lib/submit'
 import { CheckCta } from './Header'
+import { track, useSite } from './SiteProviders'
+import { useSpamGuard } from './SpamGuard'
 import { Icon, Score, iconButton, inputClass, primary, siteWidth } from './ui'
 
 /** Store-domain form used in the home hero and sticky bar. It only navigates to the check page with ?store= prefilled. */
@@ -39,10 +42,24 @@ export function CtaBand() {
   </section>
 }
 
-/** Newsletter form. No newsletter platform is connected, so it never claims a subscription was created. */
+/** Newsletter form. Live once intake is configured; otherwise it never claims a subscription was created. */
 export function NewsletterForm() {
-  const [note, setNote] = useState(false)
-  return <form className="grid gap-2" aria-describedby="preview-notice" onSubmit={e => { e.preventDefault(); setNote(true) }}><div className="flex flex-wrap gap-2"><input className="min-h-11 min-w-0 flex-1 rounded-md border border-[#818C83] bg-ink-950 px-3 text-sm text-white placeholder:text-[#C6CEC8]" type="email" aria-label="Newsletter email" placeholder="Work email" required onChange={() => setNote(false)}/><button type="submit" className="min-h-11 rounded-md border border-white px-4 text-sm font-semibold hover:bg-white/10">Subscribe</button></div>{note && <p role="status" className="text-sm text-teal-400">Preview only: the newsletter isn’t connected yet, so no subscription was created.</p>}</form>
+  const { formsLive } = useSite()
+  const spam = useSpamGuard()
+  const [state, setState] = useState<'' | 'preview' | 'busy' | 'done' | string>('')
+  return <form className="relative grid gap-2" aria-describedby={formsLive ? undefined : 'preview-notice'} onSubmit={async e => {
+    e.preventDefault()
+    const form = e.currentTarget
+    if (!formsLive) { setState('preview'); return }
+    setState('busy')
+    const result = await submitIntake('newsletter', form, spam.startedAt, spam.token)
+    if (result.ok) { track('newsletter_signup'); setState('done'); form.reset(); return }
+    spam.reset(); setState(result.code === 'not_configured' ? 'preview' : result.message)
+  }}>{spam.guard}<div className="flex flex-wrap gap-2"><input className="min-h-11 min-w-0 flex-1 rounded-md border border-[#818C83] bg-ink-950 px-3 text-sm text-white placeholder:text-[#C6CEC8]" type="email" name="email" aria-label="Newsletter email" placeholder="Work email" required maxLength={254} onChange={() => setState('')}/><button type="submit" disabled={state === 'busy'} className="min-h-11 rounded-md border border-white px-4 text-sm font-semibold hover:bg-white/10 disabled:opacity-60">{state === 'busy' ? 'Sending…' : 'Subscribe'}</button></div>
+    {state === 'preview' && <p role="status" className="text-sm text-teal-400">Preview only: the newsletter isn’t connected yet, so no subscription was created.</p>}
+    {state === 'done' && <p role="status" className="text-sm text-teal-400">Thanks, you’re subscribed. Check your inbox for a confirmation.</p>}
+    {state && !['preview', 'busy', 'done'].includes(state) && <p role="alert" className="text-sm text-[#FFAAAA]">{state}</p>}
+  </form>
 }
 
 const pagePath = (path: string) => path.replace(/\/+$/, '') || '/'
@@ -52,6 +69,7 @@ export function StickyCheckBar() {
   const pathname = usePathname()
   const [showBar, setShowBar] = useState(false)
   const [dismissed, setDismissed] = useState(false)
+  const { bannerOpen } = useSite()
   const onCheck = [...checkLinks, thankYou].some(item => pagePath(item.path) === pagePath(pathname))
   useEffect(() => {
     function update() {
@@ -68,7 +86,7 @@ export function StickyCheckBar() {
   if (dismissed || onCheck) return null
   return <>
     <div aria-hidden="true" className="h-32 bg-ink-900 sm:h-20"/>
-    {showBar && <aside aria-label="Sticky Catalog Health Check" className="fixed inset-x-0 bottom-0 z-40 border-t border-[#4B6558] bg-ink-950 text-white shadow-[0_-8px_30px_#0003]"><div className={`${siteWidth} grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 py-2 sm:flex sm:gap-3`}><p className="text-sm font-semibold sm:mr-auto">How healthy is your catalog?</p><StoreForm variant="bar"/><button type="button" aria-label="Dismiss sticky check bar" className={`${iconButton} col-start-2 row-start-1 hover:bg-white/10`} onClick={() => { setDismissed(true); document.getElementById('site-logo')?.focus({ preventScroll: true }) }}><Icon name="close" size={17}/></button></div></aside>}
+    {showBar && !bannerOpen && <aside aria-label="Sticky Catalog Health Check" className="fixed inset-x-0 bottom-0 z-40 border-t border-[#4B6558] bg-ink-950 text-white shadow-[0_-8px_30px_#0003]"><div className={`${siteWidth} grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 py-2 sm:flex sm:gap-3`}><p className="text-sm font-semibold sm:mr-auto">How healthy is your catalog?</p><StoreForm variant="bar"/><button type="button" aria-label="Dismiss sticky check bar" className={`${iconButton} col-start-2 row-start-1 hover:bg-white/10`} onClick={() => { setDismissed(true); document.getElementById('site-logo')?.focus({ preventScroll: true }) }}><Icon name="close" size={17}/></button></div></aside>}
   </>
 }
 

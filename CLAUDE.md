@@ -30,7 +30,7 @@ Primary conversion: **Book a Free Audit** → `/contact`
 - **Next.js 16** (App Router, Turbopack) — read `node_modules/next/dist/docs/` before changing framework APIs
 - **React 19**, **TypeScript**, **Tailwind CSS v4**
 - No external UI library — inline SVG, custom components
-- Analytics: GA4 via `src/lib/analytics.ts` + `data-track-event` attributes
+- Analytics: GA4 loaded only after cookie consent (`SiteProviders.tsx`, `ConsentBanner.tsx`); `track()` for events
 
 ## Commands
 
@@ -48,6 +48,11 @@ npm run lint
 | `NEXT_PUBLIC_BASE_URL` | Canonical URLs, sitemap, JSON-LD (default: `https://edatix.com`) |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Search Console meta tag |
+| `RESEND_API_KEY`, `INTAKE_FROM_EMAIL`, `INTAKE_TO_EMAIL` | Form delivery via `/api/intake` (all three → forms go live) |
+| `RESEND_AUDIENCE_ID` | Optional newsletter audience |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile bot check |
+
+Full setup steps: `docs/LAUNCH.md`.
 
 ## Architecture (Data Lab redesign, ported from Figma Make)
 
@@ -80,15 +85,22 @@ Tokens in `src/app/globals.css` (`@theme`): ink-900/950, teal-50/400/700/800, am
 paper, line, slate-500, score-red/amber/green. Fonts are self-hosted via `@fontsource-variable`:
 Inter (body), Inter Tight (`font-display`), JetBrains Mono (`font-mono`). Respect `prefers-reduced-motion`.
 
-## Forms are previews
+## Forms
 
-Check intake, newsletter and contact are NOT connected. Never show a success state that implies a request was
-received or a report/email was sent. Remove the site-wide `#preview-notice` only when real integrations are live.
+All forms post to `src/app/api/intake/route.ts` (honeypot, timing, rate limit, validation, optional Turnstile,
+Resend delivery). Until the Resend env vars are set, `FORMS_LIVE` is false: forms show "Preview form" labels and
+the site-wide `#preview-notice`, and never claim anything was sent. Never fake a success state.
+
+## Tools
+
+`/industries/tires-wheels/wheel-visualizer/` (one-car demo, `components/tools/WheelVisualizer.tsx`) and
+`/industries/tires-wheels/fitment-chatbot/` (sample-data chat demo + request form). Data in `src/content/tools.ts`.
 
 ## Redirects
 
 `next.config.ts`: `trailingSlash: true` with `skipTrailingSlashRedirect` so legacy URLs 301 in one hop; a final rule
-appends the slash. The `*.vercel.app` → canonical host redirect runs only when `VERCEL_ENV=production`.
+appends the slash. In production, every host except edatix.com (edatix.io, www, *.vercel.app) 301s to edatix.com
+with path and query kept. Never on Preview.
 
 ## Living docs
 

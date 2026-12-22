@@ -15,6 +15,7 @@ export const checks = [
   ['Product SEO Check', 'Review titles, meta descriptions, alt text, and schema.', 'search'],
   ['Stock Status Snapshot', 'See what’s live but unsellable.', 'box'],
 ] as const
+export const platformNames = ['Shopify', 'WooCommerce', 'BigCommerce', 'Magento', 'Amazon', 'eBay Motors', 'Walmart', 'Google Merchant Center']
 export const checkSlugs = ['catalog-health-check', 'pricing-health-check', 'attribute-variant-check', 'product-seo-check', 'stock-status-snapshot']
 
 export const services: Destination[] = [
@@ -53,7 +54,7 @@ export const groups: NavGroup[] = [
   { id: 'services', label: 'Services', links: services, hub: { name: 'Explore all services', path: '/services/' } },
   { id: 'industries', label: 'Industries', links: industries, hub: { name: 'Explore all industries', path: '/industries/' } },
   { id: 'platforms', label: 'Platforms', links: platforms, hub: { name: 'Explore all platforms', path: '/platforms/' } },
-  { id: 'resources', label: 'Resources', links: [blog, { name: 'Guides', path: '/resources/guides/' }, { name: 'Glossary', path: '/glossary/' }, dataStandard, newsletter], hub: blog },
+  { id: 'resources', label: 'Resources', links: [blog, { name: 'Guides', path: '/resources/guides/' }, { name: 'Glossary', path: '/glossary/' }, dataStandard, { name: 'Wheel visualizer', path: '/industries/tires-wheels/wheel-visualizer/', detail: 'Free tool · See wheels on a vehicle.' }, { name: 'Fitment chatbot', path: '/industries/tires-wheels/fitment-chatbot/', detail: 'Free tool · Ask what fits.' }, newsletter], hub: blog },
 ]
 export const desktopNav: (NavGroup | Destination)[] = [groups[0], groups[1], groups[2], groups[3], results, groups[4], about]
 

@@ -37,8 +37,8 @@ export const tireTopics = [
   ['fitment-data', 'ACES & PIES fitment data services', 'Align vehicle applications and product specifications so shoppers can choose compatible parts.', 'Vehicle application coverage|Part number mapping|Fitment exception review|Compatibility feed validation'],
   ['map-pricing', 'Tire & wheel MAP pricing monitoring', 'Compare available prices against the brand policies and thresholds you provide.', 'Supplier price intake|Brand policy mapping|Exception reporting|Channel review'],
   ['freight-tax', 'Tire & wheel freight and tax data', 'Clean up the product data your checkout uses to quote parcel and LTL delivery.', 'Package dimensions|Shipping weight|Freight class|Checkout field mapping'],
-  ['fitment-chatbot', 'Tire & wheel fitment chatbot', 'Try the existing vehicle lookup experience on the live eDatix website.', 'Year and model|Application data|Fitment lookup|Vehicle-specific results'],
-  ['wheel-visualizer', 'Wheel visualizer for online stores', 'See how fitment and product imagery work together in the existing interactive demo.', 'Vehicle selection|Wheel photography|Product identifiers|Storefront experience'],
+  ['fitment-chatbot', 'Tire & wheel fitment chatbot', 'Try the vehicle lookup demo on this page: factory tire sizes, bolt patterns, and plus-size checks, the way shoppers ask.', 'Year and model|Application data|Fitment lookup|Vehicle-specific results'],
+  ['wheel-visualizer', 'Wheel visualizer for online stores', 'Pick a tire size, fitment level, and wheel, and see it on the vehicle. It’s the experience we build for tire and wheel stores.', 'Vehicle selection|Wheel photography|Product identifiers|Storefront experience'],
 ] as const
 
 export const articles = [

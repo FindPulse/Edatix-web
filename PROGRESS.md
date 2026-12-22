@@ -72,3 +72,13 @@ Edatix sells **services and tools to tire/wheel e-commerce businesses**. Lead ma
   robots (noindex outside production), real 404, one-hop legacy 301s.
 - Campaign prefill on check pages (`store`, `co`, `src`, `cmp`); check, newsletter and contact forms are preview-only.
 - Removed the old Rubber & Rim site source (still on `master`) and the Vite build step.
+
+## 2026-12-22 — Tools, domains, live forms, consent (branch `nextjs-port`)
+
+- Wheel visualizer (ported, recalibrated overlays) and a new fitment chatbot demo live on
+  `/industries/tires-wheels/wheel-visualizer/` and `/fitment-chatbot/`; old URLs 301 there with query strings.
+- Production: every non-edatix.com host (edatix.io, www, *.vercel.app) 301s pages to edatix.com in one hop, keeping UTMs.
+- `/api/intake` for check, contact, newsletter and chatbot requests: honeypot, timing, rate limit, validation,
+  optional Cloudflare Turnstile, Resend delivery + sender acknowledgement. Forms go live when env vars are set.
+- GA4 behind a Data Lab cookie consent banner; "Cookie settings" in the footer; privacy page updated.
+- Setup steps: `docs/LAUNCH.md`.
