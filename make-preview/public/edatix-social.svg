@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="37%" r="76%">
+      <stop stop-color="#214c3d"/>
+      <stop offset="1" stop-color="#1a1a19"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0h32" fill="none" stroke="#88b4a2" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <path fill="url(#glow)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v630H0z"/>
+  <rect x="36" y="36" width="1128" height="558" rx="24" fill="none" stroke="#4b6558"/>
+  <g transform="translate(86 80)" fill="none" stroke="#5dcaa5" stroke-width="1.6">
+    <path d="M20 1l13 6 6 13-6 13-13 6-13-6-6-13 6-13zM20 1v38M1 20h38M7 7l26 26m0-26L7 33"/>
+    <circle cx="20" cy="20" r="4" fill="#5dcaa5"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" font-weight="bold">
+    <text x="141" y="112" font-size="39" fill="#fff">eDatix<tspan fill="#5dcaa5">.</tspan></text>
+    <text x="86" y="272" font-size="51" fill="#fff">Your store runs</text>
+    <text x="86" y="337" font-size="51" fill="#fff">on product data.</text>
+    <text x="86" y="412" font-size="51" fill="#5dcaa5">We keep it healthy.</text>
+  </g>
+  <text x="86" y="510" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2a93b" letter-spacing="2">ECOMMERCE PRODUCT DATA OPERATIONS</text>
+  <g transform="translate(925 312)">
+    <circle r="154" fill="#1a2420" stroke="#4b6558" stroke-width="2"/>
+    <circle r="132" fill="none" stroke="#5dcaa5" stroke-opacity=".45" stroke-width="6" stroke-dasharray="2 15"/>
+    <circle r="112" fill="none" stroke="#42534b" stroke-width="13"/>
+    <circle r="112" fill="none" stroke="#f2a93b" stroke-width="13" stroke-linecap="round" stroke-dasharray="450 704" transform="rotate(-90)"/>
+    <text y="14" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="72" font-weight="bold" fill="#fff">64</text>
+    <text y="57" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#5dcaa5">SAMPLE SCORE</text>
+  </g>
+</svg>

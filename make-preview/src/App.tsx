@@ -167,10 +167,11 @@ const pagePath = (path: string) => path.replace(/\/+$/, '') || '/'
 const findPage = (path: string) => sitePages.find(item => pagePath(item.path) === pagePath(path))
 function readPage() {
   const { hash, pathname, search } = window.location
+  if (hash === '#card-lab') return { view: 'card-lab', query: '' }
   if (hash === '#site-shell') return { view: 'shell', query: '' }
   if (hash && !hash.startsWith('#/')) return { view: 'design', query: '' }
   const [path, query = ''] = hash.startsWith('#/') ? hash.slice(1).split('?') : [pathname, search.slice(1)]
-  const original = pagePath(path)
+  const original = pagePath(path) === pagePath(import.meta.env.BASE_URL) ? '/' : pagePath(path)
   const guideAlias = articles.find(article => original === `/resources/${article.slug}`)
   const view = guideAlias ? `/resources/guides/${guideAlias.slug}` : original === '/results/discounted-wheel-warehouse' ? '/results' : original
   return { view, query }
@@ -295,10 +296,7 @@ function SiteShell({ view, query }: { view: string; query: string }) {
             {group?.id === item.id && <div id="site-mega-panel" className="absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-80px)] overflow-auto border-y border-line bg-white shadow-[0_20px_36px_#1a1a191c]">
               <div className={`${siteWidth} grid grid-cols-[1fr_252px] gap-5 py-5 xl:grid-cols-[1fr_292px]`}>
                 <div><div className={`${eyebrow} mb-2 px-3`}>{group.label}</div><ul className={`grid gap-1 ${group.id === 'services' ? 'grid-cols-2' : 'grid-cols-3'}`}>{renderMenuItems(group.links)}</ul><button type="button" onClick={() => open(group.hub)} className={`${focusLink} mt-2 text-teal-800`}>{group.hub.name}<Icon name="arrow" size={15}/></button></div>
-                <div className="flex flex-col items-start justify-center rounded-xl bg-teal-50 p-4">
-                  {group.id === 'checks' ? <><div className="flex w-full items-center gap-2"><div className="w-31 shrink-0 rounded-lg bg-ink-950"><Score value={64} compact/></div><div className="font-display text-lg leading-tight font-bold">See what’s in a report.</div></div><button type="button" onClick={() => open(sampleReport)} className={`${focusLink} mt-2 text-teal-800`}>See a sample report <Icon name="arrow" size={15}/></button></>
-                  : <><div className={eyebrow}>{group.id === 'industries' ? 'Flagship industry' : 'eDatix / Product data'}</div><p className="mt-2 font-display text-xl font-bold">{group.id === 'services' ? 'Done-for-you, monthly or one-time.' : group.id === 'industries' ? 'Built on tire and wheel expertise.' : group.id === 'platforms' ? 'Work where your data lives.' : 'The rulebook behind every score.'}</p>{group.id === 'services' ? <p className="mt-2 text-sm text-slate-500">Custom quote based on scope.</p> : <button type="button" onClick={() => open(group.id === 'industries' ? industries[0] : group.id === 'platforms' ? group.hub : dataStandard)} className={`${focusLink} mt-1 text-teal-800`}>Explore <Icon name="arrow" size={15}/></button>}</>}
-                </div>
+                {group.id === 'checks' ? <div className="flex flex-col items-start justify-center rounded-xl bg-teal-50 p-4"><div className="flex w-full items-center gap-2"><div className="w-31 shrink-0 rounded-lg bg-ink-950"><Score value={64} compact/></div><div className="font-display text-lg leading-tight font-bold">See what’s in a report.</div></div><button type="button" onClick={() => open(sampleReport)} className={`${focusLink} mt-2 text-teal-800`}>See a sample report <Icon name="arrow" size={15}/></button></div> : <MenuArtwork groupId={group.id} open={open}/>}
               </div>
             </div>}
           </div> : <button key={item.path} type="button" className={focusLink} onClick={() => open(item)}>{item.name}</button>)}
@@ -315,7 +313,7 @@ function SiteShell({ view, query }: { view: string; query: string }) {
     <dialog ref={mobileRef} id="site-mobile-menu" aria-label="Website menu" onClose={() => setMobileOpen(false)} className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-ink-900 backdrop:bg-ink-950/60">
       <div className="flex min-h-[72px] items-center justify-between gap-2 border-b border-line px-4"><Brand/><button type="button" autoFocus aria-label="Close website menu" className={iconButton} onClick={() => mobileRef.current?.close()}><Icon name="close"/></button></div>
       <nav aria-label="Mobile website navigation" className="px-4 py-3">
-        {desktopNav.map(item => 'id' in item ? <div key={item.id} className="border-b border-line"><button type="button" aria-expanded={mobileGroup === item.id} aria-controls={`mobile-${item.id}`} className="flex min-h-12 w-full items-center justify-between rounded-md px-2 text-left font-semibold" onClick={() => setMobileGroup(mobileGroup === item.id ? '' : item.id)}>{item.label}<span className={mobileGroup === item.id ? 'rotate-180' : ''}><Icon name="chevron" size={16}/></span></button><ul id={`mobile-${item.id}`} hidden={mobileGroup !== item.id} className="pb-2 pl-2">{renderMenuItems([...item.links, ...(item.id === 'checks' ? [sampleReport] : []), ...(item.id !== 'resources' ? [item.hub] : [])])}</ul></div> : <button key={item.path} type="button" className="block min-h-12 w-full rounded-md border-b border-line px-2 text-left font-semibold" onClick={() => open(item)}>{item.name}</button>)}
+        {desktopNav.map(item => 'id' in item ? <div key={item.id} className="border-b border-line"><button type="button" aria-expanded={mobileGroup === item.id} aria-controls={`mobile-${item.id}`} className="flex min-h-12 w-full items-center justify-between rounded-md px-2 text-left font-semibold" onClick={() => setMobileGroup(mobileGroup === item.id ? '' : item.id)}>{item.label}<span className={mobileGroup === item.id ? 'rotate-180' : ''}><Icon name="chevron" size={16}/></span></button><div id={`mobile-${item.id}`} hidden={mobileGroup !== item.id} className="pb-2 pl-2"><ul>{renderMenuItems([...item.links, ...(item.id === 'checks' ? [sampleReport] : []), ...(item.id !== 'resources' ? [item.hub] : [])])}</ul>{mobileGroup === item.id && item.id !== 'checks' && <div className="my-2 max-w-xs"><MenuArtwork groupId={item.id} open={open}/></div>}</div></div> : <button key={item.path} type="button" className="block min-h-12 w-full rounded-md border-b border-line px-2 text-left font-semibold" onClick={() => open(item)}>{item.name}</button>)}
         <div className="mt-4 flex flex-wrap gap-2">{cta()}<button type="button" className={secondary} onClick={() => open(walkthrough)}>Book a walkthrough</button></div>
       </nav>
     </dialog>
@@ -536,39 +534,63 @@ const studioArt: Record<string, [string, string]> = {
   'health-supplements': ['Supplement bottles and capsules in a dark studio', 'Serving size|Ingredients|Pack count'],
   'fashion-apparel': ['Folded knitwear and a sneaker', 'Size|Colour|Material'],
   'home-furniture': ['An upholstered lounge chair and lamp', 'Dimensions|Finish|Freight class'],
-  'catalog-management': ['An organized assortment of boxed and bottled products', 'Supplier CSV|SKU mapping|Storefront'],
+  'catalog-management': ['Labeled products on shelves beside a laptop displaying a catalog table', 'Supplier CSV|SKU mapping|Storefront'],
   'product-data-enrichment': ['Precision measuring tools beside product samples', 'Attributes|Units|Taxonomy'],
   'pricing-management': ['Product tags and a handheld pricing tool', 'Regular price|MAP|Exceptions'],
   'inventory-management': ['Stockroom shelving with green-lit inventory', 'Availability|Supplier stock|Sync'],
   'product-image-services': ['Studio lighting and a camera for product photography', 'Hero image|Variants|Media QA'],
-  'product-feed-management': ['Product listings displayed on multiple screens', 'Channel fields|Feed rules|Listing QA'],
+  'product-feed-management': ['The same boot listed on a phone, tablet, and laptop', 'Channel fields|Feed rules|Listing QA'],
   'ecommerce-automation': ['Packages moving through an automated conveyor', 'Triggers|Validation|Exceptions'],
-  'shopify': ['A tablet storefront beside a shipping box', 'Metafields|Variants|Collections'],
-  'woocommerce': ['A storefront on a laptop with a small parcel', 'Attributes|CSV imports|Variations'],
-  'bigcommerce': ['Multiple storefront screens at a commerce workstation', 'Options|Categories|Channels'],
-  'magento': ['Server equipment at an ecommerce workstation', 'Attribute sets|Configurable products|Store views'],
-  'amazon': ['Packaged goods at a marketplace fulfillment station', 'ASIN|Variations|Listing health'],
-  'ebay': ['Automotive parts by a marketplace workstation', 'Item specifics|Vehicle fitment|Listings'],
+  'shopify': ['A mobile storefront beside an open parcel holding the same ceramic product', 'Metafields|Variants|Collections'],
+  'woocommerce': ['A laptop with a product editor, next to a sample product and notebook', 'Attributes|CSV imports|Variations'],
+  'bigcommerce': ['Three monitors showing different storefronts', 'Options|Categories|Channels'],
+  'magento': ['A dense product attribute table with a server rack in the background', 'Attribute sets|Configurable products|Store views'],
+  'amazon': ['A marketplace seller scanning a barcode on a poly mailer', 'ASIN|Variations|Listing health'],
+  'ebay': ['A phone on a tripod photographing a wheel, headlight, and brake parts for a listing', 'Item specifics|Vehicle fitment|Listings'],
   'walmart': ['Fulfillment shelves and a handheld device', 'Item setup|GTIN|Availability'],
   'google-merchant-center': ['A laptop with shopping thumbnails and a magnifying lens', 'Product feeds|Availability|Diagnostics'],
   'fitment-data': ['A wheel hub with a precision measuring caliper', 'ACES / PIES|Bolt pattern|Offset'],
   'map-pricing': ['A tire with a plain pricing tag', 'MAP policy|Price checks|Exceptions'],
   'freight-tax': ['An oversized tire secured to a freight pallet', 'Dimensions|LTL|Freight class'],
-  'fitment-chatbot': ['A vehicle lookup display beside a wheel rim', 'Vehicle lookup|Fitment data|Compatibility'],
+  'fitment-chatbot': ['A phone with vehicle lookup chat bubbles beside an alloy wheel', 'Vehicle lookup|Fitment data|Compatibility'],
   'wheel-visualizer': ['A wheel rim in front of a sports car', 'Vehicle|Wheel imagery|Preview'],
   services: ['A catalog workstation with product samples and a scanner', 'Normalize|Validate|Maintain'],
   industries: ['A studio arrangement of products from several industries', 'Fitment|Ingredients|Materials|Dimensions'],
   platforms: ['A shipping workstation with packages, scanner, and monitors', 'Storefronts|Marketplaces|Feeds'],
+  'regional-tire-retailer': ['Illustrative warehouse aisle with racks of tires on both sides', 'Illustrative image'],
 }
 
-function StudioHero({ art, label, title, intro, actions }: { art: string; label: string; title: string; intro: string; actions: ReactNode }) {
+const menuArt: Record<string, { src: string; kicker: string; title: string; cta: string; target: Destination }> = {
+  services: { src: `${import.meta.env.BASE_URL}edatix-heroes/mobile/services.webp`, kicker: 'Managed product data', title: 'From source files to storefront.', cta: 'Explore services', target: groups[1].hub },
+  industries: { src: `${import.meta.env.BASE_URL}edatix-wheel.webp`, kicker: 'Flagship industry', title: 'Built on tire and wheel expertise.', cta: 'Explore Tires & Wheels', target: industries[0] },
+  platforms: { src: `${import.meta.env.BASE_URL}edatix-heroes/mobile/platforms.webp`, kicker: 'Storefronts & marketplaces', title: 'Work where your data lives.', cta: 'Explore platforms', target: groups[3].hub },
+  resources: { src: `${import.meta.env.BASE_URL}edatix-heroes/mobile/wheel-visualizer.webp`, kicker: 'Featured resource', title: 'See fitment data in action.', cta: 'Explore the wheel visualizer', target: { name: 'Wheel visualizer', path: '/industries/tires-wheels/wheel-visualizer/' } },
+}
+
+function MenuArtwork({ groupId, open }: { groupId: string; open: OpenPage }) {
+  const [failed, setFailed] = useState(false)
+  const art = menuArt[groupId]
+  if (!art) return null
+  return <aside data-menu-art={groupId} className="self-start overflow-hidden rounded-xl border border-[#4B6558] bg-ink-950 text-white">
+    <div className="aspect-[2/1] overflow-hidden bg-[radial-gradient(ellipse_at_center,#245444,#1a1a19)]">
+      {failed ? <div aria-hidden="true" className="grid h-full place-items-center text-teal-400"><Icon name="grid" size={34}/></div> : <img alt="" src={art.src} width={800} height={533} className="h-full w-full object-cover" onError={() => setFailed(true)}/>}
+    </div>
+    <div className="border-t border-[#4B6558] px-4 pt-3 pb-2">
+      <p className="font-mono text-xs font-medium tracking-wide text-teal-400 uppercase">{art.kicker}</p>
+      <p className="mt-1 font-display text-lg leading-tight font-bold">{art.title}</p>
+      <button type="button" onClick={() => open(art.target)} className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm text-left text-sm font-semibold text-amber-500 hover:underline">{art.cta}<Icon name="arrow" size={15}/></button>
+    </div>
+  </aside>
+}
+
+function StudioHero({ art, label, title, intro, actions }: { art: string; label: string; title: string; intro: string; actions?: ReactNode }) {
   const [missing, setMissing] = useState<string | null>(null)
   const [description, specs] = studioArt[art] ?? studioArt.services
   return <section data-studio-hero="" className="bg-ink-950 bg-[radial-gradient(ellipse_at_85%_52%,#163329,transparent_66%)] text-white">
     <div className={`${siteWidth} grid items-center gap-8 py-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-13 lg:py-20`}>
-      <div><p className="font-mono text-xs tracking-widest text-teal-400 uppercase">{label}</p><h1 className={`${pageH1} mt-4 max-w-[19ch]`}>{title}</h1><p className={`${lead} mt-5 max-w-[58ch] text-[#D5DCD6]`}>{intro}</p><div className="mt-6 flex flex-wrap gap-2">{actions}</div></div>
+      <div><p className="font-mono text-xs tracking-widest text-teal-400 uppercase">{label}</p><h1 className={`${pageH1} mt-4 max-w-[19ch]`}>{title}</h1><p className={`${lead} mt-5 max-w-[58ch] text-[#D5DCD6]`}>{intro}</p>{actions && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}</div>
       <figure className="min-w-0 overflow-hidden rounded-[20px] border border-[#4B6558] bg-[#202822]">
-        {missing === art ? <div className="grid aspect-[3/2] place-content-center justify-items-center gap-3 bg-[radial-gradient(ellipse_at_center,#245444,#121A16)] px-5 text-center text-teal-400"><Icon name="database" size={40}/><span className="text-sm text-white">{label}</span></div> : <img src={`${import.meta.env.BASE_URL}edatix-heroes/${art}.webp`} alt={description} width={720} height={480} fetchPriority="high" onError={() => setMissing(art)} className="aspect-[3/2] w-full object-cover"/>}
+        {missing === art ? <div className="grid aspect-[3/2] place-content-center justify-items-center gap-3 bg-[radial-gradient(ellipse_at_center,#245444,#121A16)] px-5 text-center text-teal-400"><Icon name="grid" size={40}/><span className="text-sm text-white">{label}</span></div> : <img src={`${import.meta.env.BASE_URL}edatix-heroes/${art}.webp`} srcSet={`${import.meta.env.BASE_URL}edatix-heroes/mobile/${art}.webp 800w, ${import.meta.env.BASE_URL}edatix-heroes/${art}.webp 1600w`} sizes="(min-width: 1264px) 575px, (min-width: 768px) 48vw, 92vw" alt={description} width={1600} height={1067} fetchPriority="high" onError={() => setMissing(art)} className="aspect-[3/2] w-full object-cover"/>}
         <figcaption className="flex flex-wrap gap-2 border-t border-[#4B6558] p-3 font-mono text-xs text-teal-400">{specs.split('|').map(spec => <span key={spec} className="rounded-sm border border-[#4B6558] px-2 py-1">{spec}</span>)}</figcaption>
       </figure>
     </div>
@@ -733,7 +755,7 @@ function WebsitePage({ view, params, open, confirmation, onCheck }: { view: stri
   if (view === '/data-health-standard') return <StandardPage open={open} requestedRule={params.get('rule') ?? ''}/>
   if (view === '/contact') return <ContactPage open={open}/>
   if (view === '/results') return <><PageHero label="Client results" title="94% fewer data-related errors." intro="A regional tire retailer’s 8,000-SKU catalog had accumulated incorrect specifications, stale fitment records, and suppressed listings. eDatix audited the catalog and fixed issues at the source." actions={<PageAction item={caseStudy} open={open}>Read the retailer case study</PageAction>}/><PageSection label="Case study" title="Catalog work in practice." className="bg-white"><LinkGrid items={[{...caseStudy, detail: 'An 8,000-SKU tire catalog, a three-week initial cleanup, and ongoing feed monitoring.'}]} open={open}/></PageSection></>
-  if (view === pagePath(caseStudy.path)) return <><PageHero label="Case study / Regional tire retailer" title="Cleaning up an 8,000-SKU tire catalog." intro="Years of catalog changes had left the retailer with incorrect load indexes, stale fitment, and Amazon listings being suppressed. eDatix audited the catalog, corrected the feed, and set up ongoing monitoring."/><PageSection label="Reported results" title="What changed after the cleanup." className="bg-white"><TileGrid items={[['94% fewer errors','Reduction in data-related errors.'], ['0 suppression notices','Reported over the following six months.'], ['3 weeks','Time for the initial catalog cleanup.']]} columns="md:grid-cols-3"/></PageSection><PageSection label="Related services" title="Explore the work."><LinkGrid items={[industries[0],services[0],tireLinks[0]]} open={open}/></PageSection></>
+  if (view === pagePath(caseStudy.path)) return <><StudioHero art="regional-tire-retailer" label="Case study / Regional tire retailer" title="Cleaning up an 8,000-SKU tire catalog." intro="Years of catalog changes had left the retailer with incorrect load indexes, stale fitment, and Amazon listings being suppressed. eDatix audited the catalog, corrected the feed, and set up ongoing monitoring."/><PageSection label="Reported results" title="What changed after the cleanup." className="bg-white"><TileGrid items={[['94% fewer errors','Reduction in data-related errors.'], ['0 suppression notices','Reported over the following six months.'], ['3 weeks','Time for the initial catalog cleanup.']]} columns="md:grid-cols-3"/></PageSection><PageSection label="Related services" title="Explore the work."><LinkGrid items={[industries[0],services[0],tireLinks[0]]} open={open}/></PageSection></>
   if (findPage(view)) return <CompanyPage view={view} open={open}/>
   return <PageHero label="404" title="This page isn’t available." intro="Return to the homepage or browse the free checks." actions={<><PageAction item={home} open={open}>Back to home</PageAction><PageAction item={groups[0].hub} open={open} kind={secondary}>Browse free checks</PageAction></>}/>
 }
@@ -904,6 +926,102 @@ function Foundations() {
   )
 }
 
+const cardStudies = [
+  { id: 'current', name: 'Current', note: 'The original card, shown as a reference.', use: 'Reference only · 14px body copy' },
+  { id: 'readable', name: 'Read First', note: 'Same numbered card, with larger body copy and more space between lines.', use: 'Best for repeated grids and service descriptions' },
+  { id: 'icons', name: 'Visual Cue', note: 'A small, familiar icon helps readers tell the four topics apart at a glance.', use: 'Best for short homepage and industry overviews' },
+  { id: 'impact', name: 'Cause / Effect', note: 'A quiet teal strip connects the data problem to its business impact.', use: 'Best for diagnostic and problem-led sections' },
+] as const
+type CardStudy = (typeof cardStudies)[number]['id']
+
+const studyCards = [
+  ['Hidden from search', 'Missing specs leave products out of filters.', 'search', 'Missing specs → fewer products found'],
+  ['Lost to returns', 'Incorrect fit and options mean wrong orders.', 'box', 'Incorrect fit → more avoidable returns'],
+  ['Margin leaks', 'Stale prices quietly eat into profit.', 'price', 'Stale prices → lower margins'],
+  ['Wasted ad spend', 'Traffic lands on unavailable products.', 'diagonal', 'Out-of-stock items → wasted clicks'],
+] as const
+
+const typeFindings = [
+  ['01', 'Home · card descriptions', '“The hidden leak,” “What we run for you,” and the check cards rely on 14px descriptions. That’s the main reading copy in these grids.', 'Try 16px with 24px line spacing. Keep the headings and layout.'],
+  ['02', 'Services, Industries & Platforms · directory cards', 'The shared directory cards also use 14px descriptions. Longer summaries are harder to scan, especially when several wrap at different points.', 'Use 16px for summaries; keep the category label compact.'],
+  ['03', 'Home · industry descriptions', 'Some industry details use 14px monospace, even when the line reads like prose rather than a technical field.', 'Use Inter for explanatory sentences. Keep monospace for specs like ET35 or 5×114.3.'],
+  ['04', 'Health Checks · sample findings', 'The report preview sets finding names and suggested fixes at 14px, with tighter spacing on the finding lines.', 'Test 15–16px for findings and fixes. Keep scores and compact report badges as they are.'],
+] as const
+
+function CardLab() {
+  const [selected, setSelected] = useState<CardStudy>('readable')
+  const study = cardStudies.find(option => option.id === selected) ?? cardStudies[1]
+
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+
+  return <div className="min-h-screen bg-paper text-ink-900">
+    <header className="border-b border-line bg-white">
+      <div className={`${siteWidth} flex min-h-17 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2`}>
+        <a href="#/" aria-label="Back to eDatix website"><Brand/></a>
+        <a href="#/" className={`${focusLink} text-teal-800`}>Back to website <Icon name="diagonal" size={16}/></a>
+      </div>
+    </header>
+    <main>
+      <section className="bg-ink-950 bg-[radial-gradient(ellipse_at_86%_50%,#204537,transparent_65%)] text-white">
+        <div className={`${siteWidth} grid items-end gap-7 py-12 sm:py-16 lg:grid-cols-[1fr_275px]`}>
+          <div>
+            <p className="font-mono text-sm tracking-[.12em] text-teal-400 uppercase">The Data Lab / Design study</p>
+            <h1 className={`${pageH1} mt-3`}>Easier to read. <span className="text-teal-400">Still eDatix.</span></h1>
+            <p className={`${lead} mt-4 max-w-[58ch] text-[#D5DCD6]`}>Three ways to make the same cards easier to scan. The site, its palette, and its current cards haven’t changed.</p>
+          </div>
+          <div className="rounded-xl border border-[#4B6558] bg-ink-950 p-4">
+            <p className="text-sm font-semibold text-teal-400">Standalone preview</p>
+            <p className="mt-1 text-sm leading-relaxed text-[#D5DCD6]">Compare the original with three directions using the same four homepage examples.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="card-study-title" className={`${siteWidth} py-10 sm:py-14`}>
+        <p className={eyebrow}>01 — Card comparison</p>
+        <h2 id="card-study-title" className={`${pageH2} mt-2`}>The hidden leak.</h2>
+        <p className="mt-3 max-w-[64ch] text-base leading-relaxed text-slate-500">Bad product data doesn’t break your store. It quietly drains it. Switch between directions to see how they read in the original four-card layout.</p>
+        <div role="group" aria-label="Card design to preview" className="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-line bg-white p-1 sm:inline-grid sm:grid-cols-4">
+          {cardStudies.map(option => <button type="button" key={option.id} aria-pressed={selected === option.id} aria-controls="card-study-preview" onClick={() => setSelected(option.id)} className={`min-h-11 rounded-lg px-3 text-sm font-semibold sm:px-5 ${selected === option.id ? 'bg-teal-800 text-white' : 'text-ink-900 hover:bg-teal-50 hover:text-teal-800'}`}>{option.name}</button>)}
+        </div>
+        <div id="card-study-preview" className="mt-5 rounded-2xl border border-line bg-white p-3 sm:p-6">
+          <div role="status" className="mb-4 flex flex-wrap items-start justify-between gap-3 sm:mb-5">
+            <div><h3 className="font-display text-2xl font-bold">{study.name}</h3><p className="mt-1 text-sm leading-relaxed text-slate-500">{study.note}</p></div>
+            <span className="rounded-md bg-teal-50 px-3 py-2 text-sm font-medium text-teal-800">{study.use}</span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {studyCards.map(([title, body, icon, impact], i) => <article key={title} className={`${panel} flex min-w-0 flex-col items-start p-5 transition-[background-color,border-color,box-shadow,translate] duration-200 hover:border-[#83B6A5] hover:bg-[#F0FAF6] hover:shadow-md motion-safe:hover:-translate-y-0.5`}>
+              {selected === 'icons' ? <div className="grid size-10 place-items-center rounded-lg bg-teal-50 text-teal-800"><Icon name={icon} size={21}/></div> : <span className={eyebrow}>{String(i + 1).padStart(2, '0')}</span>}
+              <h4 className={`mt-2 font-display font-bold ${selected === 'current' ? 'text-xl' : 'text-[22px] leading-tight'}`}>{title}</h4>
+              <p className={`mt-2 text-slate-500 ${selected === 'current' ? 'text-sm leading-relaxed' : 'text-base leading-6'}`}>{body}</p>
+              {selected === 'impact' && <div className="mt-auto w-full pt-4"><p className="rounded-md bg-teal-50 px-3 py-2 text-sm leading-5 font-semibold text-teal-800">{impact}</p></div>}
+            </article>)}
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="type-study-title" className="border-y border-line bg-white">
+        <div className={`${siteWidth} py-10 sm:py-14`}>
+          <p className={eyebrow}>02 — Readability audit</p>
+          <h2 id="type-study-title" className={`${pageH2} mt-2`}>Where the text feels small.</h2>
+          <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-slate-500">Start with text people need to read, not small labels that help them navigate. These are recommendations, not changes to the website.</p>
+          <ol className="mt-6 divide-y divide-line rounded-xl border border-line">
+            {typeFindings.map(([id, title, finding, change]) => <li key={id} className="grid gap-2 p-4 sm:grid-cols-[2rem_minmax(0,1fr)_minmax(0,0.8fr)] sm:gap-4 sm:p-5">
+              <span className={eyebrow}>{id}</span>
+              <div><h3 className="font-display text-xl font-bold">{title}</h3><p className="mt-1 text-base leading-6 text-slate-500">{finding}</p></div>
+              <p className="self-center rounded-lg bg-teal-50 px-3 py-2 text-sm leading-relaxed font-medium text-teal-800">{change}</p>
+            </li>)}
+          </ol>
+        </div>
+      </section>
+      <section aria-labelledby="card-study-recommendation" className={`${siteWidth} py-10 sm:py-14`}>
+        <div className="rounded-2xl border border-[#B7DACD] bg-teal-50 p-5 sm:p-7">
+          <p className={eyebrow}>Recommendation</p>
+          <h2 id="card-study-recommendation" className="mt-2 font-display text-2xl font-bold">Read First for most cards. Visual Cue for the homepage.</h2>
+          <p className="mt-2 max-w-[69ch] text-base leading-6 text-ink-900">A slightly larger body size does most of the work. Use icons where four ideas need to be distinct at a glance, and save the cause-and-effect strip for sections that explain why a problem matters.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+}
+
 export default function App() {
   const [{ view, query }, setPage] = useState(readPage)
   useEffect(() => {
@@ -911,6 +1029,9 @@ export default function App() {
     window.addEventListener('hashchange', route)
     return () => window.removeEventListener('hashchange', route)
   }, [])
-  useEffect(() => { if (view === 'design') document.title = 'The Data Lab — eDatix Design System' }, [view])
-  return view === 'design' ? <Foundations/> : <SiteShell view={view} query={query}/>
+  useEffect(() => {
+    if (view === 'design') document.title = 'The Data Lab — eDatix Design System'
+    if (view === 'card-lab') document.title = 'Card Study — eDatix Data Lab'
+  }, [view])
+  return view === 'card-lab' ? <CardLab/> : view === 'design' ? <Foundations/> : <SiteShell view={view} query={query}/>
 }
