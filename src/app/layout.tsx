@@ -9,14 +9,14 @@ import { CtaBand, RouteFocus, StickyCheckBar } from '@/components/Chrome'
 import ConsentBanner from '@/components/ConsentBanner'
 import SiteProviders from '@/components/SiteProviders'
 import { CONSENT_BANNER, FORMS_LIVE, GA_ID, TURNSTILE_SITE_KEY } from '@/lib/forms'
-import { INDEXABLE, SITE_URL } from '@/lib/site'
+import { INDEXABLE, SITE_URL, socialImage } from '@/lib/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Ecommerce Product Data Services | eDatix', template: '%s | eDatix' },
   description: 'eDatix is your ecommerce product data team. We check, fix, and manage catalogs, pricing, inventory, attributes, fitment, and images.',
-  openGraph: { type: 'website', siteName: 'eDatix' },
-  twitter: { card: 'summary_large_image' },
+  openGraph: { type: 'website', siteName: 'eDatix', images: [socialImage] },
+  twitter: { card: 'summary_large_image', images: [socialImage.url] },
   // Previews and local builds are never indexed; only the Vercel production deployment is.
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined },

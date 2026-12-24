@@ -82,3 +82,10 @@ Edatix sells **services and tools to tire/wheel e-commerce businesses**. Lead ma
   optional Cloudflare Turnstile, Resend delivery + sender acknowledgement. Forms go live when env vars are set.
 - GA4 behind a Data Lab cookie consent banner; "Cookie settings" in the footer; privacy page updated.
 - Setup steps: `docs/LAUNCH.md`.
+
+## 2026-12-25 — Image refresh from Figma Make (`figma/image-refresh`)
+
+- All 27 hero images replaced with 1600×1067 versions (were 720 px); new case study hero.
+- Wheel visualizer uses the new side-profile demo car; overlays recalibrated.
+- Social share card `public/edatix-social.png` on every page (og:image / twitter:image).
+- Dropdown panels use Make's dark image cards, also in the mobile menu.

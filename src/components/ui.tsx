@@ -144,38 +144,39 @@ const studioArt: Record<string, [string, string]> = {
   'health-supplements': ['Supplement bottles and capsules in a dark studio', 'Serving size|Ingredients|Pack count'],
   'fashion-apparel': ['Folded knitwear and a sneaker', 'Size|Colour|Material'],
   'home-furniture': ['An upholstered lounge chair and lamp', 'Dimensions|Finish|Freight class'],
-  'catalog-management': ['An organized assortment of boxed and bottled products', 'Supplier CSV|SKU mapping|Storefront'],
+  'catalog-management': ['Labeled products on shelves beside a laptop displaying a catalog table', 'Supplier CSV|SKU mapping|Storefront'],
   'product-data-enrichment': ['Precision measuring tools beside product samples', 'Attributes|Units|Taxonomy'],
   'pricing-management': ['Product tags and a handheld pricing tool', 'Regular price|MAP|Exceptions'],
   'inventory-management': ['Stockroom shelving with green-lit inventory', 'Availability|Supplier stock|Sync'],
   'product-image-services': ['Studio lighting and a camera for product photography', 'Hero image|Variants|Media QA'],
-  'product-feed-management': ['Product listings displayed on multiple screens', 'Channel fields|Feed rules|Listing QA'],
+  'product-feed-management': ['The same boot listed on a phone, tablet, and laptop', 'Channel fields|Feed rules|Listing QA'],
   'ecommerce-automation': ['Packages moving through an automated conveyor', 'Triggers|Validation|Exceptions'],
-  'shopify': ['A tablet storefront beside a shipping box', 'Metafields|Variants|Collections'],
-  'woocommerce': ['A storefront on a laptop with a small parcel', 'Attributes|CSV imports|Variations'],
-  'bigcommerce': ['Multiple storefront screens at a commerce workstation', 'Options|Categories|Channels'],
-  'magento': ['Server equipment at an ecommerce workstation', 'Attribute sets|Configurable products|Store views'],
-  'amazon': ['Packaged goods at a marketplace fulfillment station', 'ASIN|Variations|Listing health'],
-  'ebay': ['Automotive parts by a marketplace workstation', 'Item specifics|Vehicle fitment|Listings'],
+  'shopify': ['A mobile storefront beside an open parcel holding the same ceramic product', 'Metafields|Variants|Collections'],
+  'woocommerce': ['A laptop with a product editor, next to a sample product and notebook', 'Attributes|CSV imports|Variations'],
+  'bigcommerce': ['Three monitors showing different storefronts', 'Options|Categories|Channels'],
+  'magento': ['A dense product attribute table with a server rack in the background', 'Attribute sets|Configurable products|Store views'],
+  'amazon': ['A marketplace seller scanning a barcode on a poly mailer', 'ASIN|Variations|Listing health'],
+  'ebay': ['A phone on a tripod photographing a wheel, headlight, and brake parts for a listing', 'Item specifics|Vehicle fitment|Listings'],
   'walmart': ['Fulfillment shelves and a handheld device', 'Item setup|GTIN|Availability'],
   'google-merchant-center': ['A laptop with shopping thumbnails and a magnifying lens', 'Product feeds|Availability|Diagnostics'],
   'fitment-data': ['A wheel hub with a precision measuring caliper', 'ACES / PIES|Bolt pattern|Offset'],
   'map-pricing': ['A tire with a plain pricing tag', 'MAP policy|Price checks|Exceptions'],
   'freight-tax': ['An oversized tire secured to a freight pallet', 'Dimensions|LTL|Freight class'],
-  'fitment-chatbot': ['A vehicle lookup display beside a wheel rim', 'Vehicle lookup|Fitment data|Compatibility'],
+  'fitment-chatbot': ['A phone with vehicle lookup chat bubbles beside an alloy wheel', 'Vehicle lookup|Fitment data|Compatibility'],
   'wheel-visualizer': ['A wheel rim in front of a sports car', 'Vehicle|Wheel imagery|Preview'],
   services: ['A catalog workstation with product samples and a scanner', 'Normalize|Validate|Maintain'],
   industries: ['A studio arrangement of products from several industries', 'Fitment|Ingredients|Materials|Dimensions'],
   platforms: ['A shipping workstation with packages, scanner, and monitors', 'Storefronts|Marketplaces|Feeds'],
+  'regional-tire-retailer': ['Illustrative warehouse aisle with racks of tires on both sides', 'Illustrative image'],
 }
 
 /** Dark hero with the page-specific image from public/edatix-heroes/{art}.webp. */
-export function StudioHero({ art, label, title, intro, actions }: { art: string; label: string; title: string; intro: string; actions: ReactNode }) {
+export function StudioHero({ art, label, title, intro, actions }: { art: string; label: string; title: string; intro: string; actions?: ReactNode }) {
   const key = art in studioArt ? art : 'services'
   const [description, specs] = studioArt[key]
   return <section data-studio-hero="" className="bg-ink-950 bg-[radial-gradient(ellipse_at_85%_52%,#163329,transparent_66%)] text-white">
     <div className={`${siteWidth} grid items-center gap-8 py-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-13 lg:py-20`}>
-      <div><p className="font-mono text-xs tracking-widest text-teal-400 uppercase">{label}</p><h1 className={`${pageH1} mt-4 max-w-[19ch]`}>{title}</h1><p className={`${lead} mt-5 max-w-[58ch] text-[#D5DCD6]`}>{intro}</p><div className="mt-6 flex flex-wrap gap-2">{actions}</div></div>
+      <div><p className="font-mono text-xs tracking-widest text-teal-400 uppercase">{label}</p><h1 className={`${pageH1} mt-4 max-w-[19ch]`}>{title}</h1><p className={`${lead} mt-5 max-w-[58ch] text-[#D5DCD6]`}>{intro}</p>{actions && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}</div>
       <figure className="min-w-0 overflow-hidden rounded-[20px] border border-[#4B6558] bg-[#202822]">
         <HeroImage src={`/edatix-heroes/${key}.webp`} alt={description} label={label}/>
         <figcaption className="flex flex-wrap gap-2 border-t border-[#4B6558] p-3 font-mono text-xs text-teal-400">{specs.split('|').map(spec => <span key={spec} className="rounded-sm border border-[#4B6558] px-2 py-1">{spec}</span>)}</figcaption>

@@ -86,6 +86,9 @@ export const normalizeStore = (value: string) => {
 }
 export const checkHref = (store = '') => `${catalog.path}${store ? `?store=${encodeURIComponent(store)}` : ''}`
 
+/** 1200×630 card used when any page is shared (LinkedIn, WhatsApp, Slack, email). */
+export const socialImage = { url: '/edatix-social.png', width: 1200, height: 630, alt: 'eDatix — Your store runs on product data. We keep it healthy.' }
+
 /** Per-page metadata with a self-referencing canonical URL. */
 export function pageMeta(path: string, title: string, description: string, options: { noindex?: boolean; absoluteTitle?: boolean } = {}): Metadata {
   const cleanTitle = title.replace(/\.$/, '')
@@ -93,7 +96,8 @@ export function pageMeta(path: string, title: string, description: string, optio
     title: options.absoluteTitle ? { absolute: cleanTitle } : cleanTitle,
     description,
     alternates: { canonical: path },
-    openGraph: { type: 'website', siteName: 'eDatix', title: cleanTitle, description, url: path },
+    openGraph: { type: 'website', siteName: 'eDatix', title: cleanTitle, description, url: path, images: [socialImage] },
+    twitter: { card: 'summary_large_image', title: cleanTitle, description, images: [socialImage.url] },
     ...(options.noindex ? { robots: { index: false, follow: true } } : {}),
   }
 }

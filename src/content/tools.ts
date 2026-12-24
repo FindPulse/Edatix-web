@@ -4,15 +4,15 @@ export type WheelOption = { id: string; brand: string; model: string; finish: st
 
 export const demoVehicle = {
   id: 'demo-sedan-2020',
-  label: '2020 Demo Coupe — Sport',
+  label: '2020 Demo Sedan — Sport',
   tireSizes: ['235/40R18', '225/45R17', '245/35R19', '255/30R20'],
   defaultTire: '235/40R18',
   boltPattern: '5×114.3',
   oemWheel: '18×8',
-  imageSrc: '/tools/demo-vehicle.jpg',
-  imageAlt: 'Grey sports coupe in a front three-quarter view, used for the wheel visualizer demo',
-  // Wheel centres and diameters as % of the 16:9 (object-cover, centred) plate, calibrated on demo-vehicle.jpg.
-  wheelSlots: { front: { x: 52.8, y: 72.2, size: 15.2 }, rear: { x: 88.9, y: 68.6, size: 12.4 } },
+  imageSrc: '/tools/demo-vehicle.webp',
+  imageAlt: 'Dark grey sedan in side profile, used for the wheel visualizer demo',
+  // Wheel centres and diameters as % of the 16:9 (object-cover, centred) plate, calibrated on the side-profile demo-vehicle.webp.
+  wheelSlots: { front: { x: 20.1, y: 62.2, size: 13.6 }, rear: { x: 75.4, y: 62.2, size: 13.6 } },
 }
 
 export const wheelCatalog: WheelOption[] = [
