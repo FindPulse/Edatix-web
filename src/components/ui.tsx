@@ -134,8 +134,9 @@ export function SignalCard({ label, items }: { label: string; items: (readonly [
   return <aside className="min-w-0 rounded-[20px] border border-[#4B6558] bg-ink-950 p-5 text-white sm:p-6"><p className="font-mono text-xs tracking-widest text-teal-400 uppercase">{label}</p><dl className="mt-4 divide-y divide-[#4B6558] border-y border-[#4B6558]">{items.map(([name, detail]) => <div key={`${name}:${detail}`} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-4"><dt className="text-sm font-semibold">{name}</dt><dd className="font-mono text-sm leading-relaxed wrap-anywhere text-[#D5DCD6]">{detail}</dd></div>)}</dl></aside>
 }
 
-export function PageHero({ label, title, intro, actions, children }: { label: string; title: string; intro: string; actions?: ReactNode; children?: ReactNode }) {
-  return <section className="border-b border-line"><div className={`${siteWidth} grid items-center gap-7 py-14 lg:gap-15 lg:py-20 ${children ? 'md:grid-cols-[1.15fr_1fr]' : ''}`}><div><p className={eyebrow}>{label}</p><h1 className={`${pageH1} mt-4 max-w-[19ch]`}>{title}</h1><p className={`${lead} mt-5 max-w-[58ch] text-slate-500`}>{intro}</p>{actions && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}</div>{children}</div></section>
+/** alignTop: for tall side panels (forms) — text sits at the top and stays in view while the panel scrolls. */
+export function PageHero({ label, title, intro, actions, children, alignTop = false }: { label: string; title: string; intro: string; actions?: ReactNode; children?: ReactNode; alignTop?: boolean }) {
+  return <section className="border-b border-line"><div className={`${siteWidth} grid gap-7 lg:gap-15 ${alignTop ? 'items-start py-12 lg:py-16' : 'items-center py-14 lg:py-20'} ${children ? 'md:grid-cols-[1.15fr_1fr]' : ''}`}><div className={alignTop ? 'md:sticky md:top-28 md:pt-6' : undefined}><p className={eyebrow}>{label}</p><h1 className={`${pageH1} mt-4 max-w-[19ch]`}>{title}</h1><p className={`${lead} mt-5 max-w-[58ch] text-slate-500`}>{intro}</p>{actions && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}</div>{children}</div></section>
 }
 
 const studioArt: Record<string, [string, string]> = {

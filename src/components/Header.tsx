@@ -1,11 +1,20 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { diagnosticRuleCodes } from '@/content/siteContent'
-import { catalog, desktopNav, groups, industries, sampleReport, walkthrough, dataStandard, type Destination } from '@/lib/site'
+import { catalog, desktopNav, groups, industries, sampleReport, walkthrough, type Destination } from '@/lib/site'
 import { Brand, Icon, Score, eyebrow, focusLink, iconButton, primary, secondary, siteWidth } from './ui'
+
+/** Image + message panel shown on the right of each mega menu (Free Checks has its own score card). */
+const promos: Record<string, { image: string; eyebrow: string; title: string; note?: string; link: Destination }> = {
+  services: { image: '/edatix-heroes/services.webp', eyebrow: 'Done for you', title: 'One team for your whole catalog.', note: 'Monthly or one-time. Custom quote based on scope.', link: walkthrough },
+  industries: { image: '/edatix-wheel.webp', eyebrow: 'Flagship industry', title: 'Built on tire and wheel expertise.', link: { name: 'Explore Tires & Wheels', path: industries[0].path } },
+  platforms: { image: '/edatix-heroes/platforms.webp', eyebrow: 'Storefronts & marketplaces', title: 'Work where your data lives.', link: { name: 'Explore all platforms', path: '/platforms/' } },
+  resources: { image: '/edatix-heroes/wheel-visualizer.webp', eyebrow: 'Free tools', title: 'See wheels on a vehicle, or ask what fits.', link: { name: 'Try the wheel visualizer', path: '/industries/tires-wheels/wheel-visualizer/' } },
+}
 
 export function CheckCta({ label = 'Run a free check', onNavigate }: { label?: string; onNavigate?: () => void }) {
   return <Link href={catalog.path} className={primary} onClick={onNavigate}>{label}<span className="hidden sm:inline-flex"><Icon name="arrow" size={16}/></span></Link>
@@ -60,9 +69,9 @@ export default function Header() {
             {group?.id === item.id && <div id="site-mega-panel" className="absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-80px)] overflow-auto border-y border-line bg-white shadow-[0_20px_36px_#1a1a191c]">
               <div className={`${siteWidth} grid grid-cols-[1fr_252px] gap-5 py-5 xl:grid-cols-[1fr_292px]`}>
                 <div><div className={`${eyebrow} mb-2 px-3`}>{group.label}</div><ul className={`grid gap-1 ${group.id === 'services' ? 'grid-cols-2' : 'grid-cols-3'}`}>{renderMenuItems(group.links)}</ul><Link href={group.hub.path} onClick={closeAll} className={`${focusLink} mt-2 text-teal-800`}>{group.hub.name}<Icon name="arrow" size={15}/></Link></div>
-                <div className="flex flex-col items-start justify-center rounded-xl bg-teal-50 p-4">
+                <div className={`flex flex-col items-start rounded-xl bg-teal-50 p-4 ${group.id === 'checks' ? 'justify-center' : 'justify-start'}`}>
                   {group.id === 'checks' ? <><div className="flex w-full items-center gap-2"><div className="w-31 shrink-0 rounded-lg bg-ink-950"><Score value={64} compact/></div><div className="font-display text-lg leading-tight font-bold">See what’s in a report.</div></div><Link href={sampleReport.path} onClick={closeAll} className={`${focusLink} mt-2 text-teal-800`}>See a sample report <Icon name="arrow" size={15}/></Link></>
-                  : <><div className={eyebrow}>{group.id === 'industries' ? 'Flagship industry' : 'eDatix / Product data'}</div><p className="mt-2 font-display text-xl font-bold">{group.id === 'services' ? 'Done-for-you, monthly or one-time.' : group.id === 'industries' ? 'Built on tire and wheel expertise.' : group.id === 'platforms' ? 'Work where your data lives.' : 'The rulebook behind every score.'}</p>{group.id === 'services' ? <p className="mt-2 text-sm text-slate-500">Custom quote based on scope.</p> : <Link href={(group.id === 'industries' ? industries[0] : group.id === 'platforms' ? group.hub : dataStandard).path} onClick={closeAll} className={`${focusLink} mt-1 text-teal-800`}>Explore <Icon name="arrow" size={15}/></Link>}</>}
+                  : (() => { const promo = promos[group.id]; return <><Link href={promo.link.path} onClick={closeAll} tabIndex={-1} aria-hidden="true" className="block w-full overflow-hidden rounded-lg border border-[#B7DACD]"><Image src={promo.image} alt="" width={292} height={183} sizes="292px" loading="eager" className="aspect-[16/10] w-full object-cover transition-transform duration-300 motion-safe:hover:scale-[1.03]"/></Link><div className={`${eyebrow} mt-3`}>{promo.eyebrow}</div><p className="mt-1 font-display text-lg leading-tight font-bold">{promo.title}</p>{promo.note && <p className="mt-1 text-sm text-slate-500">{promo.note}</p>}<Link href={promo.link.path} onClick={closeAll} className={`${focusLink} mt-1 -ml-2 text-teal-800`}>{promo.link.name} <Icon name="arrow" size={15}/></Link></> })()}
                 </div>
               </div>
             </div>}
