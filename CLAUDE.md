@@ -39,6 +39,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build
 npm run lint
+npm test         # check rules
 ```
 
 ## Environment Variables
@@ -48,7 +49,7 @@ npm run lint
 | `NEXT_PUBLIC_BASE_URL` | Canonical URLs, sitemap, JSON-LD (default: `https://edatix.com`) |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Search Console meta tag |
-| `RESEND_API_KEY`, `INTAKE_FROM_EMAIL`, `INTAKE_TO_EMAIL` | Form delivery via `/api/intake` (all three → forms go live) |
+| `RESEND_API_KEY`, `INTAKE_FROM_EMAIL`, `INTAKE_TO_EMAIL` | Form delivery via `/api/intake` (all three → email alerts) |
 | `RESEND_AUDIENCE_ID` | Optional newsletter audience |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile bot check |
 
@@ -87,9 +88,10 @@ Inter (body), Inter Tight (`font-display`), JetBrains Mono (`font-mono`). Respec
 
 ## Forms
 
-All forms post to `src/app/api/intake/route.ts` (honeypot, timing, rate limit, validation, optional Turnstile,
-Resend delivery). Until the Resend env vars are set, `FORMS_LIVE` is false: forms show "Preview form" labels and
-the site-wide `#preview-notice`, and never claim anything was sent. Never fake a success state.
+Contact, newsletter and tool requests post to `src/app/api/intake/route.ts`; free checks post to `src/app/api/check/route.ts`.
+Both share `src/lib/server/guards.ts` (honeypot, timing, rate limit, optional Turnstile) and `deliver.ts`, which saves the
+request in private Vercel Blob first, then sends Resend and `LEAD_WEBHOOK_URL` alerts when those are set.
+`FORMS_LIVE` is true when Blob or Resend is configured; otherwise forms show "Preview form" labels. Never fake a success state.
 
 ## Tools
 
