@@ -3,7 +3,7 @@ import { LinkGrid, PageAction, PageHero, PageSection, secondary, siteWidth } fro
 import { FORMS_LIVE } from '@/lib/forms'
 import { guideLinks, pageMeta, sampleReport, thankYou, walkthrough } from '@/lib/site'
 
-const intro = 'Your report is designed to show the issues found, which records are affected, and what to fix first. Reports are delivered to the work email entered with the request.'
+const intro = 'Your report is designed to show the issues found, which records are affected, and what to fix first. Your report opens on screen when the check ends.'
 // Confirmation endpoint: never indexed and not in the sitemap.
 export const metadata = pageMeta(thankYou.path, 'Check confirmation', intro, { noindex: true })
 

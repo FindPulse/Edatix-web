@@ -13,7 +13,7 @@ export default function ToolRequestForm() {
   const { formsLive } = useSite()
   const spam = useSpamGuard()
   const [state, setState] = useState<'' | 'busy' | 'done' | 'preview' | string>('')
-  if (state === 'done') return <div role="status" className={`${panel} grid gap-2 p-5`}><p className={eyebrow}>Request received</p><h3 className="font-display text-2xl font-bold">Thanks, we’ll be in touch.</h3><p className="text-sm text-slate-500">We’ll email you to talk through setup for your store. A confirmation is on its way to your inbox.</p></div>
+  if (state === 'done') return <div role="status" className={`${panel} grid gap-2 p-5`}><p className={eyebrow}>Request received</p><h3 className="font-display text-2xl font-bold">Thanks, we’ll be in touch.</h3><p className="text-sm text-slate-500">We’ll email you to talk through setup for your store.</p></div>
   return <form className={`${panel} relative grid content-start gap-3 self-start p-5`} onSubmit={async e => {
     e.preventDefault()
     if (!formsLive) { setState('preview'); return }
