@@ -152,15 +152,15 @@ async function sitemapUrls(s: Session) {
 async function probe(urls: string[], until: number) {
   const kind = (u: string) => { const parts = new URL(u).pathname.split('/').filter(Boolean); return `${parts.length > 1 ? parts[0] : ''}:${parts.length}:${/\d{4,}/.test(parts.at(-1) ?? '')}:${parts.at(-1)?.split('.')[1] ?? ''}` }
   const kinds = new Map<string, string[]>(); for (const u of urls) { const k = kind(u); const l = kinds.get(k); if (l) l.push(u); else kinds.set(k, [u]) }
-  const good = new Set<string>(); const tries = [...kinds].sort((a, b) => b[1].length - a[1].length).slice(0, 14).flatMap(([k, l]) => sample(l, 4, u => u).map(u => ({ k, u })))
-  await pool(tries, async ({ k, u }) => { const r = await safeFetch(u, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' }); if (refused(r.status)) return 'slow'; if (r.status === 200 && parsePage(r.text, r.url).productMarkup === 'ok') good.add(k) }, { size: 4, gap: 250, until })
-  return good.size ? [...good].flatMap(k => kinds.get(k)!) : urls
+  const good = new Set<string>(); let opened = 0; const tries = [...kinds].sort((a, b) => b[1].length - a[1].length).slice(0, 14).flatMap(([k, l]) => sample(l, 4, u => u).map(u => ({ k, u })))
+  await pool(tries, async ({ k, u }) => { const r = await safeFetch(u, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' }); if (refused(r.status)) return 'slow'; if (r.status === 200) { opened++; if (parsePage(r.text, r.url).productMarkup === 'ok') good.add(k) } }, { size: 4, gap: 250, until })
+  return { urls: good.size ? [...good].flatMap(k => kinds.get(k)!) : urls, opened }
 }
 async function readPages(s: Session, until: number, progress: Progress): Promise<Catalog> {
   const { all, sure, partial } = await sitemapUrls(s); if (!all.length) throw new ReadError('unsupported')
-  const clear = sure.length > 20, pool0 = clear ? sure : all.length > 60 ? await probe(all, Math.min(until, Date.now() + 45_000)) : all
+  const clear = sure.length > 20, probed = !clear && all.length > 60 ? await probe(all, Math.min(until, Date.now() + 45_000)) : undefined, pool0 = clear ? sure : probed?.urls ?? all
   const known = new Set(sure), pick = sample(pool0, LIMIT, u => u)
-  const products: Product[] = []; let tried = 0, bad = 0, opened = 0
+  const products: Product[] = []; let tried = 0, bad = 0, opened = probed?.opened ?? 0
   await pool(pick, async url => {
     tried++
     if (tried > 80 && products.length < 3) return 'stop'
@@ -176,7 +176,7 @@ async function readPages(s: Session, until: number, progress: Progress): Promise
     products.push({ id: r.url, title: name, url: r.url, description: facts?.description ? stripHtml(facts.description) : undefined, brand: page.brand, category: facts?.category, tags: [], images: facts ? (facts.image ? [{ src: new URL(facts.image, r.url).href }] : []) : undefined, optionNames: [], currency: offer?.currency, published: true, page,
       variants: [{ id: r.url, sku: facts?.sku, options: [], price: offer?.price, compareAt: undefined, barcode: page.gtin, mpn: page.mpn, available: stock.length ? stock.some(a => /instock|limited|onlineonly/i.test(a)) : undefined }] })
   }, { size: 4, gap: 250, until, tick: n => progress('pages', n, pick.length) })
-  if (!products.length) throw new ReadError(bad > opened ? 'blocked' : 'unsupported')
+  if (!products.length) throw new ReadError(opened < 5 && bad > opened ? 'blocked' : 'unsupported')
   const home = s.home; const platform = /cdn\d*\.bigcommerce\.com|stencil/i.test(home) ? 'BigCommerce' : /Magento_|\/mage\/|static\/version\d+|data-image-optimizing-origin/i.test(home) ? 'Magento' : 'Other'
   return { platform, source: 'link', products, total: clear ? Math.max(sure.length, products.length) : products.length, totalIsMinimum: partial || (!clear && pick.length < pool0.length) || undefined }
 }
