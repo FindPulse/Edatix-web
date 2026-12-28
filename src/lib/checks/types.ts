@@ -12,6 +12,10 @@ export type Page = {
   title: string; description: string; canonical: string; text: string
   productMarkup: 'ok' | 'missing' | 'broken'; offers: PageOffer[]; brand?: string; gtin?: string; mpn?: string
   imagesWithoutAlt: number; images: number
+  /** File name of each image on the page, and whether any copy of it has alt text. */
+  alts?: Record<string, boolean>
+  /** Found anywhere on the page, footer included. */
+  hasProp65?: boolean; hasFdaDisclaimer?: boolean
 }
 export type Product = {
   id: string; title: string; url: string; description?: string; brand?: string; category?: string; tags: string[]

@@ -18,6 +18,10 @@ function offersOf(node: Node): PageOffer[] {
     return [{ ...base, price: toPrice(o.price) ?? toPrice(spec?.price) }]
   })
 }
+export const PROP65 = /prop(?:osition)?\.?\s*65|p65warnings|known to the state of california/i
+export const FDA_DISCLAIMER = /not (?:been )?evaluated by the (?:food (?:and|&) drug administration|fda|u\.?s\.? food)/i
+/** Image file name without folder, query or the size suffix that Shopify and WordPress add. */
+export const fileOf = (src: string) => src.split(/[?#]/)[0].split('/').pop()!.toLowerCase().replace(/(_\d*x\d*(_crop_\w+)?|-\d+x\d+)(?=\.\w+$)/, '')
 /** Read what a shopper, a search engine and a feed crawler would see on one product page. */
 export function parsePage(html: string, url: string): Page {
   const head = html.slice(0, 600_000)
@@ -46,7 +50,11 @@ export function parsePage(html: string, url: string): Page {
   }
   const body = html.replace(/<(header|footer|nav)\b[\s\S]*?<\/\1>/gi, ' ')
   const gallery = (body.match(/<img\b[^>]*>/gi) ?? []).filter(t => { const w = Number(attr(t, 'width')); return !(w && w < 80) && !/icon|logo|badge|payment|pixel|sprite/i.test(t) && attr(t, 'aria-hidden') !== 'true' && attr(t, 'role') !== 'presentation' })
+  const alts: Record<string, boolean> = {}
+  for (const t of gallery) for (const src of [attr(t, 'src'), attr(t, 'data-src'), attr(t, 'data-large_image'), attr(t, 'srcset')?.split(' ')[0]]) { const f = src && fileOf(src); if (f) alts[f] = alts[f] || Boolean(attr(t, 'alt')?.trim()) }
+  const everything = stripHtml(html)
   return {
+    alts, hasProp65: PROP65.test(everything), hasFdaDisclaimer: FDA_DISCLAIMER.test(everything),
     title: stripHtml(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? ''), description: meta('description') ?? '', canonical,
     text: stripHtml(body).slice(0, 12_000), productMarkup: main || micro ? 'ok' : broken ? 'broken' : 'missing', offers,
     brand: pick('brand'), gtin: pick('gtin', 'gtin13', 'gtin12', 'gtin14', 'gtin8'), mpn: pick('mpn'),
