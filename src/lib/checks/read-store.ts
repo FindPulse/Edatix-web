@@ -166,13 +166,13 @@ async function readPages(s: Session, until: number, progress: Progress): Promise
     const page = parsePage(r.text, r.url); const facts = productFacts(r.text)
     // Without product code we count the page only when the store's own sitemap says it is a product.
     if (page.productMarkup !== 'ok' && !known.has(url)) return
-    const name = facts?.name || page.name || page.title; if (!name) return
+    const name = decode(facts?.name || page.name || page.title); if (!name) return
     const offer = page.offers.find(o => o.price !== undefined), stock = page.offers.flatMap(o => o.availability ?? [])
     products.push({ id: r.url, title: name, url: r.url, description: facts?.description ? stripHtml(facts.description) : undefined, brand: page.brand, category: facts?.category, tags: [], images: facts ? (facts.image ? [{ src: new URL(facts.image, r.url).href }] : []) : undefined, optionNames: [], currency: offer?.currency, published: true, page,
       variants: [{ id: r.url, sku: facts?.sku, options: [], price: offer?.price, compareAt: undefined, barcode: page.gtin, mpn: page.mpn, available: stock.length ? stock.some(a => /instock|limited|onlineonly/i.test(a)) : undefined }] })
   }, { size: 4, gap: 250, until, tick: n => progress('pages', n, pick.length) })
   if (!products.length) throw new ReadError(bad > 5 ? 'blocked' : 'unsupported')
-  const home = s.home; const platform = /cdn\d*\.bigcommerce\.com|stencil/i.test(home) ? 'BigCommerce' : /Magento_|mage\/|static\/version\d+/i.test(home) ? 'Magento' : 'Other'
+  const home = s.home; const platform = /cdn\d*\.bigcommerce\.com|stencil/i.test(home) ? 'BigCommerce' : /Magento_|\/mage\/|static\/version\d+|data-image-optimizing-origin/i.test(home) ? 'Magento' : 'Other'
   return { platform, source: 'link', products, total: clear ? Math.max(sure.length, products.length) : products.length, totalIsMinimum: partial || (!clear && pick.length < pool0.length) || undefined }
 }
 

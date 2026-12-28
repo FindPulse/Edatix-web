@@ -36,7 +36,7 @@ export function CtaBand() {
   return <section ref={bandRef} tabIndex={-1} aria-label="Final call to action" className="relative isolate scroll-mt-20 overflow-hidden bg-ink-950 text-white">
     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(#ffffff08_1px,transparent_1px),linear-gradient(90deg,#ffffff08_1px,transparent_1px),radial-gradient(ellipse_at_78%_45%,#184334,transparent_60%)] bg-size-[32px_32px,32px_32px,100%_100%]"/>
     <div className={`${siteWidth} grid items-center gap-7 py-[72px] md:grid-cols-[1.3fr_.7fr] lg:py-24`}>
-      <div><p className="font-mono text-xs tracking-[.12em] text-teal-400">FREE · NO CALL NEEDED</p><h2 className="mt-3 max-w-[18ch] font-display text-[32px] leading-tight font-bold tracking-[-.045em] sm:text-[44px]">Find out what your product data is costing you.</h2><p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#D5DCD6]">Run any of our five free checks. Get a scored report by email. Fix it yourself — or let our team fix it for you.</p><div className="mt-6 flex flex-wrap gap-2"><CheckCta/><Link href={walkthrough.path} className="inline-flex min-h-11 items-center rounded-md border border-white px-4 text-sm font-semibold hover:bg-white/10">Book a walkthrough</Link></div></div>
+      <div><p className="font-mono text-xs tracking-[.12em] text-teal-400">FREE · NO CALL NEEDED</p><h2 className="mt-3 max-w-[18ch] font-display text-[32px] leading-tight font-bold tracking-[-.045em] sm:text-[44px]">Find out what your product data is costing you.</h2><p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#D5DCD6]">Run any of our five free checks. Get a scored report in minutes. Fix it yourself — or let our team fix it for you.</p><div className="mt-6 flex flex-wrap gap-2"><CheckCta/><Link href={walkthrough.path} className="inline-flex min-h-11 items-center rounded-md border border-white px-4 text-sm font-semibold hover:bg-white/10">Book a walkthrough</Link></div></div>
       <div className="w-full max-w-64 justify-self-center rounded-xl border border-[#4B6558] bg-[#202822] p-3"><Score value={clean ? 91 : 54}/><p className="pb-1 text-center font-mono text-xs tracking-[.1em] text-teal-400">54 → 91 · SAMPLE SCORE</p></div>
     </div>
   </section>
@@ -57,7 +57,7 @@ export function NewsletterForm() {
     spam.reset(); setState(result.code === 'not_configured' ? 'preview' : result.message)
   }}>{spam.guard}<div className="flex flex-wrap gap-2"><input className="min-h-11 min-w-0 flex-1 rounded-md border border-[#818C83] bg-ink-950 px-3 text-sm text-white placeholder:text-[#C6CEC8]" type="email" name="email" aria-label="Newsletter email" placeholder="Work email" required maxLength={254} onChange={() => setState('')}/><button type="submit" disabled={state === 'busy'} className="min-h-11 rounded-md border border-white px-4 text-sm font-semibold hover:bg-white/10 disabled:opacity-60">{state === 'busy' ? 'Sending…' : 'Subscribe'}</button></div>
     {state === 'preview' && <p role="status" className="text-sm text-teal-400">Preview only: the newsletter isn’t connected yet, so no subscription was created.</p>}
-    {state === 'done' && <p role="status" className="text-sm text-teal-400">Thanks, you’re subscribed. Check your inbox for a confirmation.</p>}
+    {state === 'done' && <p role="status" className="text-sm text-teal-400">Thanks, you’re subscribed.</p>}
     {state && !['preview', 'busy', 'done'].includes(state) && <p role="alert" className="text-sm text-[#FFAAAA]">{state}</p>}
   </form>
 }

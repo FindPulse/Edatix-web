@@ -54,7 +54,7 @@ export function ContactForm() {
   const { formsLive } = useSite()
   const spam = useSpamGuard()
   const [state, setState] = useState<'' | 'busy' | 'done' | string>('')
-  if (state === 'done') return <div role="status" className={`${panel} grid gap-2 p-5`}><p className={eyebrow}>Message sent</p><h2 className="font-display text-2xl font-bold">Thanks, we’ve got it.</h2><p className="text-sm text-slate-500">We’ll reply to the email address you gave during US business hours (Mon–Fri). A confirmation is on its way to your inbox.</p></div>
+  if (state === 'done') return <div role="status" className={`${panel} grid gap-2 p-5`}><p className={eyebrow}>Message sent</p><h2 className="font-display text-2xl font-bold">Thanks, we’ve got it.</h2><p className="text-sm text-slate-500">We’ll reply to the email address you gave during US business hours (Mon–Fri).</p></div>
   return <form className={`${panel} relative grid gap-3 p-5`} onSubmit={async e => {
     e.preventDefault()
     const form = e.currentTarget

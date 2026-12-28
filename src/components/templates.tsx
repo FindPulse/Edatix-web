@@ -4,7 +4,7 @@ import { GuideFilters } from './Interactive'
 import { CheckTiles, Faq, Icon, LinkGrid, PageAction, PageHero, PageSection, SignalCard, StudioHero, TileGrid, homeFaq, lead, pageH2, panel, secondary, siteWidth, studioSecondary, eyebrow } from './ui'
 
 export const directoryCopy = [
-  ['Free ecommerce data checks for any store', 'Five ways to find catalog problems before they affect customers. Get a scored report and prioritized fixes by email.'],
+  ['Free ecommerce data checks for any store', 'Five ways to find catalog problems before they affect customers. Get a scored report and prioritized fixes in minutes.'],
   ['Ecommerce product data services, done for you', 'One team for your catalog, pricing, inventory, attributes, images, and feeds. Choose a one-time cleanup or ongoing management.'],
   ['Product data services by industry', 'The same product data team, tuned to the rules, attributes, and buying decisions in your category.'],
   ['Ecommerce platforms and marketplaces', 'Product data work that fits the way you publish, sell, and maintain a catalog across channels.'],
@@ -16,7 +16,7 @@ export function DirectoryPage({ index }: { index: number }) {
   const copy = directoryCopy[index]
   return <>
     {index === 0 ? <PageHero label={group.label} title={copy[0]} intro={copy[1]} actions={<PageAction item={sampleReport}>See a sample report</PageAction>}>
-      <SignalCard label="Your emailed report" items={[['01 / Score', 'A readable starting point'], ['02 / Findings', 'Ranked by what to address first'], ['03 / Fix plan', 'Steps you can act on']]}/>
+      <SignalCard label="Your report" items={[['01 / Score', 'A readable starting point'], ['02 / Findings', 'Ranked by what to address first'], ['03 / Fix plan', 'Steps you can act on']]}/>
     </PageHero> : <StudioHero art={group.id} label={group.label} title={copy[0]} intro={copy[1]} actions={<PageAction item={catalog}>Start with a free check</PageAction>}/>}
     <PageSection label={group.label} title={['Choose the check you need.', 'What we can take off your plate.', 'Find your industry.', 'Find your sales channel.'][index]} className={index === 0 ? 'bg-teal-50' : 'bg-white'}>{index === 0 ? <CheckTiles/> : <LinkGrid items={group.links}/>}</PageSection>
     {index === 1 && <PageSection label="Engagement models" title="Two ways to work with us."><TileGrid items={[['One-time cleanup', 'We audit, fix, validate, and hand back the catalog.'], ['Managed monthly', 'We maintain recurring updates and review exceptions. Both options are quoted by scope.']]} columns="sm:grid-cols-2"/></PageSection>}
