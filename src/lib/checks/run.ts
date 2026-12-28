@@ -19,6 +19,9 @@ export async function runCheck(input: CheckInput, progress: Progress, budget = 2
   let catalog: Catalog, pagesRead = 0, pagesWanted = 0
   if (input.csv) { progress('products'); catalog = readCsv(input.csv) }
   else ({ catalog, pagesRead, pagesWanted } = await readStore(input.store, { pages: [1, 3, 4].includes(input.tool), barcodes: input.tool === 0, images: input.tool === 0 }, until, progress))
+  // Gift cards, shipping protection and similar items are not products a rule or a filter applies to.
+  const extra = (p: Catalog['products'][number]) => /\b(e-?)?gift ?cards?\b|gift certificate|shipping (protection|insurance)|package protection|^route\b/i.test(`${p.title} ${p.category ?? ''}`)
+  const real = catalog.products.filter(p => !extra(p)); if (real.length) catalog = { ...catalog, products: real, total: catalog.total - (catalog.products.length - real.length) }
   progress('checking')
   const industry = input.industry === 'other' ? guess(catalog) : input.industry
   const recalls = input.tool === 0 ? await loadRecalls(industry) : undefined

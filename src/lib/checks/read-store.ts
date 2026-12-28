@@ -11,6 +11,12 @@ type Session = { origin: string; allowed: (path: string) => boolean; sitemaps: s
 
 const json = <T,>(r: Fetched): T | undefined => { try { return JSON.parse(r.text) as T } catch { return undefined } }
 const refused = (status: number) => [401, 403, 429, 430, 503].includes(status)
+/** One polite visit: when a store asks us to slow down, wait and try once more. */
+async function visit(url: string, o: Parameters<typeof safeFetch>[1]) {
+  const r = await safeFetch(url, o); if (![429, 430].includes(r.status)) return r
+  await new Promise(done => setTimeout(done, Math.min(15, Math.max(4, Number(r.headers['retry-after']) || 0)) * 1000))
+  return safeFetch(url, o)
+}
 /** Evenly spread sample, so a large catalog is not judged on its newest products only. */
 export function sample<T>(items: T[], n: number, key: (item: T) => string): T[] {
   if (items.length <= n) return items
@@ -73,14 +79,16 @@ async function readShopify(s: Session, first: Fetched, progress: Progress): Prom
 }
 /** Shopify's public product file also carries barcodes, which the product list leaves out. */
 async function shopifyBarcodes(s: Session, catalog: Catalog, until: number, progress: Progress) {
-  let bad = 0
+  let bad = 0, read = 0
   await pool(catalog.products, async p => {
     const path = `${new URL(p.url).pathname}.js`; if (!s.allowed(path)) return 'stop'
-    const r = await safeFetch(s.origin + path, { maxBytes: 2_000_000, timeout: 10_000 })
+    const r = await visit(s.origin + path, { maxBytes: 2_000_000, timeout: 10_000 })
     if (refused(r.status) && ++bad > 5) return 'stop'
     const data = r.status === 200 ? json<{ variants: { id: number; barcode?: string | null }[] }>(r) : undefined
+    if (data) read++
     for (const v of data?.variants ?? []) { const mine = p.variants.find(x => x.id === String(v.id)); if (mine && v.barcode !== undefined) mine.barcode = v.barcode ?? '' }
   }, { size: 4, gap: 220, until, tick: n => progress('pages', n, catalog.products.length) })
+  return read
 }
 
 /* ── WooCommerce ── */
@@ -128,7 +136,7 @@ async function readPages(s: Session, until: number, progress: Progress): Promise
   await pool(pick, async url => {
     tried++
     if (tried > 60 && products.length < 3) return 'stop'
-    const r = await safeFetch(url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
+    const r = await visit(url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
     if (refused(r.status) && ++bad > 5) return 'stop'
     if (r.status !== 200) return
     const page = parsePage(r.text, r.url); const facts = productFacts(r.text)
@@ -168,16 +176,19 @@ export async function readStore(store: string, needs: Needs, until: number, prog
     if (needs.images) await measureImages(catalog, Date.now() + 40_000 < until ? until : Date.now() + 15_000, progress)
     return { catalog, pagesRead: catalog.products.length, pagesWanted: catalog.products.length, origin: s.origin }
   }
+  // Judge the categories shoppers can reach from the home page; stores keep many old, unlinked ones.
+  if (catalog.categories) { const linked = catalog.categories.filter(c => c.url && new RegExp(`${new URL(c.url).pathname.replace(/\/$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=["'/?#])`, 'i').test(s.home)); catalog.categories = linked.length >= 3 ? linked : undefined }
   progress('products', catalog.products.length, catalog.products.length)
   const imageTime = needs.images ? 50_000 : 0
-  if (needs.barcodes && catalog.platform === 'Shopify') await shopifyBarcodes(s, catalog, until - imageTime, progress)
   let pagesRead = 0
+  const files = needs.barcodes && catalog.platform === 'Shopify'
+  if (files) pagesRead = await shopifyBarcodes(s, catalog, until - imageTime, progress)
   const wantPages = needs.pages || (needs.barcodes && catalog.platform !== 'Shopify')
   if (wantPages) {
     let bad = 0
     await pool(catalog.products, async p => {
       if (!s.allowed(new URL(p.url).pathname)) return
-      const r = await safeFetch(p.url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
+      const r = await visit(p.url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
       if (refused(r.status) && ++bad > 5) return 'stop'
       if (r.status !== 200) return
       p.page = parsePage(r.text, r.url); pagesRead++
@@ -186,7 +197,7 @@ export async function readStore(store: string, needs: Needs, until: number, prog
     }, { size: 4, gap: 250, until: until - imageTime, tick: n => progress('pages', n, catalog.products.length) })
   }
   if (needs.images) await measureImages(catalog, until, progress)
-  return { catalog, pagesRead, pagesWanted: wantPages ? catalog.products.length : 0, origin: s.origin }
+  return { catalog, pagesRead, pagesWanted: wantPages || files ? catalog.products.length : 0, origin: s.origin }
 }
 /** First image of each product: does it load, and how big is the original? Only its first bytes are read. */
 async function measureImages(catalog: Catalog, until: number, progress: Progress) {

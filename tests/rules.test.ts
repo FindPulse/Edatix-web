@@ -22,7 +22,7 @@ const cases: Record<string, [Product[], Product[], Parameters<typeof run>[2]?, P
   'CAT-04': [[p({ brand: 'Michelin' }), p({ brand: 'Michelin' }), p({ brand: 'MICHELIN' })], [p({ brand: 'Michelin' }), p({ brand: 'Toyo' })]],
   'CAT-07': [[p()], [p()], { categories: [{ name: 'Sale', count: 0 }] }, { categories: [{ name: 'Sale', count: 3 }] }],
   'CAT-08': [[p({ variants: [v({ sku: 'A1' })] }), p({ variants: [v({ sku: 'a1' })] })], [p(), p()]],
-  'CAT-12': [ten({ title: 'Nice Thing' }), ten({})],
+  'CAT-12': [[...ten({ title: 'Nice Thing' }), p({ brand: 'Zed', title: 'Zed Thing' })], ten({ title: 'Nice Thing' })],
   'CAT-13': [[p({ title: 'Acme Red Lamp' }), p({ title: 'Red Lamp Acme' })], [p(), p()]],
   'SEO-08': [[p({ description: 'Good.' })], [p()]], 'MED-01': [[p({ images: [] })], [p()]],
   'MED-02': [[p({ images: [{ src: 'x', broken: true }] })], [p()]], 'MED-03': [[p({ images: [{ src: 'a.jpg?v=1' }] }), p({ images: [{ src: 'a.jpg?v=2' }] })], [p(), p()]],
