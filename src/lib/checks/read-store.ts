@@ -11,12 +11,6 @@ type Session = { origin: string; allowed: (path: string) => boolean; sitemaps: s
 
 const json = <T,>(r: Fetched): T | undefined => { try { return JSON.parse(r.text) as T } catch { return undefined } }
 const refused = (status: number) => [401, 403, 429, 430, 503].includes(status)
-/** One polite visit: when a store asks us to slow down, wait and try once more. */
-async function visit(url: string, o: Parameters<typeof safeFetch>[1]) {
-  const r = await safeFetch(url, o); if (![429, 430].includes(r.status)) return r
-  await new Promise(done => setTimeout(done, Math.min(15, Math.max(4, Number(r.headers['retry-after']) || 0)) * 1000))
-  return safeFetch(url, o)
-}
 /** Evenly spread sample, so a large catalog is not judged on its newest products only. */
 export function sample<T>(items: T[], n: number, key: (item: T) => string): T[] {
   if (items.length <= n) return items
@@ -24,14 +18,18 @@ export function sample<T>(items: T[], n: number, key: (item: T) => string): T[] 
   return Array.from({ length: n }, (_, i) => sorted[Math.floor(i * sorted.length / n)].item)
 }
 /** Run a queue politely: few at once, a pause between starts, and stop when the time budget is gone. */
-export async function pool<T>(items: T[], work: (item: T) => Promise<void | 'stop'>, o: { size: number; gap: number; until: number; tick?: (done: number) => void }) {
-  let next = 0, done = 0, stop = false, slot = Date.now()
+export async function pool<T>(items: T[], work: (item: T) => Promise<void | 'stop' | 'slow'>, o: { size: number; gap: number; until: number; tick?: (done: number) => void }) {
+  let next = 0, done = 0, stop = false, slot = Date.now(), gap = o.gap, refusals = 0
   await Promise.all(Array.from({ length: Math.min(o.size, items.length) }, async () => {
     while (!stop && next < items.length && Date.now() < o.until) {
       const item = items[next++]
-      const wait = slot - Date.now(); slot = Math.max(slot, Date.now()) + o.gap
+      const wait = slot - Date.now(); slot = Math.max(slot, Date.now()) + gap
       if (wait > 0) await new Promise(r => setTimeout(r, wait))
-      if (await work(item).catch(() => undefined) === 'stop') stop = true
+      const result = await work(item).catch(() => undefined)
+      if (result === 'stop') stop = true
+      // The store asked us to slow down: everyone waits, the pace halves, and we stop if it keeps refusing.
+      else if (result === 'slow') { if (++refusals > 8) stop = true; slot = Math.max(slot, Date.now() + 6_000); gap = Math.min(gap * 2, 2_000) }
+      else refusals = 0
       o.tick?.(++done)
     }
   }))
@@ -79,11 +77,11 @@ async function readShopify(s: Session, first: Fetched, progress: Progress): Prom
 }
 /** Shopify's public product file also carries barcodes, which the product list leaves out. */
 async function shopifyBarcodes(s: Session, catalog: Catalog, until: number, progress: Progress) {
-  let bad = 0, read = 0
+  let read = 0
   await pool(catalog.products, async p => {
     const path = `${new URL(p.url).pathname}.js`; if (!s.allowed(path)) return 'stop'
-    const r = await visit(s.origin + path, { maxBytes: 2_000_000, timeout: 10_000 })
-    if (refused(r.status) && ++bad > 5) return 'stop'
+    const r = await safeFetch(s.origin + path, { maxBytes: 2_000_000, timeout: 10_000 })
+    if (refused(r.status)) return 'slow'
     const data = r.status === 200 ? json<{ variants: { id: number; barcode?: string | null }[] }>(r) : undefined
     if (data) read++
     for (const v of data?.variants ?? []) { const mine = p.variants.find(x => x.id === String(v.id)); if (mine && v.barcode !== undefined) mine.barcode = v.barcode ?? '' }
@@ -136,8 +134,8 @@ async function readPages(s: Session, until: number, progress: Progress): Promise
   await pool(pick, async url => {
     tried++
     if (tried > 60 && products.length < 3) return 'stop'
-    const r = await visit(url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
-    if (refused(r.status) && ++bad > 5) return 'stop'
+    const r = await safeFetch(url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
+    if (refused(r.status)) { bad++; return 'slow' }
     if (r.status !== 200) return
     const page = parsePage(r.text, r.url); const facts = productFacts(r.text)
     if (page.productMarkup !== 'ok' || !(facts?.name || page.title)) return
@@ -185,11 +183,10 @@ export async function readStore(store: string, needs: Needs, until: number, prog
   if (files) pagesRead = await shopifyBarcodes(s, catalog, until - imageTime, progress)
   const wantPages = needs.pages || (needs.barcodes && catalog.platform !== 'Shopify')
   if (wantPages) {
-    let bad = 0
     await pool(catalog.products, async p => {
       if (!s.allowed(new URL(p.url).pathname)) return
-      const r = await visit(p.url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
-      if (refused(r.status) && ++bad > 5) return 'stop'
+      const r = await safeFetch(p.url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
+      if (refused(r.status)) return 'slow'
       if (r.status !== 200) return
       p.page = parsePage(r.text, r.url); pagesRead++
       if (p.brand === undefined) p.brand = p.page.brand

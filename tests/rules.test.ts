@@ -50,7 +50,7 @@ const cases: Record<string, [Product[], Product[], Parameters<typeof run>[2]?, P
   'SEO-02': [[p({ page: page({ description: '' }) })], [p({ page: page() })]], 'SEO-04': [[p({ page: page({ canonical: 'https://shop.test/' }) })], [p({ page: page() })]],
   'SEO-06': [[p({ page: page({ productMarkup: 'missing' }) })], [p({ page: page() })]], 'SEO-03': [[p({ images: [{ src: 'x', alt: '' }] })], [p()]],
   'SEO-07': [[p({ page: page({ offers: [{ price: 1 }] }) })], [p({ page: page() })]],
-  'SEO-11': [[p({ page: page() })], [p({ page: page({ text: 'WARNING: Cancer - www.P65Warnings.ca.gov' }) })], { industry: 'tires' }, { industry: 'tires' }],
+  'SEO-11': [[p({ page: page() })], [p({ page: page({ hasProp65: true }) })], { industry: 'tires' }, { industry: 'tires' }],
   'SEO-12': [[p({ page: page({ text: 'This formula cures diabetes fast.' }) })], [p({ page: page({ text: 'This product is not intended to diagnose, treat, cure, or prevent any disease.' }) })], { industry: 'supplements' }, { industry: 'supplements' }],
   'INV-01': [[p(), p({ variants: [v({ available: undefined })] })], [p()]], 'INV-04': [[p({ variants: [v({ available: false }), v({ available: false })] })], [p({ variants: [v({ available: false }), v()] })]],
   'INV-09': [[p({ variants: [v({ available: false })] })], [p()]], 'INV-10': [[p({ published: false, variants: [v({ quantity: 5 })] })], [p({ variants: [v({ quantity: 5 })] })]],
