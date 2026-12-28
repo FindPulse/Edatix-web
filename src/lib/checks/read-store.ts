@@ -6,11 +6,13 @@ import type { Catalog, Category, Product } from './types'
 
 export const LIMIT = 500
 export type Progress = (stage: 'finding' | 'products' | 'pages' | 'images' | 'checking', done?: number, total?: number) => void
-export class ReadError extends Error { constructor(public code: 'unreachable' | 'blocked' | 'unsupported' | 'empty' | 'robots') { super(code) } }
+export class ReadError extends Error { constructor(public code: 'unreachable' | 'blocked' | 'login' | 'unsupported' | 'empty' | 'robots') { super(code) } }
 type Session = { origin: string; allowed: (path: string) => boolean; sitemaps: string[]; home: string }
 
 const json = <T,>(r: Fetched): T | undefined => { try { return JSON.parse(r.text) as T } catch { return undefined } }
 const refused = (status: number) => [401, 403, 429, 430, 503].includes(status)
+/** The store sent us to a sign-in or password page, so shoppers cannot see its products without an account. */
+export const isLoginPage = (url: string) => /\/(wp-login\.php|login|log-in|signin|sign-in|password)\/?$/i.test(new URL(url).pathname)
 /** Evenly spread sample, so a large catalog is not judged on its newest products only. */
 export function sample<T>(items: T[], n: number, key: (item: T) => string): T[] {
   if (items.length <= n) return items
@@ -39,6 +41,8 @@ export async function pool<T>(items: T[], work: (item: T) => Promise<void | 'sto
 export async function openStore(store: string): Promise<Session> {
   let home: Fetched
   try { home = await safeFetch(new URL('/', store), { accept: 'text/html' }) } catch (e) { throw new ReadError(e instanceof FetchError && e.code === 'blocked_address' ? 'unsupported' : 'unreachable') }
+  // Checked first: a private store often has a security wall on its login page too.
+  if (isLoginPage(home.url) && !isLoginPage(store)) throw new ReadError('login')
   if (refused(home.status)) throw new ReadError('blocked')
   if (home.status >= 400) throw new ReadError('unreachable')
   const origin = new URL(home.url).origin
@@ -156,13 +160,14 @@ async function readPages(s: Session, until: number, progress: Progress): Promise
   const { all, sure, partial } = await sitemapUrls(s); if (!all.length) throw new ReadError('unsupported')
   const clear = sure.length > 20, pool0 = clear ? sure : all.length > 60 ? await probe(all, Math.min(until, Date.now() + 45_000)) : all
   const known = new Set(sure), pick = sample(pool0, LIMIT, u => u)
-  const products: Product[] = []; let tried = 0, bad = 0
+  const products: Product[] = []; let tried = 0, bad = 0, opened = 0
   await pool(pick, async url => {
     tried++
     if (tried > 80 && products.length < 3) return 'stop'
     const r = await safeFetch(url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
     if (refused(r.status)) { bad++; return 'slow' }
     if (r.status !== 200) return
+    opened++
     const page = parsePage(r.text, r.url); const facts = productFacts(r.text)
     // Without product code we count the page only when the store's own sitemap says it is a product.
     if (page.productMarkup !== 'ok' && !known.has(url)) return
@@ -171,7 +176,7 @@ async function readPages(s: Session, until: number, progress: Progress): Promise
     products.push({ id: r.url, title: name, url: r.url, description: facts?.description ? stripHtml(facts.description) : undefined, brand: page.brand, category: facts?.category, tags: [], images: facts ? (facts.image ? [{ src: new URL(facts.image, r.url).href }] : []) : undefined, optionNames: [], currency: offer?.currency, published: true, page,
       variants: [{ id: r.url, sku: facts?.sku, options: [], price: offer?.price, compareAt: undefined, barcode: page.gtin, mpn: page.mpn, available: stock.length ? stock.some(a => /instock|limited|onlineonly/i.test(a)) : undefined }] })
   }, { size: 4, gap: 250, until, tick: n => progress('pages', n, pick.length) })
-  if (!products.length) throw new ReadError(bad > 5 ? 'blocked' : 'unsupported')
+  if (!products.length) throw new ReadError(bad > opened ? 'blocked' : 'unsupported')
   const home = s.home; const platform = /cdn\d*\.bigcommerce\.com|stencil/i.test(home) ? 'BigCommerce' : /Magento_|\/mage\/|static\/version\d+|data-image-optimizing-origin/i.test(home) ? 'Magento' : 'Other'
   return { platform, source: 'link', products, total: clear ? Math.max(sure.length, products.length) : products.length, totalIsMinimum: partial || (!clear && pick.length < pool0.length) || undefined }
 }
