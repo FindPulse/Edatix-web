@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
-import { checkErrors, runCheckRequest, type CheckEvent } from '@/lib/run-check'
+import { checkErrors, needsAnotherWay, runCheckRequest, type CheckEvent } from '@/lib/run-check'
 import { useSpamGuard } from './SpamGuard'
 import { track, useSite } from './SiteProviders'
 import { diagnostics } from '@/content/siteContent'
@@ -79,7 +79,7 @@ function Intake({ index, params }: { index: number; params: URLSearchParams }) {
           {index !== 3 && <label className="grid gap-1 rounded-md border border-dashed border-[#8D938D] p-3 text-sm font-semibold">Product CSV (optional)<input name="csv" className="min-h-11 w-full min-w-0 text-sm file:mr-2 file:min-h-11 file:rounded-md file:border-0 file:bg-teal-50 file:px-2 file:text-teal-800" type="file" accept=".csv,text/csv"/><span className="font-normal text-slate-500">Used instead of your storefront. Product fields only, no customer or order data. We don’t keep the file.</span></label>}
           <button className={`${primary} w-full disabled:opacity-60`} type="submit" disabled={busy}>{busy ? 'Checking your store…' : <>Run my free check <Icon name="arrow" size={16}/></>}</button><p className="text-sm text-slate-500">Read-only. We never change your store during a check.</p>
           {progress && <CheckProgress event={progress}/>}
-          {failure && <div role="alert" className="grid gap-2 rounded-lg bg-[#FCEAE8] p-3 text-sm text-[#8D2929]"><p>{checkErrors[failure.code] ?? checkErrors.error}</p>{failure.code === 'used' && <p className="flex flex-wrap gap-x-4 gap-y-1">{failure.id && <Link href={`/free-checks/report/${failure.id}/`} className="font-semibold underline">Open the report</Link>}<Link href={walkthrough.path} className="font-semibold underline">Book a walkthrough for a fresh check</Link></p>}</div>}
+          {failure && <div role="alert" className="grid gap-2 rounded-lg bg-[#FCEAE8] p-3 text-sm text-[#8D2929]"><p>{checkErrors[failure.code] ?? checkErrors.error}</p>{needsAnotherWay(failure.code) && <><p>{index === 3 ? 'This check needs public pages. You can still check the product data itself: run the Catalog Health Check and upload a product CSV.' : 'You can still run this check: add a product CSV above and try again.'}</p><p className="flex flex-wrap gap-x-4 gap-y-1">{index === 3 && <Link href={checkLinks[0].path} className="font-semibold underline">Open the Catalog Health Check</Link>}<Link href={walkthrough.path} className="font-semibold underline">Ask us to check it by hand</Link></p></>}{failure.code === 'used' && <p className="flex flex-wrap gap-x-4 gap-y-1">{failure.id && <Link href={`/free-checks/report/${failure.id}/`} className="font-semibold underline">Open the report</Link>}<Link href={walkthrough.path} className="font-semibold underline">Book a walkthrough for a fresh check</Link></p>}</div>}
           {previewed && <div role="status" className="rounded-lg bg-teal-50 p-3 text-sm text-teal-800">Preview only. No check was run, and no email was sent. <Link href={`${thankYou.path}?check=${checkSlugs[index]}`} className="font-semibold underline">See the confirmation page design</Link></div>}
         </form>
       </article></div></section>

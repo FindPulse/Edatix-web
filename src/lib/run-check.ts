@@ -19,10 +19,11 @@ export async function runCheckRequest(payload: object, onProgress: (event: Extra
 }
 export const checkErrors: Record<string, string> = {
   unreachable: 'We couldn’t open this store. Check the address and try again.',
-  blocked: 'This store blocks automated visits, so we could not check it. Upload a product CSV instead.',
-  robots: 'This store’s robots.txt asks tools not to read its products. Upload a product CSV instead.',
-  unsupported: 'We couldn’t find readable products at this address. Upload a product CSV instead.',
-  empty: 'We found the store, but no public products. Upload a product CSV instead.',
+  blocked: 'This store’s security system stops automated visits, so we could not read its pages.',
+  login: 'This store asks visitors to log in before they can see its products, so we could not read them.',
+  robots: 'This store’s robots.txt asks tools not to read its products.',
+  unsupported: 'We opened this website, but found no products we could read. Check that this is the address of an online store.',
+  empty: 'We found the store, but no public products.',
   csv_columns: 'We couldn’t find the title and SKU columns in this CSV. Use your platform’s product export.',
   csv_private: 'This file looks like it holds customer or order data. Please upload a product export only.',
   csv_empty: 'This CSV has no products in it.', csv_size: 'This CSV is over 4 MB. Upload a smaller export, or book a walkthrough for the full catalog.',
@@ -30,3 +31,5 @@ export const checkErrors: Record<string, string> = {
   invalid: 'Please check the store address and email, then try again.', rate_limited: 'Too many requests from this connection. Please wait a few minutes and try again.',
   verification: 'We couldn’t verify the request. Please refresh the page and try again.', connection: 'The connection dropped before the check finished. If the check completes, our team will have your request.', error: 'Something went wrong and the check didn’t finish. Our team has your request.',
 }
+/** The store could not be read, but a product export or a person still can help. */
+export const needsAnotherWay = (code: string) => ['blocked', 'login', 'robots', 'unsupported', 'empty'].includes(code)
