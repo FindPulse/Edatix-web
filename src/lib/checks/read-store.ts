@@ -11,6 +11,8 @@ type Session = { origin: string; allowed: (path: string) => boolean; sitemaps: s
 
 const json = <T,>(r: Fetched): T | undefined => { try { return JSON.parse(r.text) as T } catch { return undefined } }
 const refused = (status: number) => [401, 403, 429, 430, 503].includes(status)
+/** Real WordPress code, not a page that only mentions WooCommerce in its text. */
+export const isWordPress = (html: string) => /\/wp-(content|includes|json)\/|\/plugins\/woocommerce|class=["'][^"']*\bwoocommerce/i.test(html)
 /** The store sent us to a sign-in or password page, so shoppers cannot see its products without an account. */
 export const isLoginPage = (url: string) => /\/(wp-login\.php|login|log-in|signin|sign-in|password)\/?$/i.test(new URL(url).pathname)
 /** Evenly spread sample, so a large catalog is not judged on its newest products only. */
@@ -186,7 +188,7 @@ export async function readStore(store: string, needs: Needs, until: number, prog
   progress('finding')
   const s = await openStore(store)
   let catalog: Catalog | undefined, blocked = false
-  const shopifyHint = /cdn\.shopify\.com|Shopify\.theme/i.test(s.home), wooHint = /woocommerce|wp-content/i.test(s.home)
+  const shopifyHint = /cdn\.shopify\.com|Shopify\.theme/i.test(s.home), wooHint = isWordPress(s.home)
   if (s.allowed('/products.json') && !wooHint) {
     const r = await safeFetch(`${s.origin}/products.json?limit=250`, { maxBytes: 12_000_000, timeout: 25_000 }).catch(() => undefined)
     if (r && refused(r.status)) blocked = true
