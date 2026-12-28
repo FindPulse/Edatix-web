@@ -1,6 +1,6 @@
 'use client'
 
-export type IntakeKind = 'check' | 'contact' | 'newsletter' | 'chatbot'
+export type IntakeKind = 'contact' | 'newsletter' | 'chatbot'
 export type IntakeResult = { ok: true } | { ok: false; code: 'not_configured' | 'invalid' | 'rate_limited' | 'verification' | 'error'; message: string }
 
 const messages: Record<string, string> = {
