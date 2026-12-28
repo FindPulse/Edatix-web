@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { diagnosticRuleCodes } from '@/content/siteContent'
+import { TOOL_RULES } from '@/lib/checks/tools'
 import { catalog, desktopNav, groups, industries, sampleReport, walkthrough, type Destination } from '@/lib/site'
 import { Brand, Icon, Score, eyebrow, focusLink, iconButton, primary, secondary, siteWidth } from './ui'
 
@@ -70,7 +70,7 @@ export default function Header() {
 
   return <>
     {announcement && <div className="bg-ink-950 text-white"><div className={`${siteWidth} relative flex min-h-11 items-center justify-center pr-14 pl-4 sm:pl-14`}>
-      <Link href={catalog.path} className="min-h-11 rounded-sm py-1.5 text-center font-mono text-sm hover:text-teal-400">Free Catalog Health Check — <span className="text-teal-400">{diagnosticRuleCodes[0].length} catalog checks →</span></Link>
+      <Link href={catalog.path} className="min-h-11 rounded-sm py-1.5 text-center font-mono text-sm hover:text-teal-400">Free Catalog Health Check — <span className="text-teal-400">{TOOL_RULES[0].length} catalog checks →</span></Link>
       <button type="button" aria-label="Dismiss announcement" className={`${iconButton} absolute right-1 top-1/2 -translate-y-1/2 hover:bg-white/10 sm:right-5`} onClick={() => { setAnnouncement(false); document.getElementById('site-logo')?.focus() }}><Icon name="close" size={16}/></button>
     </div></div>}
     <header ref={headerRef} className="sticky top-0 z-30 border-b border-line bg-white" onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu('') }}>

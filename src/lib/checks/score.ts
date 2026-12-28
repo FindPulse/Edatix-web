@@ -29,6 +29,6 @@ export function runTool(tool: number, context: Context) {
     if (isRule && code !== 'SEO-11') for (const f of findings) { const key = (f.url || f.product); failing.add(key); if (f.level === 'blocker') blocked.add(key) }
     return { ...base, checked: result.checked, failed, findings }
   })
-  const score = weight && ran >= 2 && ran >= wanted / 2 ? Math.round(sum / weight * 100) : null
+  const score = weight && ran >= 2 && ran >= wanted / 2 ? (sum < weight ? Math.min(99, Math.round(sum / weight * 100)) : 100) : null
   return { rules, score, grade: score === null ? null : gradeOf(score), atRisk: failing.size, blockers: blocked.size }
 }

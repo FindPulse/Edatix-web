@@ -6,6 +6,13 @@ Living document of what shipped. Update this after meaningful product or marketi
 
 ---
 
+## 2026-12-28 — Free check tools and forms
+
+- Built the five free checks (52 checks: clean data and rules). Reads Shopify, WooCommerce, other stores through their sitemap, or a CSV. Engine in `src/lib/checks/`, API in `src/app/api/check/`, report at `/free-checks/report/[id]/`.
+- Check, contact and newsletter requests are saved in the private Vercel Blob store `edatix-checks` (`leads/`). Reports are deleted after 90 days. Previews write under `preview/`.
+- Email alerts start when `RESEND_API_KEY` is set. `LEAD_WEBHOOK_URL` is an optional extra alert.
+- Corrected site text on privacy, data handling and report delivery. Next.js upgraded to 16.5.3. Tests: `npm test`.
+
 ## 2026-08-01 — Homepage streamlining + shared services explorer
 
 ### Shipped
