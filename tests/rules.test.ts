@@ -64,6 +64,7 @@ describe('rules', () => {
     it(`${r.code} finds the problem`, () => { const c = cases[r.code]; expect(c, 'has a case').toBeDefined(); expect(run(r.code, c[0], c[2])).toBeGreaterThan(0) })
     it(`${r.code} passes clean products`, () => { const c = cases[r.code]; expect(run(r.code, c[1], c[3] ?? c[2])).toBe(0) })
   }
+  it('does not ask a T-shirt or a sensor in a tire store for a bolt pattern', () => { for (const title of ['Tire Shop T-Shirt', 'TPMS Sensor', 'Speed Shop Hat']) expect(run('ATR-01', [p({ title, category: '' })], { industry: 'tires' }), title).toBe('skipped') })
   it('says “not assessed” instead of “passed” when information is missing', () => { const blind = [p({ images: undefined, brand: undefined, description: undefined, variants: [v({ sku: undefined, barcode: undefined, compareAt: undefined, available: undefined })] })]; for (const c of ['CAT-02', 'CAT-04', 'CAT-06', 'CAT-08', 'MED-01', 'MED-02', 'MED-06', 'PRC-04', 'PRC-11', 'SEO-01', 'INV-01', 'INV-03', 'INV-09']) expect(run(c, blind), c).toBe('skipped') })
 })
 describe('scoring', () => {

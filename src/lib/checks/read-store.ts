@@ -113,39 +113,67 @@ async function readWoo(s: Session, first: Fetched, base: string, progress: Progr
 }
 
 /* ── Any other platform: sitemap, then the product code on each page ── */
+const bareHost = (u: URL) => u.host.replace(/^www\./, '')
+/** `sure` holds the addresses that the sitemap itself marks as products. */
 async function sitemapUrls(s: Session) {
   const queue = s.sitemaps.length ? s.sitemaps.slice(0, 5) : [`${s.origin}/sitemap.xml`, `${s.origin}/xmlsitemap.php`]
-  const found = new Set<string>(); let files = 0
-  while (queue.length && files < 15 && found.size < 20_000) {
+  const found = new Set<string>(), sure = new Set<string>(); let files = 0, partial = false
+  const host = bareHost(new URL(s.origin))
+  // Stores often list addresses with and without “www”. Both are the same store.
+  const own = (raw: string) => { try { const x = new URL(raw); return bareHost(x) === host && x.pathname !== '/' && s.allowed(x.pathname) ? new URL(x.pathname + x.search, s.origin).href : undefined } catch { return undefined } }
+  while (queue.length && files < 15) {
+    if (found.size >= 20_000) { partial = true; break }
     const url = queue.shift()!; files++
     const r = await safeFetch(url, { maxBytes: 10_000_000, timeout: 20_000 }).catch(() => undefined); if (r?.status !== 200) continue
     let text = r.text
     if (/\.gz($|\?)/.test(url) && r.body[0] === 0x1f) { const { gunzipSync } = await import('node:zlib'); try { text = gunzipSync(r.body, { maxOutputLength: 30_000_000 }).toString('utf8') } catch { continue } }
-    const locs = [...text.matchAll(/<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)/g)].map(m => decode(m[1].trim()))
-    if (/<sitemapindex/i.test(text)) queue.push(...locs.sort((a, b) => Number(/product/i.test(b)) - Number(/product/i.test(a))).slice(0, 12))
-    else { const products = /product/i.test(url); for (const l of locs) if (products || !/\/(blog|page|category|categories|tag|about|contact|news|article)s?\//i.test(l)) found.add(l) }
+    if (/<sitemapindex/i.test(text)) {
+      const locs = [...text.matchAll(/<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)/g)].map(m => decode(m[1].trim())), named = locs.filter(l => /product/i.test(l))
+      const next = named.length ? named : locs; if (next.length > 12) partial = true
+      queue.push(...Array.from({ length: Math.min(12, next.length) }, (_, i) => next[Math.floor(i * next.length / Math.min(12, next.length))]))
+      continue
+    }
+    const products = /product/i.test(url) && !/categor|brand/i.test(url), entries = text.split(/<url\b[^>]*>/i).slice(1)
+    // A very large file is sampled evenly, so one part of the store cannot crowd out the rest.
+    const step = Math.max(1, Math.ceil(entries.length / 4_000)); if (step > 1) partial = true
+    for (let i = 0; i < entries.length; i += step) {
+      const loc = entries[i].match(/<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)/)?.[1]; const u = loc && own(decode(loc.trim())); if (!u) continue
+      if (products || /\/(products?|p|item)\//i.test(u) || /<image:loc>[^<]*\/catalog\/product\//i.test(entries[i])) { sure.add(u); found.add(u) }
+      else if (!/\/(blog|page|category|categories|tag|about|contact|news|article)s?\//i.test(u)) found.add(u)
+    }
   }
-  return [...found].filter(u => { try { const x = new URL(u); return x.origin === s.origin && x.pathname !== '/' && s.allowed(x.pathname) } catch { return false } })
+  return { all: [...found], sure: [...sure], partial }
+}
+/** No clear product addresses: open a few pages of each kind and keep the kinds that turn out to be products. */
+async function probe(urls: string[], until: number) {
+  const kind = (u: string) => { const parts = new URL(u).pathname.split('/').filter(Boolean); return `${parts.length > 1 ? parts[0] : ''}:${parts.length}:${/\d{4,}/.test(parts.at(-1) ?? '')}:${parts.at(-1)?.split('.')[1] ?? ''}` }
+  const kinds = new Map<string, string[]>(); for (const u of urls) { const k = kind(u); const l = kinds.get(k); if (l) l.push(u); else kinds.set(k, [u]) }
+  const good = new Set<string>(); const tries = [...kinds].sort((a, b) => b[1].length - a[1].length).slice(0, 14).flatMap(([k, l]) => sample(l, 4, u => u).map(u => ({ k, u })))
+  await pool(tries, async ({ k, u }) => { const r = await safeFetch(u, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' }); if (refused(r.status)) return 'slow'; if (r.status === 200 && parsePage(r.text, r.url).productMarkup === 'ok') good.add(k) }, { size: 4, gap: 250, until })
+  return good.size ? [...good].flatMap(k => kinds.get(k)!) : urls
 }
 async function readPages(s: Session, until: number, progress: Progress): Promise<Catalog> {
-  const urls = await sitemapUrls(s); if (!urls.length) throw new ReadError('unsupported')
-  const likely = urls.filter(u => /\/(products?|p|item)\//i.test(u)); const pick = sample(likely.length > 20 ? likely : urls, LIMIT, u => u)
+  const { all, sure, partial } = await sitemapUrls(s); if (!all.length) throw new ReadError('unsupported')
+  const clear = sure.length > 20, pool0 = clear ? sure : all.length > 60 ? await probe(all, Math.min(until, Date.now() + 45_000)) : all
+  const known = new Set(sure), pick = sample(pool0, LIMIT, u => u)
   const products: Product[] = []; let tried = 0, bad = 0
   await pool(pick, async url => {
     tried++
-    if (tried > 60 && products.length < 3) return 'stop'
+    if (tried > 80 && products.length < 3) return 'stop'
     const r = await safeFetch(url, { maxBytes: 2_500_000, timeout: 12_000, accept: 'text/html' })
     if (refused(r.status)) { bad++; return 'slow' }
     if (r.status !== 200) return
     const page = parsePage(r.text, r.url); const facts = productFacts(r.text)
-    if (page.productMarkup !== 'ok' || !(facts?.name || page.title)) return
-    const offer = page.offers.find(o => o.price !== undefined)
-    products.push({ id: r.url, title: facts?.name ?? page.title, url: r.url, description: facts?.description ? stripHtml(facts.description) : undefined, brand: page.brand, category: facts?.category, tags: [], images: facts ? (facts.image ? [{ src: new URL(facts.image, r.url).href }] : []) : undefined, optionNames: [], currency: offer?.currency, published: true, page,
-      variants: [{ id: r.url, sku: facts?.sku, options: [], price: offer?.price, compareAt: undefined, barcode: page.gtin, mpn: page.mpn, available: undefined }] })
+    // Without product code we count the page only when the store's own sitemap says it is a product.
+    if (page.productMarkup !== 'ok' && !known.has(url)) return
+    const name = facts?.name || page.name || page.title; if (!name) return
+    const offer = page.offers.find(o => o.price !== undefined), stock = page.offers.flatMap(o => o.availability ?? [])
+    products.push({ id: r.url, title: name, url: r.url, description: facts?.description ? stripHtml(facts.description) : undefined, brand: page.brand, category: facts?.category, tags: [], images: facts ? (facts.image ? [{ src: new URL(facts.image, r.url).href }] : []) : undefined, optionNames: [], currency: offer?.currency, published: true, page,
+      variants: [{ id: r.url, sku: facts?.sku, options: [], price: offer?.price, compareAt: undefined, barcode: page.gtin, mpn: page.mpn, available: stock.length ? stock.some(a => /instock|limited|onlineonly/i.test(a)) : undefined }] })
   }, { size: 4, gap: 250, until, tick: n => progress('pages', n, pick.length) })
   if (!products.length) throw new ReadError(bad > 5 ? 'blocked' : 'unsupported')
   const home = s.home; const platform = /cdn\d*\.bigcommerce\.com|stencil/i.test(home) ? 'BigCommerce' : /Magento_|mage\/|static\/version\d+/i.test(home) ? 'Magento' : 'Other'
-  return { platform, source: 'link', products, total: Math.max(likely.length > 20 ? likely.length : products.length, products.length) }
+  return { platform, source: 'link', products, total: clear ? Math.max(sure.length, products.length) : products.length, totalIsMinimum: partial || (!clear && pick.length < pool0.length) || undefined }
 }
 
 export type Needs = { pages: boolean; barcodes: boolean; images: boolean }

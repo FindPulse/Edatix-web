@@ -54,6 +54,7 @@ export function parsePage(html: string, url: string): Page {
   for (const t of gallery) for (const src of [attr(t, 'src'), attr(t, 'data-src'), attr(t, 'data-large_image'), attr(t, 'srcset')?.split(' ')[0]]) { const f = src && fileOf(src); if (f) alts[f] = alts[f] || Boolean(attr(t, 'alt')?.trim()) }
   const everything = stripHtml(html)
   return {
+    name: stripHtml(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '') || meta('og:title') || undefined,
     alts, hasProp65: PROP65.test(everything), hasFdaDisclaimer: FDA_DISCLAIMER.test(everything),
     title: stripHtml(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? ''), description: meta('description') ?? '', canonical,
     text: stripHtml(body).slice(0, 12_000), productMarkup: main || micro ? 'ok' : broken ? 'broken' : 'missing', offers,

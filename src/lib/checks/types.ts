@@ -10,6 +10,8 @@ export type Variant = {
 export type PageOffer = { price?: number; currency?: string; availability?: string }
 export type Page = {
   title: string; description: string; canonical: string; text: string
+  /** Product name from the share tags or the main heading. */
+  name?: string
   productMarkup: 'ok' | 'missing' | 'broken'; offers: PageOffer[]; brand?: string; gtin?: string; mpn?: string
   imagesWithoutAlt: number; images: number
   /** File name of each image on the page, and whether any copy of it has alt text. */
